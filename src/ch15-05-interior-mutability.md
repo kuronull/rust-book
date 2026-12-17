@@ -1,147 +1,77 @@
-## `RefCell<T>` and the Interior Mutability Pattern
+## `RefCell<T>` và mẫu thiết kế Interior Mutability
 
-_Interior mutability_ is a design pattern in Rust that allows you to mutate
-data even when there are immutable references to that data; normally, this
-action is disallowed by the borrowing rules. To mutate data, the pattern uses
-`unsafe` code inside a data structure to bend Rust’s usual rules that govern
-mutation and borrowing. Unsafe code indicates to the compiler that we’re
-checking the rules manually instead of relying on the compiler to check them
-for us; we will discuss unsafe code more in Chapter 20.
+_Interior mutability_ (khả biến bên trong) là một mẫu thiết kế trong Rust cho phép bạn thay đổi dữ liệu ngay cả khi có các tham chiếu bất biến đến dữ liệu đó; thông thường, hành động này bị các quy tắc borrowing cấm. Để thay đổi dữ liệu, mẫu này dùng mã `unsafe` bên trong một cấu trúc dữ liệu để bẻ cong các quy tắc thông thường của Rust chi phối việc thay đổi và borrowing. Mã unsafe cho trình biên dịch biết rằng chúng ta đang tự kiểm tra các quy tắc thay vì dựa vào trình biên dịch kiểm tra chúng cho chúng ta; chúng ta sẽ thảo luận thêm về mã unsafe ở Chương 20.
 
-We can use types that use the interior mutability pattern only when we can
-ensure that the borrowing rules will be followed at runtime, even though the
-compiler can’t guarantee that. The `unsafe` code involved is then wrapped in a
-safe API, and the outer type is still immutable.
+Chúng ta chỉ có thể dùng các kiểu dùng mẫu interior mutability khi chúng ta có thể đảm bảo rằng các quy tắc borrowing sẽ được tuân theo lúc chạy, dù trình biên dịch không thể đảm bảo điều đó. Mã `unsafe` liên quan sau đó được bọc trong một API an toàn, và kiểu bên ngoài vẫn bất biến.
 
-Let’s explore this concept by looking at the `RefCell<T>` type that follows the
-interior mutability pattern.
+Hãy khám phá khái niệm này bằng cách xem kiểu `RefCell<T>` tuân theo mẫu interior mutability.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="enforcing-borrowing-rules-at-runtime-with-refcellt"></a>
 
-### Enforcing Borrowing Rules at Runtime
+### Thực thi quy tắc Borrowing lúc chạy
 
-Unlike `Rc<T>`, the `RefCell<T>` type represents single ownership over the data
-it holds. So, what makes `RefCell<T>` different from a type like `Box<T>`?
-Recall the borrowing rules you learned in Chapter 4:
+Không giống `Rc<T>`, kiểu `RefCell<T>` biểu diễn ownership đơn trên dữ liệu nó chứa. Vậy, điều gì làm `RefCell<T>` khác một kiểu như `Box<T>`? Hãy nhớ các quy tắc borrowing bạn đã học ở Chương 4:
 
-- At any given time, you can have _either_ one mutable reference or any number
-  of immutable references (but not both).
-- References must always be valid.
+- Tại bất kỳ thời điểm nào, bạn có thể có _hoặc_ một tham chiếu khả biến _hoặc_ bất kỳ số lượng tham chiếu bất biến nào (nhưng không phải cả hai).
+- Tham chiếu phải luôn hợp lệ.
 
-With references and `Box<T>`, the borrowing rules’ invariants are enforced at
-compile time. With `RefCell<T>`, these invariants are enforced _at runtime_.
-With references, if you break these rules, you’ll get a compiler error. With
-`RefCell<T>`, if you break these rules, your program will panic and exit.
+Với tham chiếu và `Box<T>`, các bất biến của quy tắc borrowing được thực thi tại thời điểm biên dịch. Với `RefCell<T>`, các bất biến này được thực thi _lúc chạy_. Với tham chiếu, nếu bạn phá vỡ các quy tắc này, bạn sẽ nhận lỗi trình biên dịch. Với `RefCell<T>`, nếu bạn phá vỡ các quy tắc này, chương trình của bạn sẽ panic và thoát.
 
-The advantages of checking the borrowing rules at compile time are that errors
-will be caught sooner in the development process, and there is no impact on
-runtime performance because all the analysis is completed beforehand. For those
-reasons, checking the borrowing rules at compile time is the best choice in the
-majority of cases, which is why this is Rust’s default.
+Ưu điểm của việc kiểm tra các quy tắc borrowing lúc biên dịch là lỗi sẽ được bắt sớm hơn trong quá trình phát triển, và không có tác động đến hiệu năng lúc chạy vì tất cả phân tích đã hoàn tất trước. Vì những lý do đó, kiểm tra các quy tắc borrowing lúc biên dịch là lựa chọn tốt nhất trong phần lớn các trường hợp, đó là lý do đây là mặc định của Rust.
 
-The advantage of checking the borrowing rules at runtime instead is that
-certain memory-safe scenarios are then allowed, where they would’ve been
-disallowed by the compile-time checks. Static analysis, like the Rust compiler,
-is inherently conservative. Some properties of code are impossible to detect by
-analyzing the code: The most famous example is the Halting Problem, which is
-beyond the scope of this book but is an interesting topic to research.
+Ưu điểm của việc kiểm tra các quy tắc borrowing lúc chạy thay vì vậy là một số kịch bản an toàn bộ nhớ nhất định được cho phép, nơi chúng sẽ bị các bước kiểm tra lúc biên dịch cấm. Phân tích tĩnh, như trình biên dịch Rust, vốn bảo thủ. Một số thuộc tính của mã không thể phát hiện bằng cách phân tích mã: ví dụ nổi tiếng nhất là Bài toán Dừng (Halting Problem), nằm ngoài phạm vi của cuốn sách này nhưng là một chủ đề thú vị để nghiên cứu.
 
-Because some analysis is impossible, if the Rust compiler can’t be sure the
-code complies with the ownership rules, it might reject a correct program; in
-this way, it’s conservative. If Rust accepted an incorrect program, users
-wouldn’t be able to trust the guarantees Rust makes. However, if Rust rejects a
-correct program, the programmer will be inconvenienced, but nothing
-catastrophic can occur. The `RefCell<T>` type is useful when you’re sure your
-code follows the borrowing rules but the compiler is unable to understand and
-guarantee that.
+Vì một số phân tích là bất khả thi, nếu trình biên dịch Rust không thể chắc chắn mã tuân thủ các quy tắc ownership, nó có thể từ chối một chương trình đúng; theo cách này, nó bảo thủ. Nếu Rust chấp nhận một chương trình sai, người dùng sẽ không thể tin các đảm bảo mà Rust đưa ra. Tuy nhiên, nếu Rust từ chối một chương trình đúng, lập trình viên sẽ bất tiện, nhưng không có điều gì thảm khốc có thể xảy ra. Kiểu `RefCell<T>` hữu ích khi bạn chắc chắn mã của mình tuân theo các quy tắc borrowing nhưng trình biên dịch không thể hiểu và đảm bảo điều đó.
 
-Similar to `Rc<T>`, `RefCell<T>` is only for use in single-threaded scenarios
-and will give you a compile-time error if you try using it in a multithreaded
-context. We’ll talk about how to get the functionality of `RefCell<T>` in a
-multithreaded program in Chapter 16.
+Tương tự `Rc<T>`, `RefCell<T>` chỉ dùng trong các tình huống đơn luồng và sẽ cho bạn lỗi lúc biên dịch nếu bạn cố dùng nó trong ngữ cảnh đa luồng. Chúng ta sẽ nói về cách có chức năng của `RefCell<T>` trong một chương trình đa luồng ở Chương 16.
 
-Here is a recap of the reasons to choose `Box<T>`, `Rc<T>`, or `RefCell<T>`:
+Đây là phần tóm tắt các lý do để chọn `Box<T>`, `Rc<T>` hoặc `RefCell<T>`:
 
-- `Rc<T>` enables multiple owners of the same data; `Box<T>` and `RefCell<T>`
-  have single owners.
-- `Box<T>` allows immutable or mutable borrows checked at compile time; `Rc<T>`
-  allows only immutable borrows checked at compile time; `RefCell<T>` allows
-  immutable or mutable borrows checked at runtime.
-- Because `RefCell<T>` allows mutable borrows checked at runtime, you can
-  mutate the value inside the `RefCell<T>` even when the `RefCell<T>` is
-  immutable.
+- `Rc<T>` cho phép nhiều owner của cùng dữ liệu; `Box<T>` và `RefCell<T>` có owner đơn.
+- `Box<T>` cho phép các borrow bất biến hoặc khả biến được kiểm tra lúc biên dịch; `Rc<T>` chỉ cho phép các borrow bất biến được kiểm tra lúc biên dịch; `RefCell<T>` cho phép các borrow bất biến hoặc khả biến được kiểm tra lúc chạy.
+- Vì `RefCell<T>` cho phép các borrow khả biến được kiểm tra lúc chạy, bạn có thể thay đổi giá trị bên trong `RefCell<T>` ngay cả khi `RefCell<T>` là bất biến.
 
-Mutating the value inside an immutable value is the interior mutability
-pattern. Let’s look at a situation in which interior mutability is useful and
-examine how it’s possible.
+Thay đổi giá trị bên trong một giá trị bất biến là mẫu interior mutability. Hãy xem một tình huống trong đó interior mutability hữu ích và xem xét nó khả thi thế nào.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="interior-mutability-a-mutable-borrow-to-an-immutable-value"></a>
 
-### Using Interior Mutability
+### Dùng Interior Mutability
 
-A consequence of the borrowing rules is that when you have an immutable value,
-you can’t borrow it mutably. For example, this code won’t compile:
+Một hệ quả của các quy tắc borrowing là khi bạn có một giá trị bất biến, bạn không thể mượn nó dưới dạng khả biến. Ví dụ, mã này sẽ không biên dịch được:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch15-smart-pointers/no-listing-01-cant-borrow-immutable-as-mutable/src/main.rs}}
 ```
 
-If you tried to compile this code, you’d get the following error:
+Nếu cố biên dịch mã này, bạn sẽ nhận lỗi sau:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/no-listing-01-cant-borrow-immutable-as-mutable/output.txt}}
 ```
 
-However, there are situations in which it would be useful for a value to mutate
-itself in its methods but appear immutable to other code. Code outside the
-value’s methods would not be able to mutate the value. Using `RefCell<T>` is
-one way to get the ability to have interior mutability, but `RefCell<T>`
-doesn’t get around the borrowing rules completely: The borrow checker in the
-compiler allows this interior mutability, and the borrowing rules are checked
-at runtime instead. If you violate the rules, you’ll get a `panic!` instead of
-a compiler error.
+Tuy nhiên, có những tình huống sẽ hữu ích khi một giá trị tự thay đổi trong các phương thức của nó nhưng có vẻ bất biến với mã khác. Mã bên ngoài các phương thức của giá trị sẽ không thể thay đổi giá trị. Dùng `RefCell<T>` là một cách để có khả năng interior mutability, nhưng `RefCell<T>` không lách hoàn toàn các quy tắc borrowing: borrow checker trong trình biên dịch cho phép interior mutability này, và các quy tắc borrowing được kiểm tra lúc chạy thay thế. Nếu bạn vi phạm các quy tắc, bạn sẽ nhận một `panic!` thay vì lỗi trình biên dịch.
 
-Let’s work through a practical example where we can use `RefCell<T>` to mutate
-an immutable value and see why that is useful.
+Hãy làm qua một ví dụ thực tế nơi chúng ta có thể dùng `RefCell<T>` để thay đổi một giá trị bất biến và xem vì sao điều đó hữu ích.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="a-use-case-for-interior-mutability-mock-objects"></a>
 
-#### Testing with Mock Objects
+#### Kiểm thử với Mock Object
 
-Sometimes during testing a programmer will use a type in place of another type,
-in order to observe particular behavior and assert that it’s implemented
-correctly. This placeholder type is called a _test double_. Think of it in the
-sense of a stunt double in filmmaking, where a person steps in and substitutes
-for an actor to do a particularly tricky scene. Test doubles stand in for other
-types when we’re running tests. _Mock objects_ are specific types of test
-doubles that record what happens during a test so that you can assert that the
-correct actions took place.
+Đôi khi trong quá trình kiểm thử, lập trình viên sẽ dùng một kiểu thay cho kiểu khác, để quan sát hành vi cụ thể và khẳng định rằng nó được cài đặt đúng. Kiểu thế chỗ này được gọi là _test double_. Hãy nghĩ về nó theo nghĩa người đóng thế (stunt double) trong làm phim, nơi một người bước vào và thay thế một diễn viên để thực hiện một cảnh đặc biệt khó. Test double thế chỗ cho các kiểu khác khi chúng ta chạy kiểm thử. _Mock object_ là các loại test double cụ thể ghi lại những gì xảy ra trong một kiểm thử để bạn có thể khẳng định rằng các hành động đúng đã diễn ra.
 
-Rust doesn’t have objects in the same sense as other languages have objects,
-and Rust doesn’t have mock object functionality built into the standard library
-as some other languages do. However, you can definitely create a struct that
-will serve the same purposes as a mock object.
+Rust không có đối tượng theo nghĩa giống các ngôn ngữ khác có đối tượng, và Rust không có chức năng mock object tích hợp sẵn trong thư viện chuẩn như một số ngôn ngữ khác. Tuy nhiên, bạn chắc chắn có thể tạo một struct phục vụ cùng mục đích như một mock object.
 
-Here’s the scenario we’ll test: We’ll create a library that tracks a value
-against a maximum value and sends messages based on how close to the maximum
-value the current value is. This library could be used to keep track of a
-user’s quota for the number of API calls they’re allowed to make, for example.
+Đây là kịch bản chúng ta sẽ kiểm thử: chúng ta sẽ tạo một thư viện theo dõi một giá trị so với một giá trị tối đa và gửi thông điệp dựa trên việc giá trị hiện tại gần giá trị tối đa đến đâu. Thư viện này có thể được dùng để theo dõi hạn ngạch của người dùng về số lượng lời gọi API họ được phép thực hiện, chẳng hạn.
 
-Our library will only provide the functionality of tracking how close to the
-maximum a value is and what the messages should be at what times. Applications
-that use our library will be expected to provide the mechanism for sending the
-messages: The application could show the message to the user directly, send an
-email, send a text message, or do something else. The library doesn’t need to
-know that detail. All it needs is something that implements a trait we’ll
-provide, called `Messenger`. Listing 15-20 shows the library code.
+Thư viện của chúng ta sẽ chỉ cung cấp chức năng theo dõi một giá trị gần tối đa đến đâu và các thông điệp nên là gì vào những thời điểm nào. Các ứng dụng dùng thư viện của chúng ta sẽ được mong đợi cung cấp cơ chế gửi thông điệp: ứng dụng có thể hiển thị thông điệp trực tiếp cho người dùng, gửi email, gửi tin nhắn văn bản, hoặc làm điều gì khác. Thư viện không cần biết chi tiết đó. Tất cả những gì nó cần là một thứ cài đặt một trait chúng ta sẽ cung cấp, gọi là `Messenger`. Listing 15-20 cho thấy mã thư viện.
 
-<Listing number="15-20" file-name="src/lib.rs" caption="A library to keep track of how close a value is to a maximum value and warn when the value is at certain levels">
+<Listing number="15-20" file-name="src/lib.rs" caption="Một thư viện để theo dõi một giá trị gần giá trị tối đa đến đâu và cảnh báo khi giá trị ở các mức nhất định">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-20/src/lib.rs}}
@@ -149,25 +79,11 @@ provide, called `Messenger`. Listing 15-20 shows the library code.
 
 </Listing>
 
-One important part of this code is that the `Messenger` trait has one method
-called `send` that takes an immutable reference to `self` and the text of the
-message. This trait is the interface our mock object needs to implement so that
-the mock can be used in the same way a real object is. The other important part
-is that we want to test the behavior of the `set_value` method on the
-`LimitTracker`. We can change what we pass in for the `value` parameter, but
-`set_value` doesn’t return anything for us to make assertions on. We want to be
-able to say that if we create a `LimitTracker` with something that implements
-the `Messenger` trait and a particular value for `max`, the messenger is told
-to send the appropriate messages when we pass different numbers for `value`.
+Một phần quan trọng của mã này là trait `Messenger` có một phương thức gọi là `send` nhận một tham chiếu bất biến đến `self` và văn bản của thông điệp. Trait này là giao diện mà mock object của chúng ta cần cài đặt để mock có thể được dùng theo cùng cách như một đối tượng thực. Phần quan trọng khác là chúng ta muốn kiểm thử hành vi của phương thức `set_value` trên `LimitTracker`. Chúng ta có thể đổi những gì chúng ta truyền cho tham số `value`, nhưng `set_value` không trả về gì để chúng ta khẳng định. Chúng ta muốn có thể nói rằng nếu chúng ta tạo một `LimitTracker` với một thứ cài đặt trait `Messenger` và một giá trị cụ thể cho `max`, messenger được bảo gửi các thông điệp phù hợp khi chúng ta truyền các số khác nhau cho `value`.
 
-We need a mock object that, instead of sending an email or text message when we
-call `send`, will only keep track of the messages it’s told to send. We can
-create a new instance of the mock object, create a `LimitTracker` that uses the
-mock object, call the `set_value` method on `LimitTracker`, and then check that
-the mock object has the messages we expect. Listing 15-21 shows an attempt to
-implement a mock object to do just that, but the borrow checker won’t allow it.
+Chúng ta cần một mock object mà, thay vì gửi email hay tin nhắn văn bản khi chúng ta gọi `send`, sẽ chỉ theo dõi các thông điệp nó được bảo gửi. Chúng ta có thể tạo một instance mới của mock object, tạo một `LimitTracker` dùng mock object, gọi phương thức `set_value` trên `LimitTracker`, rồi kiểm tra rằng mock object có các thông điệp chúng ta mong đợi. Listing 15-21 cho thấy một nỗ lực cài đặt một mock object để làm đúng việc đó, nhưng borrow checker sẽ không cho phép.
 
-<Listing number="15-21" file-name="src/lib.rs" caption="An attempt to implement a `MockMessenger` that isn’t allowed by the borrow checker">
+<Listing number="15-21" file-name="src/lib.rs" caption="Một nỗ lực cài đặt `MockMessenger` mà borrow checker không cho phép">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-21/src/lib.rs:here}}
@@ -175,43 +91,21 @@ implement a mock object to do just that, but the borrow checker won’t allow it
 
 </Listing>
 
-This test code defines a `MockMessenger` struct that has a `sent_messages`
-field with a `Vec` of `String` values to keep track of the messages it’s told
-to send. We also define an associated function `new` to make it convenient to
-create new `MockMessenger` values that start with an empty list of messages. We
-then implement the `Messenger` trait for `MockMessenger` so that we can give a
-`MockMessenger` to a `LimitTracker`. In the definition of the `send` method, we
-take the message passed in as a parameter and store it in the `MockMessenger`
-list of `sent_messages`.
+Mã kiểm thử này định nghĩa một struct `MockMessenger` có trường `sent_messages` với một `Vec` các giá trị `String` để theo dõi các thông điệp nó được bảo gửi. Chúng ta cũng định nghĩa một hàm liên kết `new` để tiện tạo các giá trị `MockMessenger` mới bắt đầu với danh sách thông điệp rỗng. Sau đó chúng ta cài đặt trait `Messenger` cho `MockMessenger` để có thể đưa một `MockMessenger` cho một `LimitTracker`. Trong định nghĩa của phương thức `send`, chúng ta lấy thông điệp được truyền vào làm tham số và lưu nó vào danh sách `sent_messages` của `MockMessenger`.
 
-In the test, we’re testing what happens when the `LimitTracker` is told to set
-`value` to something that is more than 75 percent of the `max` value. First, we
-create a new `MockMessenger`, which will start with an empty list of messages.
-Then, we create a new `LimitTracker` and give it a reference to the new
-`MockMessenger` and a `max` value of `100`. We call the `set_value` method on
-the `LimitTracker` with a value of `80`, which is more than 75 percent of 100.
-Then, we assert that the list of messages that the `MockMessenger` is keeping
-track of should now have one message in it.
+Trong kiểm thử, chúng ta đang kiểm thử điều xảy ra khi `LimitTracker` được bảo đặt `value` là một thứ lớn hơn 75 phần trăm giá trị `max`. Trước tiên, chúng ta tạo một `MockMessenger` mới, sẽ bắt đầu với danh sách thông điệp rỗng. Sau đó, chúng ta tạo một `LimitTracker` mới và đưa cho nó một tham chiếu đến `MockMessenger` mới và giá trị `max` là `100`. Chúng ta gọi phương thức `set_value` trên `LimitTracker` với giá trị `80`, lớn hơn 75 phần trăm của 100. Sau đó, chúng ta khẳng định rằng danh sách thông điệp mà `MockMessenger` đang theo dõi giờ nên có một thông điệp trong đó.
 
-However, there’s one problem with this test, as shown here:
+Tuy nhiên, có một vấn đề với kiểm thử này, như trình bày ở đây:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-21/output.txt}}
 ```
 
-We can’t modify the `MockMessenger` to keep track of the messages, because the
-`send` method takes an immutable reference to `self`. We also can’t take the
-suggestion from the error text to use `&mut self` in both the `impl` method and
-the trait definition. We do not want to change the `Messenger` trait solely for
-the sake of testing. Instead, we need to find a way to make our test code work
-correctly with our existing design.
+Chúng ta không thể sửa `MockMessenger` để theo dõi các thông điệp, vì phương thức `send` nhận một tham chiếu bất biến đến `self`. Chúng ta cũng không thể làm theo gợi ý từ văn bản lỗi là dùng `&mut self` ở cả phương thức `impl` và định nghĩa trait. Chúng ta không muốn đổi trait `Messenger` chỉ vì mục đích kiểm thử. Thay vào đó, chúng ta cần tìm một cách để làm mã kiểm thử hoạt động đúng với thiết kế hiện có của chúng ta.
 
-This is a situation in which interior mutability can help! We’ll store the
-`sent_messages` within a `RefCell<T>`, and then the `send` method will be able
-to modify `sent_messages` to store the messages we’ve seen. Listing 15-22 shows
-what that looks like.
+Đây là tình huống mà interior mutability có thể giúp! Chúng ta sẽ lưu `sent_messages` bên trong một `RefCell<T>`, và khi đó phương thức `send` sẽ có thể sửa `sent_messages` để lưu các thông điệp chúng ta đã thấy. Listing 15-22 cho thấy điều đó trông thế nào.
 
-<Listing number="15-22" file-name="src/lib.rs" caption="Using `RefCell<T>` to mutate an inner value while the outer value is considered immutable">
+<Listing number="15-22" file-name="src/lib.rs" caption="Dùng `RefCell<T>` để thay đổi một giá trị bên trong trong khi giá trị bên ngoài được coi là bất biến">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-22/src/lib.rs:here}}
@@ -219,51 +113,27 @@ what that looks like.
 
 </Listing>
 
-The `sent_messages` field is now of type `RefCell<Vec<String>>` instead of
-`Vec<String>`. In the `new` function, we create a new `RefCell<Vec<String>>`
-instance around the empty vector.
+Trường `sent_messages` giờ có kiểu `RefCell<Vec<String>>` thay vì `Vec<String>`. Trong hàm `new`, chúng ta tạo một instance `RefCell<Vec<String>>` mới bọc quanh vector rỗng.
 
-For the implementation of the `send` method, the first parameter is still an
-immutable borrow of `self`, which matches the trait definition. We call
-`borrow_mut` on the `RefCell<Vec<String>>` in `self.sent_messages` to get a
-mutable reference to the value inside the `RefCell<Vec<String>>`, which is the
-vector. Then, we can call `push` on the mutable reference to the vector to keep
-track of the messages sent during the test.
+Với phần cài đặt phương thức `send`, tham số đầu tiên vẫn là một borrow bất biến của `self`, khớp với định nghĩa trait. Chúng ta gọi `borrow_mut` trên `RefCell<Vec<String>>` trong `self.sent_messages` để có một tham chiếu khả biến đến giá trị bên trong `RefCell<Vec<String>>`, là vector. Sau đó, chúng ta có thể gọi `push` trên tham chiếu khả biến đến vector để theo dõi các thông điệp được gửi trong quá trình kiểm thử.
 
-The last change we have to make is in the assertion: To see how many items are
-in the inner vector, we call `borrow` on the `RefCell<Vec<String>>` to get an
-immutable reference to the vector.
+Thay đổi cuối cùng chúng ta phải thực hiện là trong khẳng định: để xem có bao nhiêu phần tử trong vector bên trong, chúng ta gọi `borrow` trên `RefCell<Vec<String>>` để có một tham chiếu bất biến đến vector.
 
-Now that you’ve seen how to use `RefCell<T>`, let’s dig into how it works!
+Giờ bạn đã thấy cách dùng `RefCell<T>`, hãy đào sâu xem nó hoạt động thế nào!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="keeping-track-of-borrows-at-runtime-with-refcellt"></a>
 
-#### Tracking Borrows at Runtime
+#### Theo dõi Borrow lúc chạy
 
-When creating immutable and mutable references, we use the `&` and `&mut`
-syntax, respectively. With `RefCell<T>`, we use the `borrow` and `borrow_mut`
-methods, which are part of the safe API that belongs to `RefCell<T>`. The
-`borrow` method returns the smart pointer type `Ref<T>`, and `borrow_mut`
-returns the smart pointer type `RefMut<T>`. Both types implement `Deref`, so we
-can treat them like regular references.
+Khi tạo các tham chiếu bất biến và khả biến, chúng ta lần lượt dùng cú pháp `&` và `&mut`. Với `RefCell<T>`, chúng ta dùng các phương thức `borrow` và `borrow_mut`, là một phần của API an toàn thuộc về `RefCell<T>`. Phương thức `borrow` trả về kiểu con trỏ thông minh `Ref<T>`, và `borrow_mut` trả về kiểu con trỏ thông minh `RefMut<T>`. Cả hai kiểu đều cài đặt `Deref`, nên chúng ta có thể đối xử với chúng như tham chiếu thông thường.
 
-The `RefCell<T>` keeps track of how many `Ref<T>` and `RefMut<T>` smart
-pointers are currently active. Every time we call `borrow`, the `RefCell<T>`
-increases its count of how many immutable borrows are active. When a `Ref<T>`
-value goes out of scope, the count of immutable borrows goes down by 1. Just
-like the compile-time borrowing rules, `RefCell<T>` lets us have many immutable
-borrows or one mutable borrow at any point in time.
+`RefCell<T>` theo dõi có bao nhiêu con trỏ thông minh `Ref<T>` và `RefMut<T>` hiện đang hoạt động. Mỗi lần chúng ta gọi `borrow`, `RefCell<T>` tăng số đếm của nó về số borrow bất biến đang hoạt động. Khi một giá trị `Ref<T>` đi ra khỏi phạm vi, số đếm borrow bất biến giảm 1. Giống như các quy tắc borrowing lúc biên dịch, `RefCell<T>` cho phép chúng ta có nhiều borrow bất biến hoặc một borrow khả biến tại bất kỳ thời điểm nào.
 
-If we try to violate these rules, rather than getting a compiler error as we
-would with references, the implementation of `RefCell<T>` will panic at
-runtime. Listing 15-23 shows a modification of the implementation of `send` in
-Listing 15-22. We’re deliberately trying to create two mutable borrows active
-for the same scope to illustrate that `RefCell<T>` prevents us from doing this
-at runtime.
+Nếu chúng ta cố vi phạm các quy tắc này, thay vì nhận lỗi trình biên dịch như với tham chiếu, cài đặt của `RefCell<T>` sẽ panic lúc chạy. Listing 15-23 cho thấy một sửa đổi của cài đặt `send` trong Listing 15-22. Chúng ta đang cố ý cố tạo hai borrow khả biến hoạt động trong cùng một phạm vi để minh họa rằng `RefCell<T>` ngăn chúng ta làm điều này lúc chạy.
 
-<Listing number="15-23" file-name="src/lib.rs" caption="Creating two mutable references in the same scope to see that `RefCell<T>` will panic">
+<Listing number="15-23" file-name="src/lib.rs" caption="Tạo hai tham chiếu khả biến trong cùng một phạm vi để thấy `RefCell<T>` sẽ panic">
 
 ```rust,ignore,panics
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-23/src/lib.rs:here}}
@@ -271,52 +141,28 @@ at runtime.
 
 </Listing>
 
-We create a variable `one_borrow` for the `RefMut<T>` smart pointer returned
-from `borrow_mut`. Then, we create another mutable borrow in the same way in
-the variable `two_borrow`. This makes two mutable references in the same scope,
-which isn’t allowed. When we run the tests for our library, the code in Listing
-15-23 will compile without any errors, but the test will fail:
+Chúng ta tạo một biến `one_borrow` cho con trỏ thông minh `RefMut<T>` được trả về từ `borrow_mut`. Sau đó, chúng ta tạo một borrow khả biến khác theo cùng cách trong biến `two_borrow`. Điều này tạo hai tham chiếu khả biến trong cùng một phạm vi, điều không được phép. Khi chúng ta chạy các kiểm thử cho thư viện, mã trong Listing 15-23 sẽ biên dịch không có lỗi nào, nhưng kiểm thử sẽ thất bại:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-23/output.txt}}
 ```
 
-Notice that the code panicked with the message `already borrowed:
-BorrowMutError`. This is how `RefCell<T>` handles violations of the borrowing
-rules at runtime.
+Lưu ý rằng mã đã panic với thông điệp `already borrowed: BorrowMutError`. Đây là cách `RefCell<T>` xử lý các vi phạm quy tắc borrowing lúc chạy.
 
-Choosing to catch borrowing errors at runtime rather than compile time, as
-we’ve done here, means you’d potentially be finding mistakes in your code later
-in the development process: possibly not until your code was deployed to
-production. Also, your code would incur a small runtime performance penalty as
-a result of keeping track of the borrows at runtime rather than compile time.
-However, using `RefCell<T>` makes it possible to write a mock object that can
-modify itself to keep track of the messages it has seen while you’re using it
-in a context where only immutable values are allowed. You can use `RefCell<T>`
-despite its trade-offs to get more functionality than regular references
-provide.
+Chọn bắt lỗi borrowing lúc chạy thay vì lúc biên dịch, như chúng ta đã làm ở đây, nghĩa là bạn có thể phát hiện sai sót trong mã của mình muộn hơn trong quá trình phát triển: có thể không cho đến khi mã của bạn được triển khai lên production. Ngoài ra, mã của bạn sẽ chịu một hình phạt nhỏ về hiệu năng lúc chạy do việc theo dõi các borrow lúc chạy thay vì lúc biên dịch. Tuy nhiên, dùng `RefCell<T>` giúp có thể viết một mock object có thể tự sửa đổi để theo dõi các thông điệp nó đã thấy trong khi bạn đang dùng nó trong một ngữ cảnh chỉ cho phép các giá trị bất biến. Bạn có thể dùng `RefCell<T>` bất chấp các đánh đổi của nó để có thêm chức năng so với tham chiếu thông thường.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="having-multiple-owners-of-mutable-data-by-combining-rc-t-and-ref-cell-t"></a>
 <a id="allowing-multiple-owners-of-mutable-data-with-rct-and-refcellt"></a>
 
-### Allowing Multiple Owners of Mutable Data
+### Cho phép nhiều Owner của dữ liệu khả biến
 
-A common way to use `RefCell<T>` is in combination with `Rc<T>`. Recall that
-`Rc<T>` lets you have multiple owners of some data, but it only gives immutable
-access to that data. If you have an `Rc<T>` that holds a `RefCell<T>`, you can
-get a value that can have multiple owners _and_ that you can mutate!
+Một cách phổ biến để dùng `RefCell<T>` là kết hợp với `Rc<T>`. Hãy nhớ rằng `Rc<T>` cho phép bạn có nhiều owner của một số dữ liệu, nhưng nó chỉ cho truy cập bất biến vào dữ liệu đó. Nếu bạn có một `Rc<T>` chứa một `RefCell<T>`, bạn có thể có một giá trị có thể có nhiều owner _và_ bạn có thể thay đổi!
 
-For example, recall the cons list example in Listing 15-18 where we used
-`Rc<T>` to allow multiple lists to share ownership of another list. Because
-`Rc<T>` holds only immutable values, we can’t change any of the values in the
-list once we’ve created them. Let’s add in `RefCell<T>` for its ability to
-change the values in the lists. Listing 15-24 shows that by using a
-`RefCell<T>` in the `Cons` definition, we can modify the value stored in all
-the lists.
+Ví dụ, hãy nhớ ví dụ cons list trong Listing 15-18 nơi chúng ta dùng `Rc<T>` để cho phép nhiều danh sách chia sẻ ownership của một danh sách khác. Vì `Rc<T>` chỉ chứa các giá trị bất biến, chúng ta không thể đổi bất kỳ giá trị nào trong danh sách sau khi đã tạo chúng. Hãy thêm `RefCell<T>` vì khả năng thay đổi giá trị trong các danh sách. Listing 15-24 cho thấy rằng bằng cách dùng `RefCell<T>` trong định nghĩa `Cons`, chúng ta có thể sửa giá trị được lưu trong tất cả các danh sách.
 
-<Listing number="15-24" file-name="src/main.rs" caption="Using `Rc<RefCell<i32>>` to create a `List` that we can mutate">
+<Listing number="15-24" file-name="src/main.rs" caption="Dùng `Rc<RefCell<i32>>` để tạo một `List` mà chúng ta có thể thay đổi">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-24/src/main.rs}}
@@ -324,38 +170,18 @@ the lists.
 
 </Listing>
 
-We create a value that is an instance of `Rc<RefCell<i32>>` and store it in a
-variable named `value` so that we can access it directly later. Then, we create
-a `List` in `a` with a `Cons` variant that holds `value`. We need to clone
-`value` so that both `a` and `value` have ownership of the inner `5` value
-rather than transferring ownership from `value` to `a` or having `a` borrow
-from `value`.
+Chúng ta tạo một giá trị là một instance của `Rc<RefCell<i32>>` và lưu nó trong một biến tên `value` để chúng ta có thể truy cập nó trực tiếp sau. Sau đó, chúng ta tạo một `List` trong `a` với một variant `Cons` chứa `value`. Chúng ta cần clone `value` để cả `a` và `value` đều có ownership của giá trị bên trong `5` thay vì chuyển ownership từ `value` sang `a` hoặc để `a` mượn từ `value`.
 
-We wrap the list `a` in an `Rc<T>` so that when we create lists `b` and `c`,
-they can both refer to `a`, which is what we did in Listing 15-18.
+Chúng ta bọc danh sách `a` trong một `Rc<T>` để khi chúng ta tạo các danh sách `b` và `c`, chúng đều có thể tham chiếu đến `a`, đó là điều chúng ta đã làm trong Listing 15-18.
 
-After we’ve created the lists in `a`, `b`, and `c`, we want to add 10 to the
-value in `value`. We do this by calling `borrow_mut` on `value`, which uses the
-automatic dereferencing feature we discussed in [“Where’s the `->`
-Operator?”][wheres-the---operator]<!-- ignore --> in Chapter 5 to dereference
-the `Rc<T>` to the inner `RefCell<T>` value. The `borrow_mut` method returns a
-`RefMut<T>` smart pointer, and we use the dereference operator on it and change
-the inner value.
+Sau khi chúng ta đã tạo các danh sách trong `a`, `b` và `c`, chúng ta muốn cộng 10 vào giá trị trong `value`. Chúng ta làm điều này bằng cách gọi `borrow_mut` trên `value`, dùng tính năng tham chiếu tự động mà chúng ta đã thảo luận trong [“Toán tử `->` đâu rồi?”][wheres-the---operator]<!-- ignore --> ở Chương 5 để giải tham chiếu `Rc<T>` thành giá trị `RefCell<T>` bên trong. Phương thức `borrow_mut` trả về một con trỏ thông minh `RefMut<T>`, và chúng ta dùng toán tử giải tham chiếu trên nó và đổi giá trị bên trong.
 
-When we print `a`, `b`, and `c`, we can see that they all have the modified
-value of `15` rather than `5`:
+Khi chúng ta in `a`, `b` và `c`, chúng ta có thể thấy tất cả đều có giá trị đã sửa là `15` thay vì `5`:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-24/output.txt}}
 ```
 
-This technique is pretty neat! By using `RefCell<T>`, we have an outwardly
-immutable `List` value. But we can use the methods on `RefCell<T>` that provide
-access to its interior mutability so that we can modify our data when we need
-to. The runtime checks of the borrowing rules protect us from data races, and
-it’s sometimes worth trading a bit of speed for this flexibility in our data
-structures. Note that `RefCell<T>` does not work for multithreaded code!
-`Mutex<T>` is the thread-safe version of `RefCell<T>`, and we’ll discuss
-`Mutex<T>` in Chapter 16.
+Kỹ thuật này khá gọn! Bằng cách dùng `RefCell<T>`, chúng ta có một giá trị `List` bất biến ở bên ngoài. Nhưng chúng ta có thể dùng các phương thức trên `RefCell<T>` cung cấp quyền truy cập vào interior mutability của nó để chúng ta có thể sửa dữ liệu khi cần. Các bước kiểm tra lúc chạy các quy tắc borrowing bảo vệ chúng ta khỏi data race, và đôi khi đáng đánh đổi một chút tốc độ để có sự linh hoạt này trong các cấu trúc dữ liệu của chúng ta. Lưu ý rằng `RefCell<T>` không hoạt động với mã đa luồng! `Mutex<T>` là phiên bản an toàn luồng của `RefCell<T>`, và chúng ta sẽ thảo luận `Mutex<T>` ở Chương 16.
 
 [wheres-the---operator]: ch05-03-method-syntax.html#wheres-the---operator

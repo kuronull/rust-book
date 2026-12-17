@@ -1,41 +1,23 @@
-# Final Project: Building a Multithreaded Web Server
+# Dự án cuối: Xây dựng máy chủ web đa luồng
 
-It’s been a long journey, but we’ve reached the end of the book. In this
-chapter, we’ll build one more project together to demonstrate some of the
-concepts we covered in the final chapters, as well as recap some earlier
-lessons.
+Đó là một hành trình dài, nhưng chúng ta đã đến cuối cuốn sách. Trong chương này, chúng ta sẽ cùng nhau xây dựng thêm một dự án để minh họa một số khái niệm đã đề cập trong các chương cuối, cũng như ôn lại một số bài học trước đó.
 
-For our final project, we’ll make a web server that says “Hello!” and looks like
-Figure 21-1 in a web browser.
+Cho dự án cuối của chúng ta, chúng ta sẽ làm một máy chủ web nói “Hello!” và trông giống Hình 21-1 trong trình duyệt web.
 
-Here is our plan for building the web server:
+Đây là kế hoạch của chúng ta để xây dựng máy chủ web:
 
-1. Learn a bit about TCP and HTTP.
-2. Listen for TCP connections on a socket.
-3. Parse a small number of HTTP requests.
-4. Create a proper HTTP response.
-5. Improve the throughput of our server with a thread pool.
+1. Tìm hiểu một chút về TCP và HTTP.
+2. Lắng nghe các kết nối TCP trên một socket.
+3. Phân tích một số ít yêu cầu HTTP.
+4. Tạo một phản hồi HTTP đúng chuẩn.
+5. Cải thiện thông lượng của máy chủ bằng một thread pool.
 
-<img alt="Screenshot of a web browser visiting the address 127.0.0.1:8080 displaying a webpage with the text content “Hello! Hi from Rust”" src="img/trpl21-01.png" class="center" style="width: 50%;" />
+<img alt="Ảnh chụp màn hình một trình duyệt web truy cập địa chỉ 127.0.0.1:8080 hiển thị một trang web với nội dung văn bản “Hello! Hi from Rust”" src="img/trpl21-01.png" class="center" style="width: 50%;" />
 
-<span class="caption">Figure 21-1: Our final shared project</span>
+<span class="caption">Hình 21-1: Dự án chung cuối cùng của chúng ta</span>
 
-Before we get started, we should mention two details. First, the method we’ll
-use won’t be the best way to build a web server with Rust. Community members
-have published a number of production-ready crates available at
-[crates.io](https://crates.io/) that provide more complete web server and
-thread pool implementations than we’ll build. However, our intention in this
-chapter is to help you learn, not to take the easy route. Because Rust is a
-systems programming language, we can choose the level of abstraction we want to
-work with and can go to a lower level than is possible or practical in other
-languages.
+Trước khi bắt đầu, chúng ta nên đề cập hai chi tiết. Thứ nhất, phương pháp chúng ta dùng sẽ không phải là cách tốt nhất để xây dựng một máy chủ web bằng Rust. Các thành viên cộng đồng đã xuất bản nhiều crate sẵn sàng cho production trên [crates.io](https://crates.io/) cung cấp các cài đặt máy chủ web và thread pool đầy đủ hơn những gì chúng ta sẽ xây dựng. Tuy nhiên, ý định của chúng ta trong chương này là giúp bạn học, không phải đi đường tắt. Vì Rust là một ngôn ngữ lập trình hệ thống, chúng ta có thể chọn mức trừu tượng mình muốn làm việc và có thể đi xuống mức thấp hơn mức có thể hoặc thực tế trong các ngôn ngữ khác.
 
-Second, we will not be using async and await here. Building a thread pool is a
-big enough challenge on its own, without adding in building an async runtime!
-However, we will note how async and await might be applicable to some of the
-same problems we will see in this chapter. Ultimately, as we noted back in
-Chapter 17, many async runtimes use thread pools for managing their work.
+Thứ hai, chúng ta sẽ không dùng async và await ở đây. Xây dựng một thread pool đã là một thử thách đủ lớn rồi, không cần thêm việc xây dựng một async runtime! Tuy nhiên, chúng ta sẽ lưu ý cách async và await có thể áp dụng cho một số vấn đề tương tự mà chúng ta sẽ thấy trong chương này. Cuối cùng, như chúng ta đã lưu ý ở Chương 17, nhiều async runtime dùng thread pool để quản lý công việc của chúng.
 
-We’ll therefore write the basic HTTP server and thread pool manually so that
-you can learn the general ideas and techniques behind the crates you might use
-in the future.
+Do đó chúng ta sẽ viết thủ công máy chủ HTTP cơ bản và thread pool để bạn có thể học các ý tưởng và kỹ thuật chung đằng sau các crate bạn có thể dùng trong tương lai.

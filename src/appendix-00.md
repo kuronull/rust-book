@@ -1,4 +1,3 @@
-# Appendix
+# Phụ lục
 
-The following sections contain reference material you may find useful in your
-Rust journey.
+Các mục sau chứa tài liệu tham khảo mà bạn có thể thấy hữu ích trong hành trình Rust của mình.

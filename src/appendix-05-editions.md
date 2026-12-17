@@ -1,59 +1,27 @@
-## Appendix E: Editions
+## Phụ lục E: Edition
 
-In Chapter 1, you saw that `cargo new` adds a bit of metadata to your
-_Cargo.toml_ file about an edition. This appendix talks about what that means!
+Ở Chương 1, bạn đã thấy `cargo new` thêm một chút metadata về edition vào file _Cargo.toml_ của bạn. Phụ lục này nói về ý nghĩa của điều đó!
 
-The Rust language and compiler have a six-week release cycle, meaning users get
-a constant stream of new features. Other programming languages release larger
-changes less often; Rust releases smaller updates more frequently. After a
-while, all of these tiny changes add up. But from release to release, it can be
-difficult to look back and say, “Wow, between Rust 1.10 and Rust 1.31, Rust has
-changed a lot!”
+Ngôn ngữ và trình biên dịch Rust có chu kỳ phát hành sáu tuần, nghĩa là người dùng nhận được một dòng chảy liên tục các tính năng mới. Các ngôn ngữ lập trình khác phát hành các thay đổi lớn hơn ít thường xuyên hơn; Rust phát hành các bản cập nhật nhỏ hơn thường xuyên hơn. Sau một thời gian, tất cả những thay đổi nhỏ này cộng dồn lại. Nhưng từ bản phát hành này sang bản khác, có thể khó nhìn lại và nói, “Chà, giữa Rust 1.10 và Rust 1.31, Rust đã thay đổi rất nhiều!”
 
-Every three years or so, the Rust team produces a new Rust _edition_. Each
-edition brings together the features that have landed into a clear package with
-fully updated documentation and tooling. New editions ship as part of the usual
-six-week release process.
+Cứ khoảng ba năm, nhóm Rust tạo ra một _edition_ Rust mới. Mỗi edition tập hợp các tính năng đã được đưa vào thành một gói rõ ràng với tài liệu và công cụ được cập nhật đầy đủ. Các edition mới được phát hành như một phần của quy trình phát hành sáu tuần thông thường.
 
-Editions serve different purposes for different people:
+Edition phục vụ các mục đích khác nhau cho những người khác nhau:
 
-- For active Rust users, a new edition brings together incremental changes into
-  an easy-to-understand package.
-- For non-users, a new edition signals that some major advancements have
-  landed, which might make Rust worth another look.
-- For those developing Rust, a new edition provides a rallying point for the
-  project as a whole.
+- Với những người dùng Rust tích cực, một edition mới tập hợp các thay đổi gia tăng thành một gói dễ hiểu.
+- Với những người chưa dùng, một edition mới báo hiệu rằng một số tiến bộ lớn đã được đưa vào, có thể khiến Rust đáng để xem xét lại.
+- Với những người phát triển Rust, một edition mới cung cấp một điểm tập hợp cho toàn bộ dự án.
 
-At the time of this writing, four Rust editions are available: Rust 2015, Rust
-2018, Rust 2021, and Rust 2024. This book is written using Rust 2024 edition
-idioms.
+Tại thời điểm viết, có bốn edition Rust: Rust 2015, Rust 2018, Rust 2021 và Rust 2024. Cuốn sách này được viết theo các thành ngữ của edition Rust 2024.
 
-The `edition` key in _Cargo.toml_ indicates which edition the compiler should
-use for your code. If the key doesn’t exist, Rust uses `2015` as the edition
-value for backward compatibility reasons.
+Khóa `edition` trong _Cargo.toml_ cho biết trình biên dịch nên dùng edition nào cho mã của bạn. Nếu khóa không tồn tại, Rust dùng `2015` làm giá trị edition vì lý do tương thích ngược.
 
-Each project can opt in to an edition other than the default 2015 edition.
-Editions can contain incompatible changes, such as including a new keyword that
-conflicts with identifiers in code. However, unless you opt in to those
-changes, your code will continue to compile even as you upgrade the Rust
-compiler version you use.
+Mỗi dự án có thể chọn dùng một edition khác với edition 2015 mặc định. Edition có thể chứa các thay đổi không tương thích, chẳng hạn bao gồm một từ khóa mới xung đột với các định danh trong mã. Tuy nhiên, trừ khi bạn chọn dùng các thay đổi đó, mã của bạn sẽ tiếp tục biên dịch ngay cả khi bạn nâng cấp phiên bản trình biên dịch Rust bạn dùng.
 
-All Rust compiler versions support any edition that existed prior to that
-compiler’s release, and they can link crates of any supported editions
-together. Edition changes only affect the way the compiler initially parses
-code. Therefore, if you’re using Rust 2015 and one of your dependencies uses
-Rust 2018, your project will compile and be able to use that dependency. The
-opposite situation, where your project uses Rust 2018 and a dependency uses
-Rust 2015, works as well.
+Tất cả các phiên bản trình biên dịch Rust hỗ trợ bất kỳ edition nào tồn tại trước bản phát hành của trình biên dịch đó, và chúng có thể liên kết các crate của bất kỳ edition được hỗ trợ nào với nhau. Thay đổi edition chỉ ảnh hưởng cách trình biên dịch ban đầu phân tích mã. Do đó, nếu bạn đang dùng Rust 2015 và một trong các dependency của bạn dùng Rust 2018, dự án của bạn sẽ biên dịch và có thể dùng dependency đó. Tình huống ngược lại, nơi dự án của bạn dùng Rust 2018 và một dependency dùng Rust 2015, cũng hoạt động.
 
-To be clear: Most features will be available on all editions. Developers using
-any Rust edition will continue to see improvements as new stable releases are
-made. However, in some cases, mainly when new keywords are added, some new
-features might only be available in later editions. You will need to switch
-editions if you want to take advantage of such features.
+Nói rõ: hầu hết các tính năng sẽ có sẵn trên tất cả các edition. Các nhà phát triển dùng bất kỳ edition Rust nào sẽ tiếp tục thấy các cải tiến khi các bản phát hành stable mới được tạo ra. Tuy nhiên, trong một số trường hợp, chủ yếu khi các từ khóa mới được thêm vào, một số tính năng mới có thể chỉ có sẵn ở các edition sau. Bạn sẽ cần chuyển edition nếu muốn tận dụng các tính năng như vậy.
 
-For more details, see [_The Rust Edition Guide_][edition-guide]. This is a
-complete book that enumerates the differences between editions and explains how
-to automatically upgrade your code to a new edition via `cargo fix`.
+Để biết thêm chi tiết, xem [_The Rust Edition Guide_][edition-guide]. Đây là một cuốn sách hoàn chỉnh liệt kê các khác biệt giữa các edition và giải thích cách tự động nâng cấp mã của bạn lên một edition mới qua `cargo fix`.
 
 [edition-guide]: https://doc.rust-lang.org/stable/edition-guide

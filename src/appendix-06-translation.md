@@ -1,7 +1,11 @@
-## Appendix F: Translations of the Book
+## Phụ lục F: Các bản dịch của cuốn sách
 
-For resources in languages other than English. Most are still in progress; see
-[the Translations label][label] to help or let us know about a new translation!
+Các tài liệu bằng ngôn ngữ khác ngoài tiếng Anh. Hầu hết vẫn đang trong quá trình thực hiện; xem
+[nhãn Translations][label] để giúp đỡ hoặc cho chúng tôi biết về một bản dịch mới!
+
+Bản tiếng Việt bạn đang đọc là một bản dịch của cuốn sách gốc (cập nhật theo kho
+[rust-lang/book](https://github.com/rust-lang/book)), được đăng tải tại
+[kuronull/rust-book](https://github.com/kuronull/rust-book).
 
 [label]: https://github.com/rust-lang/book/issues?q=is%3Aopen+is%3Aissue+label%3ATranslations
 

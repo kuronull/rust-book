@@ -1,21 +1,12 @@
-## Reference Cycles Can Leak Memory
+## Vòng tham chiếu có thể gây rò rỉ bộ nhớ
 
-Rust’s memory safety guarantees make it difficult, but not impossible, to
-accidentally create memory that is never cleaned up (known as a _memory leak_).
-Preventing memory leaks entirely is not one of Rust’s guarantees, meaning
-memory leaks are memory safe in Rust. We can see that Rust allows memory leaks
-by using `Rc<T>` and `RefCell<T>`: It’s possible to create references where
-items refer to each other in a cycle. This creates memory leaks because the
-reference count of each item in the cycle will never reach 0, and the values
-will never be dropped.
+Các đảm bảo an toàn bộ nhớ của Rust làm cho việc vô tình tạo ra bộ nhớ không bao giờ được dọn dẹp (được gọi là _rò rỉ bộ nhớ - memory leak_) trở nên khó, nhưng không phải bất khả thi. Ngăn chặn hoàn toàn rò rỉ bộ nhớ không phải là một trong các đảm bảo của Rust, nghĩa là rò rỉ bộ nhớ là an toàn bộ nhớ trong Rust. Chúng ta có thể thấy Rust cho phép rò rỉ bộ nhớ bằng cách dùng `Rc<T>` và `RefCell<T>`: có thể tạo các tham chiếu mà các phần tử tham chiếu lẫn nhau theo vòng. Điều này tạo ra rò rỉ bộ nhớ vì số đếm tham chiếu của mỗi phần tử trong vòng sẽ không bao giờ đạt 0, và các giá trị sẽ không bao giờ bị drop.
 
-### Creating a Reference Cycle
+### Tạo một vòng tham chiếu
 
-Let’s look at how a reference cycle might happen and how to prevent it,
-starting with the definition of the `List` enum and a `tail` method in Listing
-15-25.
+Hãy xem một vòng tham chiếu có thể xảy ra thế nào và cách ngăn chặn nó, bắt đầu bằng định nghĩa enum `List` và một phương thức `tail` trong Listing 15-25.
 
-<Listing number="15-25" file-name="src/main.rs" caption="A cons list definition that holds a `RefCell<T>` so that we can modify what a `Cons` variant is referring to">
+<Listing number="15-25" file-name="src/main.rs" caption="Một định nghĩa cons list chứa một `RefCell<T>` để chúng ta có thể sửa thứ mà một variant `Cons` đang tham chiếu đến">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-25/src/main.rs:here}}
@@ -23,20 +14,11 @@ starting with the definition of the `List` enum and a `tail` method in Listing
 
 </Listing>
 
-We’re using another variation of the `List` definition from Listing 15-5. The
-second element in the `Cons` variant is now `RefCell<Rc<List>>`, meaning that
-instead of having the ability to modify the `i32` value as we did in Listing
-15-24, we want to modify the `List` value a `Cons` variant is pointing to.
-We’re also adding a `tail` method to make it convenient for us to access the
-second item if we have a `Cons` variant.
+Chúng ta đang dùng một biến thể khác của định nghĩa `List` từ Listing 15-5. Phần tử thứ hai trong variant `Cons` giờ là `RefCell<Rc<List>>`, nghĩa là thay vì có khả năng sửa giá trị `i32` như chúng ta đã làm trong Listing 15-24, chúng ta muốn sửa giá trị `List` mà một variant `Cons` đang trỏ tới. Chúng ta cũng đang thêm một phương thức `tail` để tiện cho chúng ta truy cập phần tử thứ hai nếu chúng ta có một variant `Cons`.
 
-In Listing 15-26, we’re adding a `main` function that uses the definitions in
-Listing 15-25. This code creates a list in `a` and a list in `b` that points to
-the list in `a`. Then, it modifies the list in `a` to point to `b`, creating a
-reference cycle. There are `println!` statements along the way to show what the
-reference counts are at various points in this process.
+Trong Listing 15-26, chúng ta đang thêm một hàm `main` dùng các định nghĩa trong Listing 15-25. Mã này tạo một danh sách trong `a` và một danh sách trong `b` trỏ đến danh sách trong `a`. Sau đó, nó sửa danh sách trong `a` để trỏ đến `b`, tạo một vòng tham chiếu. Có các câu lệnh `println!` dọc đường để cho thấy số đếm tham chiếu là bao nhiêu tại các điểm khác nhau trong quá trình này.
 
-<Listing number="15-26" file-name="src/main.rs" caption="Creating a reference cycle of two `List` values pointing to each other">
+<Listing number="15-26" file-name="src/main.rs" caption="Tạo một vòng tham chiếu gồm hai giá trị `List` trỏ đến nhau">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-26/src/main.rs:here}}
@@ -44,133 +26,63 @@ reference counts are at various points in this process.
 
 </Listing>
 
-We create an `Rc<List>` instance holding a `List` value in the variable `a`
-with an initial list of `5, Nil`. We then create an `Rc<List>` instance holding
-another `List` value in the variable `b` that contains the value `10` and
-points to the list in `a`.
+Chúng ta tạo một instance `Rc<List>` chứa một giá trị `List` trong biến `a` với một danh sách ban đầu là `5, Nil`. Sau đó chúng ta tạo một instance `Rc<List>` chứa một giá trị `List` khác trong biến `b` chứa giá trị `10` và trỏ đến danh sách trong `a`.
 
-We modify `a` so that it points to `b` instead of `Nil`, creating a cycle. We
-do that by using the `tail` method to get a reference to the
-`RefCell<Rc<List>>` in `a`, which we put in the variable `link`. Then, we use
-the `borrow_mut` method on the `RefCell<Rc<List>>` to change the value inside
-from an `Rc<List>` that holds a `Nil` value to the `Rc<List>` in `b`.
+Chúng ta sửa `a` để nó trỏ đến `b` thay vì `Nil`, tạo ra một vòng. Chúng ta làm điều đó bằng cách dùng phương thức `tail` để lấy một tham chiếu đến `RefCell<Rc<List>>` trong `a`, mà chúng ta đặt vào biến `link`. Sau đó, chúng ta dùng phương thức `borrow_mut` trên `RefCell<Rc<List>>` để đổi giá trị bên trong từ một `Rc<List>` chứa giá trị `Nil` thành `Rc<List>` trong `b`.
 
-When we run this code, keeping the last `println!` commented out for the
-moment, we’ll get this output:
+Khi chạy mã này, tạm thời giữ `println!` cuối cùng được chú thích, chúng ta sẽ nhận kết quả này:
 
 ```console
 {{#include ../listings/ch15-smart-pointers/listing-15-26/output.txt}}
 ```
 
-The reference count of the `Rc<List>` instances in both `a` and `b` is 2 after
-we change the list in `a` to point to `b`. At the end of `main`, Rust drops the
-variable `b`, which decreases the reference count of the `b` `Rc<List>`
-instance from 2 to 1. The memory that `Rc<List>` has on the heap won’t be
-dropped at this point because its reference count is 1, not 0. Then, Rust drops
-`a`, which decreases the reference count of the `a` `Rc<List>` instance from 2
-to 1 as well. This instance’s memory can’t be dropped either, because the other
-`Rc<List>` instance still refers to it. The memory allocated to the list will
-remain uncollected forever. To visualize this reference cycle, we’ve created
-the diagram in Figure 15-4.
+Số đếm tham chiếu của các instance `Rc<List>` trong cả `a` và `b` là 2 sau khi chúng ta đổi danh sách trong `a` để trỏ đến `b`. Ở cuối `main`, Rust drop biến `b`, làm giảm số đếm tham chiếu của instance `Rc<List>` của `b` từ 2 xuống 1. Bộ nhớ mà `Rc<List>` có trên heap sẽ không bị drop tại thời điểm này vì số đếm tham chiếu của nó là 1, không phải 0. Sau đó, Rust drop `a`, làm giảm số đếm tham chiếu của instance `Rc<List>` của `a` từ 2 xuống 1 cũng vậy. Bộ nhớ của instance này cũng không thể bị drop, vì instance `Rc<List>` kia vẫn tham chiếu đến nó. Bộ nhớ được cấp phát cho danh sách sẽ mãi mãi không được thu hồi. Để hình dung vòng tham chiếu này, chúng ta đã tạo sơ đồ trong Hình 15-4.
 
-<img alt="A rectangle labeled 'a' that points to a rectangle containing the integer 5. A rectangle labeled 'b' that points to a rectangle containing the integer 10. The rectangle containing 5 points to the rectangle containing 10, and the rectangle containing 10 points back to the rectangle containing 5, creating a cycle." src="img/trpl15-04.svg" class="center" />
+<img alt="Một hình chữ nhật có nhãn 'a' trỏ đến một hình chữ nhật chứa số nguyên 5. Một hình chữ nhật có nhãn 'b' trỏ đến một hình chữ nhật chứa số nguyên 10. Hình chữ nhật chứa 5 trỏ đến hình chữ nhật chứa 10, và hình chữ nhật chứa 10 trỏ ngược lại hình chữ nhật chứa 5, tạo thành một vòng." src="img/trpl15-04.svg" class="center" />
 
-<span class="caption">Figure 15-4: A reference cycle of lists `a` and `b`
-pointing to each other</span>
+<span class="caption">Hình 15-4: Một vòng tham chiếu của các danh sách `a` và `b` trỏ đến nhau</span>
 
-If you uncomment the last `println!` and run the program, Rust will try to
-print this cycle with `a` pointing to `b` pointing to `a` and so forth until it
-overflows the stack.
+Nếu bạn bỏ chú thích `println!` cuối cùng và chạy chương trình, Rust sẽ cố in vòng này với `a` trỏ đến `b` trỏ đến `a` và cứ thế cho đến khi nó làm tràn stack.
 
-Compared to a real-world program, the consequences of creating a reference
-cycle in this example aren’t very dire: Right after we create the reference
-cycle, the program ends. However, if a more complex program allocated lots of
-memory in a cycle and held onto it for a long time, the program would use more
-memory than it needed and might overwhelm the system, causing it to run out of
-available memory.
+So với một chương trình thực tế, hậu quả của việc tạo một vòng tham chiếu trong ví dụ này không quá nghiêm trọng: ngay sau khi chúng ta tạo vòng tham chiếu, chương trình kết thúc. Tuy nhiên, nếu một chương trình phức tạp hơn cấp phát nhiều bộ nhớ trong một vòng và giữ nó trong một thời gian dài, chương trình sẽ dùng nhiều bộ nhớ hơn mức cần thiết và có thể làm quá tải hệ thống, khiến nó hết bộ nhớ khả dụng.
 
-Creating reference cycles is not easily done, but it’s not impossible either.
-If you have `RefCell<T>` values that contain `Rc<T>` values or similar nested
-combinations of types with interior mutability and reference counting, you must
-ensure that you don’t create cycles; you can’t rely on Rust to catch them.
-Creating a reference cycle would be a logic bug in your program that you should
-use automated tests, code reviews, and other software development practices to
-minimize.
+Tạo vòng tham chiếu không dễ làm, nhưng cũng không bất khả thi. Nếu bạn có các giá trị `RefCell<T>` chứa các giá trị `Rc<T>` hoặc các tổ hợp lồng nhau tương tự của các kiểu có interior mutability và đếm tham chiếu, bạn phải đảm bảo không tạo ra vòng; bạn không thể dựa vào Rust để bắt chúng. Tạo một vòng tham chiếu sẽ là một lỗi logic trong chương trình của bạn mà bạn nên dùng kiểm thử tự động, review mã, và các thực hành phát triển phần mềm khác để giảm thiểu.
 
-Another solution for avoiding reference cycles is reorganizing your data
-structures so that some references express ownership and some references don’t.
-As a result, you can have cycles made up of some ownership relationships and
-some non-ownership relationships, and only the ownership relationships affect
-whether or not a value can be dropped. In Listing 15-25, we always want `Cons`
-variants to own their list, so reorganizing the data structure isn’t possible.
-Let’s look at an example using graphs made up of parent nodes and child nodes
-to see when non-ownership relationships are an appropriate way to prevent
-reference cycles.
+Một giải pháp khác để tránh vòng tham chiếu là tổ chức lại cấu trúc dữ liệu của bạn để một số tham chiếu biểu diễn ownership và một số tham chiếu thì không. Kết quả là, bạn có thể có các vòng được tạo thành từ một số quan hệ ownership và một số quan hệ không phải ownership, và chỉ các quan hệ ownership ảnh hưởng đến việc một giá trị có thể bị drop hay không. Trong Listing 15-25, chúng ta luôn muốn các variant `Cons` sở hữu danh sách của chúng, nên việc tổ chức lại cấu trúc dữ liệu là không khả thi. Hãy xem một ví dụ dùng đồ thị gồm các nút cha và nút con để thấy khi nào các quan hệ không phải ownership là cách phù hợp để ngăn vòng tham chiếu.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="preventing-reference-cycles-turning-an-rct-into-a-weakt"></a>
 
-### Preventing Reference Cycles Using `Weak<T>`
+### Ngăn vòng tham chiếu bằng `Weak<T>`
 
-So far, we’ve demonstrated that calling `Rc::clone` increases the
-`strong_count` of an `Rc<T>` instance, and an `Rc<T>` instance is only cleaned
-up if its `strong_count` is 0. You can also create a weak reference to the
-value within an `Rc<T>` instance by calling `Rc::downgrade` and passing a
-reference to the `Rc<T>`. *Strong references* are how you can share ownership
-of an `Rc<T>` instance. *Weak references* don’t express an ownership
-relationship, and their count doesn’t affect when an `Rc<T>` instance is
-cleaned up. They won’t cause a reference cycle, because any cycle involving
-some weak references will be broken once the strong reference count of values
-involved is 0.
+Cho đến giờ, chúng ta đã minh họa rằng gọi `Rc::clone` làm tăng `strong_count` của một instance `Rc<T>`, và một instance `Rc<T>` chỉ được dọn dẹp nếu `strong_count` của nó là 0. Bạn cũng có thể tạo một tham chiếu yếu (weak reference) đến giá trị bên trong một instance `Rc<T>` bằng cách gọi `Rc::downgrade` và truyền một tham chiếu đến `Rc<T>`. *Tham chiếu mạnh (strong reference)* là cách bạn có thể chia sẻ ownership của một instance `Rc<T>`. *Tham chiếu yếu (weak reference)* không biểu diễn một quan hệ ownership, và số đếm của chúng không ảnh hưởng đến việc khi nào một instance `Rc<T>` được dọn dẹp. Chúng sẽ không gây ra vòng tham chiếu, vì bất kỳ vòng nào liên quan đến một số tham chiếu yếu sẽ bị phá vỡ một khi số đếm tham chiếu mạnh của các giá trị liên quan là 0.
 
-When you call `Rc::downgrade`, you get a smart pointer of type `Weak<T>`.
-Instead of increasing the `strong_count` in the `Rc<T>` instance by 1, calling
-`Rc::downgrade` increases the `weak_count` by 1. The `Rc<T>` type uses
-`weak_count` to keep track of how many `Weak<T>` references exist, similar to
-`strong_count`. The difference is the `weak_count` doesn’t need to be 0 for the
-`Rc<T>` instance to be cleaned up.
+Khi bạn gọi `Rc::downgrade`, bạn nhận một con trỏ thông minh kiểu `Weak<T>`. Thay vì tăng `strong_count` trong instance `Rc<T>` lên 1, gọi `Rc::downgrade` tăng `weak_count` lên 1. Kiểu `Rc<T>` dùng `weak_count` để theo dõi có bao nhiêu tham chiếu `Weak<T>` tồn tại, tương tự `strong_count`. Điểm khác biệt là `weak_count` không cần là 0 để instance `Rc<T>` được dọn dẹp.
 
-Because the value that `Weak<T>` references might have been dropped, to do
-anything with the value that a `Weak<T>` is pointing to you must make sure the
-value still exists. Do this by calling the `upgrade` method on a `Weak<T>`
-instance, which will return an `Option<Rc<T>>`. You’ll get a result of `Some`
-if the `Rc<T>` value has not been dropped yet and a result of `None` if the
-`Rc<T>` value has been dropped. Because `upgrade` returns an `Option<Rc<T>>`,
-Rust will ensure that the `Some` case and the `None` case are handled, and
-there won’t be an invalid pointer.
+Vì giá trị mà `Weak<T>` tham chiếu đến có thể đã bị drop, để làm bất cứ điều gì với giá trị mà một `Weak<T>` đang trỏ tới, bạn phải đảm bảo giá trị đó vẫn còn tồn tại. Hãy làm điều này bằng cách gọi phương thức `upgrade` trên một instance `Weak<T>`, sẽ trả về một `Option<Rc<T>>`. Bạn sẽ nhận kết quả `Some` nếu giá trị `Rc<T>` chưa bị drop và kết quả `None` nếu giá trị `Rc<T>` đã bị drop. Vì `upgrade` trả về một `Option<Rc<T>>`, Rust sẽ đảm bảo rằng trường hợp `Some` và trường hợp `None` được xử lý, và sẽ không có con trỏ không hợp lệ.
 
-As an example, rather than using a list whose items know only about the next
-item, we’ll create a tree whose items know about their child items _and_ their
-parent items.
+Là một ví dụ, thay vì dùng một danh sách mà các phần tử chỉ biết về phần tử tiếp theo, chúng ta sẽ tạo một cây mà các phần tử biết về các phần tử con của chúng _và_ các phần tử cha của chúng.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="creating-a-tree-data-structure-a-node-with-child-nodes"></a>
 
-#### Creating a Tree Data Structure
+#### Tạo một cấu trúc dữ liệu cây
 
-To start, we’ll build a tree with nodes that know about their child nodes.
-We’ll create a struct named `Node` that holds its own `i32` value as well as
-references to its child `Node` values:
+Để bắt đầu, chúng ta sẽ xây dựng một cây với các nút biết về các nút con của chúng. Chúng ta sẽ tạo một struct tên `Node` chứa giá trị `i32` của chính nó cũng như các tham chiếu đến các giá trị `Node` con của nó:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-27/src/main.rs:here}}
 ```
 
-We want a `Node` to own its children, and we want to share that ownership with
-variables so that we can access each `Node` in the tree directly. To do this,
-we define the `Vec<T>` items to be values of type `Rc<Node>`. We also want to
-modify which nodes are children of another node, so we have a `RefCell<T>` in
-`children` around the `Vec<Rc<Node>>`.
+Chúng ta muốn một `Node` sở hữu các con của nó, và chúng ta muốn chia sẻ ownership đó với các biến để có thể truy cập từng `Node` trong cây trực tiếp. Để làm vậy, chúng ta định nghĩa các phần tử `Vec<T>` là các giá trị kiểu `Rc<Node>`. Chúng ta cũng muốn sửa nút nào là con của một nút khác, nên chúng ta có một `RefCell<T>` trong `children` bao quanh `Vec<Rc<Node>>`.
 
-Next, we’ll use our struct definition and create one `Node` instance named
-`leaf` with the value `3` and no children, and another instance named `branch`
-with the value `5` and `leaf` as one of its children, as shown in Listing 15-27.
+Tiếp theo, chúng ta sẽ dùng định nghĩa struct của mình và tạo một instance `Node` tên `leaf` với giá trị `3` và không có con, và một instance khác tên `branch` với giá trị `5` và `leaf` là một trong các con của nó, như trong Listing 15-27.
 
-<Listing number="15-27" file-name="src/main.rs" caption="Creating a `leaf` node with no children and a `branch` node with `leaf` as one of its children">
+<Listing number="15-27" file-name="src/main.rs" caption="Tạo một nút `leaf` không có con và một nút `branch` có `leaf` là một trong các con của nó">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-27/src/main.rs:there}}
@@ -178,42 +90,25 @@ with the value `5` and `leaf` as one of its children, as shown in Listing 15-27.
 
 </Listing>
 
-We clone the `Rc<Node>` in `leaf` and store that in `branch`, meaning the
-`Node` in `leaf` now has two owners: `leaf` and `branch`. We can get from
-`branch` to `leaf` through `branch.children`, but there’s no way to get from
-`leaf` to `branch`. The reason is that `leaf` has no reference to `branch` and
-doesn’t know they’re related. We want `leaf` to know that `branch` is its
-parent. We’ll do that next.
+Chúng ta clone `Rc<Node>` trong `leaf` và lưu nó trong `branch`, nghĩa là `Node` trong `leaf` giờ có hai owner: `leaf` và `branch`. Chúng ta có thể đi từ `branch` đến `leaf` thông qua `branch.children`, nhưng không có cách nào đi từ `leaf` đến `branch`. Lý do là `leaf` không có tham chiếu đến `branch` và không biết chúng có liên quan. Chúng ta muốn `leaf` biết rằng `branch` là cha của nó. Chúng ta sẽ làm điều đó tiếp theo.
 
-#### Adding a Reference from a Child to Its Parent
+#### Thêm tham chiếu từ con đến cha
 
-To make the child node aware of its parent, we need to add a `parent` field to
-our `Node` struct definition. The trouble is in deciding what the type of
-`parent` should be. We know it can’t contain an `Rc<T>`, because that would
-create a reference cycle with `leaf.parent` pointing to `branch` and
-`branch.children` pointing to `leaf`, which would cause their `strong_count`
-values to never be 0.
+Để làm cho nút con biết về cha của nó, chúng ta cần thêm một trường `parent` vào định nghĩa struct `Node` của chúng ta. Rắc rối là quyết định kiểu của `parent` nên là gì. Chúng ta biết nó không thể chứa một `Rc<T>`, vì điều đó sẽ tạo một vòng tham chiếu với `leaf.parent` trỏ đến `branch` và `branch.children` trỏ đến `leaf`, khiến các giá trị `strong_count` của chúng không bao giờ là 0.
 
-Thinking about the relationships another way, a parent node should own its
-children: If a parent node is dropped, its child nodes should be dropped as
-well. However, a child should not own its parent: If we drop a child node, the
-parent should still exist. This is a case for weak references!
+Nghĩ về các quan hệ theo cách khác, một nút cha nên sở hữu các con của nó: nếu một nút cha bị drop, các nút con của nó cũng nên bị drop. Tuy nhiên, một nút con không nên sở hữu cha của nó: nếu chúng ta drop một nút con, nút cha vẫn nên tồn tại. Đây là trường hợp cho tham chiếu yếu!
 
-So, instead of `Rc<T>`, we’ll make the type of `parent` use `Weak<T>`,
-specifically a `RefCell<Weak<Node>>`. Now our `Node` struct definition looks
-like this:
+Vì vậy, thay vì `Rc<T>`, chúng ta sẽ làm kiểu của `parent` dùng `Weak<T>`, cụ thể là một `RefCell<Weak<Node>>`. Giờ định nghĩa struct `Node` của chúng ta trông như sau:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-28/src/main.rs:here}}
 ```
 
-A node will be able to refer to its parent node but doesn’t own its parent. In
-Listing 15-28, we update `main` to use this new definition so that the `leaf`
-node will have a way to refer to its parent, `branch`.
+Một nút sẽ có thể tham chiếu đến nút cha của nó nhưng không sở hữu cha của nó. Trong Listing 15-28, chúng ta cập nhật `main` để dùng định nghĩa mới này để nút `leaf` có cách tham chiếu đến cha của nó, `branch`.
 
-<Listing number="15-28" file-name="src/main.rs" caption="A `leaf` node with a weak reference to its parent node, `branch`">
+<Listing number="15-28" file-name="src/main.rs" caption="Một nút `leaf` có một tham chiếu yếu đến nút cha của nó, `branch`">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-28/src/main.rs:there}}
@@ -221,30 +116,17 @@ node will have a way to refer to its parent, `branch`.
 
 </Listing>
 
-Creating the `leaf` node looks similar to Listing 15-27 with the exception of
-the `parent` field: `leaf` starts out without a parent, so we create a new,
-empty `Weak<Node>` reference instance.
+Việc tạo nút `leaf` trông tương tự Listing 15-27 ngoại trừ trường `parent`: `leaf` bắt đầu không có cha, nên chúng ta tạo một instance tham chiếu `Weak<Node>` mới, rỗng.
 
-At this point, when we try to get a reference to the parent of `leaf` by using
-the `upgrade` method, we get a `None` value. We see this in the output from the
-first `println!` statement:
+Tại thời điểm này, khi chúng ta cố lấy một tham chiếu đến cha của `leaf` bằng phương thức `upgrade`, chúng ta nhận giá trị `None`. Chúng ta thấy điều này trong kết quả từ câu lệnh `println!` đầu tiên:
 
 ```text
 leaf parent = None
 ```
 
-When we create the `branch` node, it will also have a new `Weak<Node>`
-reference in the `parent` field because `branch` doesn’t have a parent node. We
-still have `leaf` as one of the children of `branch`. Once we have the `Node`
-instance in `branch`, we can modify `leaf` to give it a `Weak<Node>` reference
-to its parent. We use the `borrow_mut` method on the `RefCell<Weak<Node>>` in
-the `parent` field of `leaf`, and then we use the `Rc::downgrade` function to
-create a `Weak<Node>` reference to `branch` from the `Rc<Node>` in `branch`.
+Khi chúng ta tạo nút `branch`, nó cũng sẽ có một tham chiếu `Weak<Node>` mới trong trường `parent` vì `branch` không có nút cha. Chúng ta vẫn có `leaf` là một trong các con của `branch`. Khi chúng ta có instance `Node` trong `branch`, chúng ta có thể sửa `leaf` để cho nó một tham chiếu `Weak<Node>` đến cha của nó. Chúng ta dùng phương thức `borrow_mut` trên `RefCell<Weak<Node>>` trong trường `parent` của `leaf`, rồi chúng ta dùng hàm `Rc::downgrade` để tạo một tham chiếu `Weak<Node>` đến `branch` từ `Rc<Node>` trong `branch`.
 
-When we print the parent of `leaf` again, this time we’ll get a `Some` variant
-holding `branch`: Now `leaf` can access its parent! When we print `leaf`, we
-also avoid the cycle that eventually ended in a stack overflow like we had in
-Listing 15-26; the `Weak<Node>` references are printed as `(Weak)`:
+Khi chúng ta in cha của `leaf` lần nữa, lần này chúng ta sẽ nhận một variant `Some` chứa `branch`: giờ `leaf` có thể truy cập cha của nó! Khi chúng ta in `leaf`, chúng ta cũng tránh được vòng cuối cùng kết thúc bằng tràn stack như chúng ta đã có trong Listing 15-26; các tham chiếu `Weak<Node>` được in là `(Weak)`:
 
 ```text
 leaf parent = Some(Node { value: 5, parent: RefCell { value: (Weak) },
@@ -252,19 +134,13 @@ children: RefCell { value: [Node { value: 3, parent: RefCell { value: (Weak) },
 children: RefCell { value: [] } }] } })
 ```
 
-The lack of infinite output indicates that this code didn’t create a reference
-cycle. We can also tell this by looking at the values we get from calling
-`Rc::strong_count` and `Rc::weak_count`.
+Việc không có kết quả vô hạn cho thấy mã này không tạo vòng tham chiếu. Chúng ta cũng có thể biết điều này bằng cách xem các giá trị chúng ta nhận từ việc gọi `Rc::strong_count` và `Rc::weak_count`.
 
-#### Visualizing Changes to `strong_count` and `weak_count`
+#### Hình dung các thay đổi của `strong_count` và `weak_count`
 
-Let’s look at how the `strong_count` and `weak_count` values of the `Rc<Node>`
-instances change by creating a new inner scope and moving the creation of
-`branch` into that scope. By doing so, we can see what happens when `branch` is
-created and then dropped when it goes out of scope. The modifications are shown
-in Listing 15-29.
+Hãy xem các giá trị `strong_count` và `weak_count` của các instance `Rc<Node>` thay đổi thế nào bằng cách tạo một phạm vi bên trong mới và chuyển việc tạo `branch` vào phạm vi đó. Bằng cách làm vậy, chúng ta có thể thấy điều gì xảy ra khi `branch` được tạo rồi bị drop khi nó đi ra khỏi phạm vi. Các sửa đổi được trình bày trong Listing 15-29.
 
-<Listing number="15-29" file-name="src/main.rs" caption="Creating `branch` in an inner scope and examining strong and weak reference counts">
+<Listing number="15-29" file-name="src/main.rs" caption="Tạo `branch` trong một phạm vi bên trong và xem xét số đếm tham chiếu mạnh và yếu">
 
 ```rust
 {{#rustdoc_include ../listings/ch15-smart-pointers/listing-15-29/src/main.rs:here}}
@@ -272,52 +148,22 @@ in Listing 15-29.
 
 </Listing>
 
-After `leaf` is created, its `Rc<Node>` has a strong count of 1 and a weak
-count of 0. In the inner scope, we create `branch` and associate it with
-`leaf`, at which point when we print the counts, the `Rc<Node>` in `branch`
-will have a strong count of 1 and a weak count of 1 (for `leaf.parent` pointing
-to `branch` with a `Weak<Node>`). When we print the counts in `leaf`, we’ll see
-it will have a strong count of 2 because `branch` now has a clone of the
-`Rc<Node>` of `leaf` stored in `branch.children` but will still have a weak
-count of 0.
+Sau khi `leaf` được tạo, `Rc<Node>` của nó có số đếm mạnh là 1 và số đếm yếu là 0. Trong phạm vi bên trong, chúng ta tạo `branch` và liên kết nó với `leaf`, tại thời điểm đó khi chúng ta in các số đếm, `Rc<Node>` trong `branch` sẽ có số đếm mạnh là 1 và số đếm yếu là 1 (do `leaf.parent` trỏ đến `branch` bằng một `Weak<Node>`). Khi chúng ta in các số đếm trong `leaf`, chúng ta sẽ thấy nó có số đếm mạnh là 2 vì `branch` giờ có một bản clone của `Rc<Node>` của `leaf` được lưu trong `branch.children` nhưng vẫn có số đếm yếu là 0.
 
-When the inner scope ends, `branch` goes out of scope and the strong count of
-the `Rc<Node>` decreases to 0, so its `Node` is dropped. The weak count of 1
-from `leaf.parent` has no bearing on whether or not `Node` is dropped, so we
-don’t get any memory leaks!
+Khi phạm vi bên trong kết thúc, `branch` đi ra khỏi phạm vi và số đếm mạnh của `Rc<Node>` giảm xuống 0, nên `Node` của nó bị drop. Số đếm yếu là 1 từ `leaf.parent` không ảnh hưởng đến việc `Node` có bị drop hay không, nên chúng ta không bị rò rỉ bộ nhớ!
 
-If we try to access the parent of `leaf` after the end of the scope, we’ll get
-`None` again. At the end of the program, the `Rc<Node>` in `leaf` has a strong
-count of 1 and a weak count of 0 because the variable `leaf` is now the only
-reference to the `Rc<Node>` again.
+Nếu chúng ta cố truy cập cha của `leaf` sau khi phạm vi kết thúc, chúng ta sẽ lại nhận `None`. Ở cuối chương trình, `Rc<Node>` trong `leaf` có số đếm mạnh là 1 và số đếm yếu là 0 vì biến `leaf` giờ lại là tham chiếu duy nhất đến `Rc<Node>`.
 
-All of the logic that manages the counts and value dropping is built into
-`Rc<T>` and `Weak<T>` and their implementations of the `Drop` trait. By
-specifying that the relationship from a child to its parent should be a
-`Weak<T>` reference in the definition of `Node`, you’re able to have parent
-nodes point to child nodes and vice versa without creating a reference cycle
-and memory leaks.
+Toàn bộ logic quản lý các số đếm và việc drop giá trị được tích hợp sẵn trong `Rc<T>` và `Weak<T>` và các cài đặt trait `Drop` của chúng. Bằng cách chỉ định rằng quan hệ từ con đến cha của nó nên là một tham chiếu `Weak<T>` trong định nghĩa của `Node`, bạn có thể có các nút cha trỏ đến nút con và ngược lại mà không tạo vòng tham chiếu và rò rỉ bộ nhớ.
 
-## Summary
+## Tóm tắt
 
-This chapter covered how to use smart pointers to make different guarantees and
-trade-offs from those Rust makes by default with regular references. The
-`Box<T>` type has a known size and points to data allocated on the heap. The
-`Rc<T>` type keeps track of the number of references to data on the heap so
-that the data can have multiple owners. The `RefCell<T>` type with its interior
-mutability gives us a type that we can use when we need an immutable type but
-need to change an inner value of that type; it also enforces the borrowing
-rules at runtime instead of at compile time.
+Chương này đã đề cập cách dùng con trỏ thông minh để đưa ra các đảm bảo và đánh đổi khác với những gì Rust mặc định đưa ra với tham chiếu thông thường. Kiểu `Box<T>` có kích thước đã biết và trỏ đến dữ liệu được cấp phát trên heap. Kiểu `Rc<T>` theo dõi số lượng tham chiếu đến dữ liệu trên heap để dữ liệu có thể có nhiều owner. Kiểu `RefCell<T>` với interior mutability của nó cho chúng ta một kiểu có thể dùng khi cần một kiểu bất biến nhưng cần đổi một giá trị bên trong của kiểu đó; nó cũng thực thi các quy tắc borrowing lúc chạy thay vì lúc biên dịch.
 
-Also discussed were the `Deref` and `Drop` traits, which enable a lot of the
-functionality of smart pointers. We explored reference cycles that can cause
-memory leaks and how to prevent them using `Weak<T>`.
+Cũng đã thảo luận các trait `Deref` và `Drop`, vốn cho phép nhiều chức năng của con trỏ thông minh. Chúng ta đã khám phá vòng tham chiếu có thể gây rò rỉ bộ nhớ và cách ngăn chúng bằng `Weak<T>`.
 
-If this chapter has piqued your interest and you want to implement your own
-smart pointers, check out [“The Rustonomicon”][nomicon] for more useful
-information.
+Nếu chương này đã khơi gợi sự hứng thú của bạn và bạn muốn cài đặt con trỏ thông minh của riêng mình, hãy xem [“The Rustonomicon”][nomicon] để có thêm thông tin hữu ích.
 
-Next, we’ll talk about concurrency in Rust. You’ll even learn about a few new
-smart pointers.
+Tiếp theo, chúng ta sẽ nói về đồng thời trong Rust. Bạn thậm chí sẽ học về một vài con trỏ thông minh mới.
 
 [nomicon]: ../nomicon/index.html

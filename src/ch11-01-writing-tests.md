@@ -1,42 +1,27 @@
-## How to Write Tests
+## Cách viết kiểm thử
 
-_Tests_ are Rust functions that verify that the non-test code is functioning in
-the expected manner. The bodies of test functions typically perform these three
-actions:
+_Kiểm thử (test)_ là các hàm Rust xác minh rằng mã không phải kiểm thử đang hoạt động theo cách mong đợi. Thân của các hàm kiểm thử thường thực hiện ba hành động sau:
 
-- Set up any needed data or state.
-- Run the code you want to test.
-- Assert that the results are what you expect.
+- Thiết lập mọi dữ liệu hoặc trạng thái cần thiết.
+- Chạy mã bạn muốn kiểm thử.
+- Khẳng định (assert) rằng kết quả là những gì bạn mong đợi.
 
-Let’s look at the features Rust provides specifically for writing tests that
-take these actions, which include the `test` attribute, a few macros, and the
-`should_panic` attribute.
+Hãy xem các tính năng Rust cung cấp riêng cho việc viết kiểm thử thực hiện các hành động này, bao gồm thuộc tính `test`, một vài macro và thuộc tính `should_panic`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="the-anatomy-of-a-test-function"></a>
 
-### Structuring Test Functions
+### Cấu trúc hàm kiểm thử
 
-At its simplest, a test in Rust is a function that’s annotated with the `test`
-attribute. Attributes are metadata about pieces of Rust code; one example is
-the `derive` attribute we used with structs in Chapter 5. To change a function
-into a test function, add `#[test]` on the line before `fn`. When you run your
-tests with the `cargo test` command, Rust builds a test runner binary that runs
-the annotated functions and reports on whether each test function passes or
-fails.
+Ở dạng đơn giản nhất, một kiểm thử trong Rust là một hàm được chú thích bằng thuộc tính `test`. Thuộc tính là metadata về các đoạn mã Rust; một ví dụ là thuộc tính `derive` mà chúng ta đã dùng với struct ở Chương 5. Để biến một hàm thành hàm kiểm thử, hãy thêm `#[test]` vào dòng trước `fn`. Khi bạn chạy kiểm thử bằng lệnh `cargo test`,
+Rust xây dựng một file nhị phân test runner chạy các hàm được chú thích và báo cáo xem mỗi hàm kiểm thử đạt hay không đạt.
 
-Whenever we make a new library project with Cargo, a test module with a test
-function in it is automatically generated for us. This module gives you a
-template for writing your tests so that you don’t have to look up the exact
-structure and syntax every time you start a new project. You can add as many
-additional test functions and as many test modules as you want!
+Mỗi khi chúng ta tạo một dự án thư viện mới bằng Cargo, một module kiểm thử với một hàm kiểm thử bên trong được tự động sinh ra cho chúng ta. Module này cho bạn một khuôn mẫu để viết kiểm thử để bạn không phải tra cứu cấu trúc và cú pháp chính xác mỗi khi bắt đầu một dự án mới. Bạn có thể thêm bao nhiêu hàm kiểm thử và module kiểm thử bổ sung tùy ý!
 
-We’ll explore some aspects of how tests work by experimenting with the template
-test before we actually test any code. Then, we’ll write some real-world tests
-that call some code that we’ve written and assert that its behavior is correct.
+Chúng ta sẽ khám phá một số khía cạnh về cách kiểm thử hoạt động bằng cách thử nghiệm với kiểm thử mẫu trước khi thực sự kiểm thử bất kỳ mã nào. Sau đó, chúng ta sẽ viết một số kiểm thử thực tế gọi một số mã chúng ta đã viết và khẳng định hành vi của nó là đúng.
 
-Let’s create a new library project called `adder` that will add two numbers:
+Hãy tạo một dự án thư viện mới tên `adder` sẽ cộng hai số:
 
 ```console
 $ cargo new adder --lib
@@ -44,10 +29,9 @@ $ cargo new adder --lib
 $ cd adder
 ```
 
-The contents of the _src/lib.rs_ file in your `adder` library should look like
-Listing 11-1.
+Nội dung của file _src/lib.rs_ trong thư viện `adder` của bạn sẽ trông như Listing 11-1.
 
-<Listing number="11-1" file-name="src/lib.rs" caption="The code generated automatically by `cargo new`">
+<Listing number="11-1" file-name="src/lib.rs" caption="Mã được `cargo new` tự động sinh ra">
 
 <!-- manual-regeneration
 cd listings/ch11-writing-automated-tests
@@ -66,24 +50,15 @@ cd ../../..
 
 </Listing>
 
-The file starts with an example `add` function so that we have something to
-test.
+File bắt đầu bằng một hàm `add` ví dụ để chúng ta có thứ gì đó để kiểm thử.
 
-For now, let’s focus solely on the `it_works` function. Note the `#[test]`
-annotation: This attribute indicates this is a test function, so the test
-runner knows to treat this function as a test. We might also have non-test
-functions in the `tests` module to help set up common scenarios or perform
-common operations, so we always need to indicate which functions are tests.
+Hiện giờ, hãy chỉ tập trung vào hàm `it_works`. Lưu ý chú thích `#[test]`: thuộc tính này cho biết đây là một hàm kiểm thử, để test runner biết xử lý hàm này như một kiểm thử. Chúng ta cũng có thể có các hàm không phải kiểm thử trong module `tests` để giúp thiết lập các tình huống chung hoặc thực hiện các thao tác chung, nên chúng ta luôn cần chỉ ra hàm nào là kiểm thử.
 
-The example function body uses the `assert_eq!` macro to assert that `result`,
-which contains the result of calling `add` with 2 and 2, equals 4. This
-assertion serves as an example of the format for a typical test. Let’s run it
-to see that this test passes.
+Thân hàm ví dụ dùng macro `assert_eq!` để khẳng định rằng `result`, chứa kết quả của việc gọi `add` với 2 và 2, bằng 4. Khẳng định này đóng vai trò là ví dụ cho định dạng của một kiểm thử điển hình. Hãy chạy nó để thấy kiểm thử này đạt.
 
-The `cargo test` command runs all tests in our project, as shown in Listing
-11-2.
+Lệnh `cargo test` chạy tất cả kiểm thử trong dự án của chúng ta, như trong Listing 11-2.
 
-<Listing number="11-2" caption="The output from running the automatically generated test">
+<Listing number="11-2" caption="Kết quả khi chạy kiểm thử được tự động sinh ra">
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-01/output.txt}}
@@ -91,57 +66,31 @@ The `cargo test` command runs all tests in our project, as shown in Listing
 
 </Listing>
 
-Cargo compiled and ran the test. We see the line `running 1 test`. The next
-line shows the name of the generated test function, called `tests::it_works`,
-and that the result of running that test is `ok`. The overall summary `test
-result: ok.` means that all the tests passed, and the portion that reads `1
-passed; 0 failed` totals the number of tests that passed or failed.
+Cargo đã biên dịch và chạy kiểm thử. Chúng ta thấy dòng `running 1 test`. Dòng tiếp theo cho thấy tên của hàm kiểm thử được sinh ra, gọi là `tests::it_works`, và kết quả của việc chạy kiểm thử đó là `ok`. Phần tóm tắt tổng thể `test result: ok.` nghĩa là tất cả các kiểm thử đều đạt, và phần ghi `1 passed; 0 failed` tổng hợp số kiểm thử đạt hoặc không đạt.
 
-It’s possible to mark a test as ignored so that it doesn’t run in a particular
-instance; we’ll cover that in the [“Ignoring Tests Unless Specifically
-Requested”][ignoring]<!-- ignore --> section later in this chapter. Because we
-haven’t done that here, the summary shows `0 ignored`. We can also pass an
-argument to the `cargo test` command to run only tests whose name matches a
-string; this is called _filtering_, and we’ll cover it in the [“Running a
-Subset of Tests by Name”][subset]<!-- ignore --> section. Here, we haven’t
-filtered the tests being run, so the end of the summary shows `0 filtered out`.
+Có thể đánh dấu một kiểm thử là bị bỏ qua (ignored) để nó không chạy trong một trường hợp cụ thể; chúng ta sẽ đề cập điều đó trong mục [“Bỏ qua kiểm thử trừ khi được yêu cầu cụ thể”][ignoring]<!-- ignore --> ở phần sau của chương này. Vì chúng ta chưa làm vậy ở đây, phần tóm tắt cho thấy `0 ignored`. Chúng ta cũng có thể truyền một đối số cho lệnh `cargo test` để chỉ chạy các kiểm thử có tên khớp một chuỗi; việc này được gọi là _lọc (filtering)_, và chúng ta sẽ đề cập trong mục [“Chạy một tập con kiểm thử theo tên”][subset]<!-- ignore -->. Ở đây, chúng ta chưa lọc các kiểm thử đang chạy, nên cuối phần tóm tắt cho thấy `0 filtered out`.
 
-The `0 measured` statistic is for benchmark tests that measure performance.
-Benchmark tests are, as of this writing, only available in nightly Rust. See
-[the documentation about benchmark tests][bench] to learn more.
+Thống kê `0 measured` dành cho các kiểm thử benchmark đo hiệu năng. Tại thời điểm viết, kiểm thử benchmark chỉ có sẵn trong Rust nightly. Xem [tài liệu về kiểm thử benchmark][bench] để tìm hiểu thêm.
 
-The next part of the test output starting at `Doc-tests adder` is for the
-results of any documentation tests. We don’t have any documentation tests yet,
-but Rust can compile any code examples that appear in our API documentation.
-This feature helps keep your docs and your code in sync! We’ll discuss how to
-write documentation tests in the [“Documentation Comments as
-Tests”][doc-comments]<!-- ignore --> section of Chapter 14. For now, we’ll
-ignore the `Doc-tests` output.
+Phần tiếp theo của kết quả kiểm thử bắt đầu từ `Doc-tests adder` dành cho kết quả của mọi kiểm thử tài liệu (documentation test). Chúng ta chưa có kiểm thử tài liệu nào, nhưng Rust có thể biên dịch bất kỳ ví dụ mã nào xuất hiện trong tài liệu API của chúng ta. Tính năng này giúp giữ tài liệu và mã của bạn đồng bộ! Chúng ta sẽ thảo luận cách viết kiểm thử tài liệu trong mục [“Chú thích tài liệu làm kiểm thử”][doc-comments]<!-- ignore --> của Chương 14. Hiện giờ, chúng ta sẽ bỏ qua kết quả `Doc-tests`.
 
-Let’s start to customize the test to our own needs. First, change the name of
-the `it_works` function to a different name, such as `exploration`, like so:
+Hãy bắt đầu tùy chỉnh kiểm thử theo nhu cầu của chúng ta. Trước tiên, đổi tên hàm `it_works` thành một tên khác, chẳng hạn `exploration`, như sau:
 
-<span class="filename">Filename: src/lib.rs</span>
+<span class="filename">Tên file: src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-01-changing-test-name/src/lib.rs}}
 ```
 
-Then, run `cargo test` again. The output now shows `exploration` instead of
-`it_works`:
+Sau đó, chạy lại `cargo test`. Kết quả giờ hiển thị `exploration` thay vì `it_works`:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-01-changing-test-name/output.txt}}
 ```
 
-Now we’ll add another test, but this time we’ll make a test that fails! Tests
-fail when something in the test function panics. Each test is run in a new
-thread, and when the main thread sees that a test thread has died, the test is
-marked as failed. In Chapter 9, we talked about how the simplest way to panic
-is to call the `panic!` macro. Enter the new test as a function named
-`another`, so your _src/lib.rs_ file looks like Listing 11-3.
+Giờ chúng ta sẽ thêm một kiểm thử khác, nhưng lần này chúng ta sẽ tạo một kiểm thử thất bại! Kiểm thử thất bại khi có điều gì đó trong hàm kiểm thử panic. Mỗi kiểm thử được chạy trong một thread mới, và khi thread chính thấy một thread kiểm thử đã chết, kiểm thử được đánh dấu là thất bại. Ở Chương 9, chúng ta đã nói rằng cách đơn giản nhất để panic là gọi macro `panic!`. Hãy nhập kiểm thử mới dưới dạng một hàm tên `another`, để file _src/lib.rs_ của bạn trông như Listing 11-3.
 
-<Listing number="11-3" file-name="src/lib.rs" caption="Adding a second test that will fail because we call the `panic!` macro">
+<Listing number="11-3" file-name="src/lib.rs" caption="Thêm kiểm thử thứ hai sẽ thất bại vì chúng ta gọi macro `panic!`">
 
 ```rust,panics,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-03/src/lib.rs}}
@@ -149,10 +98,9 @@ is to call the `panic!` macro. Enter the new test as a function named
 
 </Listing>
 
-Run the tests again using `cargo test`. The output should look like Listing
-11-4, which shows that our `exploration` test passed and `another` failed.
+Chạy lại các kiểm thử bằng `cargo test`. Kết quả sẽ trông như Listing 11-4, cho thấy kiểm thử `exploration` của chúng ta đạt và `another` thất bại.
 
-<Listing number="11-4" caption="Test results when one test passes and one test fails">
+<Listing number="11-4" caption="Kết quả kiểm thử khi một kiểm thử đạt và một kiểm thử thất bại">
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-03/output.txt}}
@@ -165,41 +113,23 @@ rg panicked listings/ch11-writing-automated-tests/listing-11-03/output.txt
 check the line number of the panic matches the line number in the following paragraph
  -->
 
-Instead of `ok`, the line `test tests::another` shows `FAILED`. Two new
-sections appear between the individual results and the summary: The first
-displays the detailed reason for each test failure. In this case, we get the
-details that `tests::another` failed because it panicked with the message `Make
-this test fail` on line 17 in the _src/lib.rs_ file. The next section lists
-just the names of all the failing tests, which is useful when there are lots of
-tests and lots of detailed failing test output. We can use the name of a
-failing test to run just that test to debug it more easily; we’ll talk more
-about ways to run tests in the [“Controlling How Tests Are
-Run”][controlling-how-tests-are-run]<!-- ignore --> section.
+Thay vì `ok`, dòng `test tests::another` hiển thị `FAILED`. Hai phần mới xuất hiện giữa các kết quả riêng lẻ và phần tóm tắt: phần đầu tiên hiển thị lý do chi tiết cho từng kiểm thử thất bại. Trong trường hợp này, chúng ta nhận được chi tiết rằng `tests::another` thất bại vì nó panic với thông điệp `Make this test fail` ở dòng 17 trong file _src/lib.rs_. Phần tiếp theo chỉ liệt kê tên của tất cả các kiểm thử thất bại, hữu ích khi có nhiều kiểm thử và nhiều kết quả chi tiết về kiểm thử thất bại. Chúng ta có thể dùng tên của một kiểm thử thất bại để chỉ chạy kiểm thử đó nhằm gỡ lỗi dễ hơn; chúng ta sẽ nói thêm về các cách chạy kiểm thử trong mục [“Điều khiển cách chạy kiểm thử”][controlling-how-tests-are-run]<!-- ignore -->.
 
-The summary line displays at the end: Overall, our test result is `FAILED`. We
-had one test pass and one test fail.
+Dòng tóm tắt hiển thị ở cuối: nhìn chung, kết quả kiểm thử của chúng ta là `FAILED`. Chúng ta có một kiểm thử đạt và một kiểm thử thất bại.
 
-Now that you’ve seen what the test results look like in different scenarios,
-let’s look at some macros other than `panic!` that are useful in tests.
+Giờ bạn đã thấy kết quả kiểm thử trông thế nào trong các tình huống khác nhau, hãy xem một số macro ngoài `panic!` hữu ích trong kiểm thử.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="checking-results-with-the-assert-macro"></a>
 
-### Checking Results with `assert!`
+### Kiểm tra kết quả với `assert!`
 
-The `assert!` macro, provided by the standard library, is useful when you want
-to ensure that some condition in a test evaluates to `true`. We give the
-`assert!` macro an argument that evaluates to a Boolean. If the value is
-`true`, nothing happens and the test passes. If the value is `false`, the
-`assert!` macro calls `panic!` to cause the test to fail. Using the `assert!`
-macro helps us check that our code is functioning in the way we intend.
+Macro `assert!`, do thư viện chuẩn cung cấp, hữu ích khi bạn muốn đảm bảo một điều kiện nào đó trong kiểm thử được tính ra `true`. Chúng ta đưa cho macro `assert!` một đối số được tính ra một giá trị Boolean. Nếu giá trị là `true`, không có gì xảy ra và kiểm thử đạt. Nếu giá trị là `false`, macro `assert!` gọi `panic!` để khiến kiểm thử thất bại. Dùng macro `assert!` giúp chúng ta kiểm tra rằng mã của mình đang hoạt động theo cách chúng ta định.
 
-In Chapter 5, Listing 5-15, we used a `Rectangle` struct and a `can_hold`
-method, which are repeated here in Listing 11-5. Let’s put this code in the
-_src/lib.rs_ file, then write some tests for it using the `assert!` macro.
+Ở Chương 5, Listing 5-15, chúng ta đã dùng một struct `Rectangle` và một phương thức `can_hold`, được lặp lại ở đây trong Listing 11-5. Hãy đặt mã này vào file _src/lib.rs_, rồi viết một số kiểm thử cho nó bằng macro `assert!`.
 
-<Listing number="11-5" file-name="src/lib.rs" caption="The `Rectangle` struct and its `can_hold` method from Chapter 5">
+<Listing number="11-5" file-name="src/lib.rs" caption="Struct `Rectangle` và phương thức `can_hold` của nó từ Chương 5">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-05/src/lib.rs}}
@@ -207,13 +137,9 @@ _src/lib.rs_ file, then write some tests for it using the `assert!` macro.
 
 </Listing>
 
-The `can_hold` method returns a Boolean, which means it’s a perfect use case
-for the `assert!` macro. In Listing 11-6, we write a test that exercises the
-`can_hold` method by creating a `Rectangle` instance that has a width of 8 and
-a height of 7 and asserting that it can hold another `Rectangle` instance that
-has a width of 5 and a height of 1.
+Phương thức `can_hold` trả về một Boolean, nghĩa là nó là trường hợp sử dụng hoàn hảo cho macro `assert!`. Trong Listing 11-6, chúng ta viết một kiểm thử thực thi phương thức `can_hold` bằng cách tạo một instance `Rectangle` có chiều rộng 8 và chiều cao 7 và khẳng định rằng nó có thể chứa một instance `Rectangle` khác có chiều rộng 5 và chiều cao 1.
 
-<Listing number="11-6" file-name="src/lib.rs" caption="A test for `can_hold` that checks whether a larger rectangle can indeed hold a smaller rectangle">
+<Listing number="11-6" file-name="src/lib.rs" caption="Một kiểm thử cho `can_hold` kiểm tra xem hình chữ nhật lớn hơn có thực sự chứa được hình chữ nhật nhỏ hơn hay không">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-06/src/lib.rs:here}}
@@ -221,81 +147,53 @@ has a width of 5 and a height of 1.
 
 </Listing>
 
-Note the `use super::*;` line inside the `tests` module. The `tests` module is
-a regular module that follows the usual visibility rules we covered in Chapter
-7 in the [“Paths for Referring to an Item in the Module
-Tree”][paths-for-referring-to-an-item-in-the-module-tree]<!-- ignore -->
-section. Because the `tests` module is an inner module, we need to bring the
-code under test in the outer module into the scope of the inner module. We use
-a glob here, so anything we define in the outer module is available to this
-`tests` module.
+Hãy lưu ý dòng `use super::*;` bên trong module `tests`. Module `tests` là một module thông thường tuân theo các quy tắc về khả năng hiển thị thông thường mà chúng ta đã đề cập ở Chương 7 trong mục [“Đường dẫn để tham chiếu đến một mục trong cây Module”][paths-for-referring-to-an-item-in-the-module-tree]<!-- ignore -->. Vì module `tests` là một module bên trong, chúng ta cần đưa mã đang được kiểm thử trong module bên ngoài vào phạm vi của module bên trong. Chúng ta dùng glob ở đây, nên bất cứ thứ gì chúng ta định nghĩa trong module bên ngoài đều có sẵn cho module `tests` này.
 
-We’ve named our test `larger_can_hold_smaller`, and we’ve created the two
-`Rectangle` instances that we need. Then, we called the `assert!` macro and
-passed it the result of calling `larger.can_hold(&smaller)`. This expression is
-supposed to return `true`, so our test should pass. Let’s find out!
+Chúng ta đã đặt tên kiểm thử là `larger_can_hold_smaller`, và chúng ta đã tạo hai instance `Rectangle` cần thiết. Sau đó, chúng ta gọi macro `assert!` và truyền cho nó kết quả của lời gọi `larger.can_hold(&smaller)`. Biểu thức này được cho là trả về `true`, nên kiểm thử của chúng ta sẽ đạt. Hãy cùng xem!
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-06/output.txt}}
 ```
 
-It does pass! Let’s add another test, this time asserting that a smaller
-rectangle cannot hold a larger rectangle:
+Nó đạt! Hãy thêm một kiểm thử khác, lần này khẳng định rằng một hình chữ nhật nhỏ hơn không thể chứa một hình chữ nhật lớn hơn:
 
-<span class="filename">Filename: src/lib.rs</span>
+<span class="filename">Tên file: src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-02-adding-another-rectangle-test/src/lib.rs:here}}
 ```
 
-Because the correct result of the `can_hold` function in this case is `false`,
-we need to negate that result before we pass it to the `assert!` macro. As a
-result, our test will pass if `can_hold` returns `false`:
+Vì kết quả đúng của hàm `can_hold` trong trường hợp này là `false`, chúng ta cần phủ định kết quả đó trước khi truyền nó cho macro `assert!`. Kết quả là, kiểm thử của chúng ta sẽ đạt nếu `can_hold` trả về `false`:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-02-adding-another-rectangle-test/output.txt}}
 ```
 
-Two tests that pass! Now let’s see what happens to our test results when we
-introduce a bug in our code. We’ll change the implementation of the `can_hold`
-method by replacing the greater-than sign (`>`) with a less-than sign (`<`)
-when it compares the widths:
+Hai kiểm thử đạt! Giờ hãy xem điều gì xảy ra với kết quả kiểm thử khi chúng ta đưa một lỗi vào mã. Chúng ta sẽ đổi cài đặt của phương thức `can_hold` bằng cách thay dấu lớn hơn (`>`) bằng dấu nhỏ hơn (`<`) khi nó so sánh các chiều rộng:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-03-introducing-a-bug/src/lib.rs:here}}
 ```
 
-Running the tests now produces the following:
+Chạy các kiểm thử bây giờ cho kết quả sau:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-03-introducing-a-bug/output.txt}}
 ```
 
-Our tests caught the bug! Because `larger.width` is `8` and `smaller.width` is
-`5`, the comparison of the widths in `can_hold` now returns `false`: 8 is not
-less than 5.
+Kiểm thử của chúng ta đã bắt được lỗi! Vì `larger.width` là `8` và `smaller.width` là `5`, phép so sánh chiều rộng trong `can_hold` giờ trả về `false`: 8 không nhỏ hơn 5.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a>
 
-### Testing Equality with `assert_eq!` and `assert_ne!`
+### Kiểm tra sự bằng nhau với `assert_eq!` và `assert_ne!`
 
-A common way to verify functionality is to test for equality between the result
-of the code under test and the value you expect the code to return. You could
-do this by using the `assert!` macro and passing it an expression using the
-`==` operator. However, this is such a common test that the standard library
-provides a pair of macros—`assert_eq!` and `assert_ne!`—to perform this test
-more conveniently. These macros compare two arguments for equality or
-inequality, respectively. They’ll also print the two values if the assertion
-fails, which makes it easier to see _why_ the test failed; conversely, the
-`assert!` macro only indicates that it got a `false` value for the `==`
-expression, without printing the values that led to the `false` value.
+Một cách phổ biến để xác minh chức năng là kiểm tra sự bằng nhau giữa kết quả của mã đang được kiểm thử và giá trị bạn mong đợi mã trả về. Bạn có thể làm điều này bằng cách dùng macro `assert!` và truyền cho nó một biểu thức dùng toán tử `==`. Tuy nhiên, đây là phép kiểm thử phổ biến đến mức thư viện chuẩn cung cấp một cặp macro—`assert_eq!` và `assert_ne!`—để thực hiện phép kiểm thử này tiện hơn. Các macro này so sánh hai đối số xem chúng bằng nhau hay không bằng nhau, tương ứng. Chúng cũng sẽ in hai giá trị nếu khẳng định thất bại, giúp dễ thấy _vì sao_ kiểm thử thất bại hơn; ngược lại, macro `assert!` chỉ cho biết nó nhận được giá trị `false` cho biểu thức `==`, mà không in các giá trị dẫn đến giá trị `false`.
 
-In Listing 11-7, we write a function named `add_two` that adds `2` to its
-parameter, and then we test this function using the `assert_eq!` macro.
+Trong Listing 11-7, chúng ta viết một hàm tên `add_two` cộng `2` vào tham số của nó, rồi chúng ta kiểm thử hàm này bằng macro `assert_eq!`.
 
-<Listing number="11-7" file-name="src/lib.rs" caption="Testing the function `add_two` using the `assert_eq!` macro">
+<Listing number="11-7" file-name="src/lib.rs" caption="Kiểm thử hàm `add_two` bằng macro `assert_eq!`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-07/src/lib.rs}}
@@ -303,143 +201,84 @@ parameter, and then we test this function using the `assert_eq!` macro.
 
 </Listing>
 
-Let’s check that it passes!
+Hãy kiểm tra xem nó có đạt không!
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-07/output.txt}}
 ```
 
-We create a variable named `result` that holds the result of calling
-`add_two(2)`. Then, we pass `result` and `4` as the arguments to the
-`assert_eq!` macro. The output line for this test is `test tests::it_adds_two
-... ok`, and the `ok` text indicates that our test passed!
+Chúng ta tạo một biến tên `result` chứa kết quả của việc gọi `add_two(2)`. Sau đó, chúng ta truyền `result` và `4` làm các đối số cho macro `assert_eq!`. Dòng kết quả cho kiểm thử này là `test tests::it_adds_two ... ok`, và chữ `ok` cho biết kiểm thử của chúng ta đạt!
 
-Let’s introduce a bug into our code to see what `assert_eq!` looks like when it
-fails. Change the implementation of the `add_two` function to instead add `3`:
+Hãy đưa một lỗi vào mã để xem `assert_eq!` trông thế nào khi nó thất bại. Đổi cài đặt của hàm `add_two` để thay vào đó cộng `3`:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-04-bug-in-add-two/src/lib.rs:here}}
 ```
 
-Run the tests again:
+Chạy lại các kiểm thử:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-04-bug-in-add-two/output.txt}}
 ```
 
-Our test caught the bug! The `tests::it_adds_two` test failed, and the message
-tells us that the assertion that failed was `left == right` and what the `left`
-and `right` values are. This message helps us start debugging: The `left`
-argument, where we had the result of calling `add_two(2)`, was `5`, but the
-`right` argument was `4`. You can imagine that this would be especially helpful
-when we have a lot of tests going on.
+Kiểm thử của chúng ta đã bắt được lỗi! Kiểm thử `tests::it_adds_two` thất bại, và thông báo cho chúng ta biết khẳng định thất bại là `left == right` và các giá trị `left` và `right` là gì. Thông báo này giúp chúng ta bắt đầu gỡ lỗi: đối số `left`, nơi chúng ta có kết quả của lời gọi `add_two(2)`, là `5`, nhưng đối số `right` là `4`. Bạn có thể hình dung điều này sẽ đặc biệt hữu ích khi chúng ta có rất nhiều kiểm thử.
 
-Note that in some languages and test frameworks, the parameters to equality
-assertion functions are called `expected` and `actual`, and the order in which
-we specify the arguments matters. However, in Rust, they’re called `left` and
-`right`, and the order in which we specify the value we expect and the value
-the code produces doesn’t matter. We could write the assertion in this test as
-`assert_eq!(4, result)`, which would result in the same failure message that
-displays `` assertion `left == right` failed ``.
+Lưu ý rằng trong một số ngôn ngữ và framework kiểm thử, các tham số của hàm khẳng định bằng nhau được gọi là `expected` và `actual`, và thứ tự chúng ta chỉ định các đối số là quan trọng. Tuy nhiên, trong Rust, chúng được gọi là `left` và `right`, và thứ tự chúng ta chỉ định giá trị mong đợi và giá trị mã tạo ra không quan trọng. Chúng ta có thể viết khẳng định trong kiểm thử này là `assert_eq!(4, result)`, điều sẽ cho cùng thông báo thất bại hiển thị `` assertion `left == right` failed ``.
 
-The `assert_ne!` macro will pass if the two values we give it are not equal and
-will fail if they are equal. This macro is most useful for cases when we’re not
-sure what a value _will_ be, but we know what the value definitely _shouldn’t_
-be. For example, if we’re testing a function that is guaranteed to change its
-input in some way, but the way in which the input is changed depends on the day
-of the week that we run our tests, the best thing to assert might be that the
-output of the function is not equal to the input.
+Macro `assert_ne!` sẽ đạt nếu hai giá trị chúng ta đưa cho nó không bằng nhau và sẽ thất bại nếu chúng bằng nhau. Macro này hữu ích nhất trong các trường hợp chúng ta không chắc một giá trị _sẽ_ là gì, nhưng chúng ta biết chắc giá trị đó _không nên_ là gì. Ví dụ, nếu chúng ta đang kiểm thử một hàm được đảm bảo thay đổi đầu vào của nó theo một cách nào đó, nhưng cách đầu vào bị thay đổi phụ thuộc vào ngày trong tuần mà chúng ta chạy kiểm thử, điều tốt nhất để khẳng định có thể là đầu ra của hàm không bằng đầu vào.
 
-Under the surface, the `assert_eq!` and `assert_ne!` macros use the operators
-`==` and `!=`, respectively. When the assertions fail, these macros print their
-arguments using debug formatting, which means the values being compared must
-implement the `PartialEq` and `Debug` traits. All primitive types and most of
-the standard library types implement these traits. For structs and enums that
-you define yourself, you’ll need to implement `PartialEq` to assert equality of
-those types. You’ll also need to implement `Debug` to print the values when the
-assertion fails. Because both traits are derivable traits, as mentioned in
-Listing 5-12 in Chapter 5, this is usually as straightforward as adding the
-`#[derive(PartialEq, Debug)]` annotation to your struct or enum definition. See
-Appendix C, [“Derivable Traits,”][derivable-traits]<!-- ignore --> for more
-details about these and other derivable traits.
+Bên dưới bề mặt, các macro `assert_eq!` và `assert_ne!` lần lượt dùng các toán tử `==` và `!=`. Khi các khẳng định thất bại, các macro này in các đối số của chúng bằng định dạng debug, nghĩa là các giá trị được so sánh phải cài đặt các trait `PartialEq` và `Debug`. Tất cả các kiểu nguyên thủy và hầu hết các kiểu của thư viện chuẩn đều cài đặt các trait này. Với các struct và enum bạn tự định nghĩa, bạn sẽ cần cài đặt `PartialEq` để khẳng định sự bằng nhau của các kiểu đó. Bạn cũng sẽ cần cài đặt `Debug` để in các giá trị khi khẳng định thất bại. Vì cả hai trait đều là các trait có thể derive, như đã đề cập trong Listing 5-12 ở Chương 5, việc này thường đơn giản như thêm chú thích `#[derive(PartialEq, Debug)]` vào định nghĩa struct hoặc enum của bạn. Xem Phụ lục C, [“Các Trait có thể derive,”][derivable-traits]<!-- ignore --> để biết thêm chi tiết về các trait này và các trait có thể derive khác.
 
-### Adding Custom Failure Messages
+### Thêm thông báo thất bại tùy chỉnh
 
-You can also add a custom message to be printed with the failure message as
-optional arguments to the `assert!`, `assert_eq!`, and `assert_ne!` macros. Any
-arguments specified after the required arguments are passed along to the
-`format!` macro (discussed in [“Concatenating with `+` or
-`format!`”][concatenating]<!--
-ignore --> in Chapter 8), so you can pass a format string that contains `{}`
-placeholders and values to go in those placeholders. Custom messages are useful
-for documenting what an assertion means; when a test fails, you’ll have a better
-idea of what the problem is with the code.
+Bạn cũng có thể thêm một thông báo tùy chỉnh để in cùng thông báo thất bại làm đối số tùy chọn cho các macro `assert!`, `assert_eq!` và `assert_ne!`. Mọi đối số được chỉ định sau các đối số bắt buộc được truyền cho macro `format!` (đã thảo luận ở [“Nối bằng `+` hoặc `format!`”][concatenating]<!--
+ignore --> trong Chương 8), nên bạn có thể truyền một chuỗi định dạng chứa các placeholder `{}` và các giá trị để đặt vào những placeholder đó. Thông báo tùy chỉnh hữu ích để ghi lại ý nghĩa của một khẳng định; khi một kiểm thử thất bại, bạn sẽ hiểu rõ hơn vấn đề với mã là gì.
 
-For example, let’s say we have a function that greets people by name and we
-want to test that the name we pass into the function appears in the output:
+Ví dụ, giả sử chúng ta có một hàm chào mọi người theo tên và chúng ta muốn kiểm thử rằng tên chúng ta truyền vào hàm xuất hiện trong đầu ra:
 
-<span class="filename">Filename: src/lib.rs</span>
+<span class="filename">Tên file: src/lib.rs</span>
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-05-greeter/src/lib.rs}}
 ```
 
-The requirements for this program haven’t been agreed upon yet, and we’re
-pretty sure the `Hello` text at the beginning of the greeting will change. We
-decided we don’t want to have to update the test when the requirements change,
-so instead of checking for exact equality to the value returned from the
-`greeting` function, we’ll just assert that the output contains the text of the
-input parameter.
+Các yêu cầu cho chương trình này chưa được thống nhất, và chúng ta khá chắc văn bản `Hello` ở đầu lời chào sẽ thay đổi. Chúng ta quyết định không muốn phải cập nhật kiểm thử khi các yêu cầu thay đổi, nên thay vì kiểm tra sự bằng nhau chính xác với giá trị trả về từ hàm `greeting`, chúng ta sẽ chỉ khẳng định rằng đầu ra chứa văn bản của tham số đầu vào.
 
-Now let’s introduce a bug into this code by changing `greeting` to exclude
-`name` to see what the default test failure looks like:
+Giờ hãy đưa một lỗi vào mã này bằng cách đổi `greeting` để loại bỏ `name` để xem thông báo thất bại kiểm thử mặc định trông thế nào:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-06-greeter-with-bug/src/lib.rs:here}}
 ```
 
-Running this test produces the following:
+Chạy kiểm thử này cho kết quả sau:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-06-greeter-with-bug/output.txt}}
 ```
 
-This result just indicates that the assertion failed and which line the
-assertion is on. A more useful failure message would print the value from the
-`greeting` function. Let’s add a custom failure message composed of a format
-string with a placeholder filled in with the actual value we got from the
-`greeting` function:
+Kết quả này chỉ cho biết khẳng định thất bại và dòng nào chứa khẳng định. Một thông báo thất bại hữu ích hơn sẽ in giá trị từ hàm `greeting`. Hãy thêm một thông báo thất bại tùy chỉnh gồm một chuỗi định dạng với một placeholder được điền bằng giá trị thực tế chúng ta nhận được từ hàm `greeting`:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-07-custom-failure-message/src/lib.rs:here}}
 ```
 
-Now when we run the test, we’ll get a more informative error message:
+Giờ khi chạy kiểm thử, chúng ta sẽ nhận một thông báo lỗi nhiều thông tin hơn:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-07-custom-failure-message/output.txt}}
 ```
 
-We can see the value we actually got in the test output, which would help us
-debug what happened instead of what we were expecting to happen.
+Chúng ta có thể thấy giá trị chúng ta thực sự nhận được trong kết quả kiểm thử, điều sẽ giúp chúng ta gỡ lỗi những gì đã xảy ra thay vì những gì chúng ta mong đợi xảy ra.
 
-### Checking for Panics with `should_panic`
+### Kiểm tra panic với `should_panic`
 
-In addition to checking return values, it’s important to check that our code
-handles error conditions as we expect. For example, consider the `Guess` type
-that we created in Chapter 9, Listing 9-13. Other code that uses `Guess`
-depends on the guarantee that `Guess` instances will contain only values
-between 1 and 100. We can write a test that ensures that attempting to create a
-`Guess` instance with a value outside that range panics.
+Ngoài việc kiểm tra giá trị trả về, điều quan trọng là kiểm tra rằng mã của chúng ta xử lý các điều kiện lỗi như chúng ta mong đợi. Ví dụ, hãy xét kiểu `Guess` mà chúng ta đã tạo ở Chương 9, Listing 9-13. Mã khác dùng `Guess` phụ thuộc vào đảm bảo rằng các instance `Guess` sẽ chỉ chứa các giá trị từ 1 đến 100. Chúng ta có thể viết một kiểm thử đảm bảo rằng việc cố tạo một instance `Guess` với giá trị nằm ngoài khoảng đó sẽ panic.
 
-We do this by adding the attribute `should_panic` to our test function. The
-test passes if the code inside the function panics; the test fails if the code
-inside the function doesn’t panic.
+Chúng ta làm điều này bằng cách thêm thuộc tính `should_panic` vào hàm kiểm thử. Kiểm thử đạt nếu mã bên trong hàm panic; kiểm thử thất bại nếu mã bên trong hàm không panic.
 
-Listing 11-8 shows a test that checks that the error conditions of `Guess::new`
-happen when we expect them to.
+Listing 11-8 cho thấy một kiểm thử kiểm tra rằng các điều kiện lỗi của `Guess::new` xảy ra khi chúng ta mong đợi.
 
-<Listing number="11-8" file-name="src/lib.rs" caption="Testing that a condition will cause a `panic!`">
+<Listing number="11-8" file-name="src/lib.rs" caption="Kiểm thử rằng một điều kiện sẽ gây ra `panic!`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-08/src/lib.rs}}
@@ -447,41 +286,29 @@ happen when we expect them to.
 
 </Listing>
 
-We place the `#[should_panic]` attribute after the `#[test]` attribute and
-before the test function it applies to. Let’s look at the result when this test
-passes:
+Chúng ta đặt thuộc tính `#[should_panic]` sau thuộc tính `#[test]` và trước hàm kiểm thử mà nó áp dụng. Hãy xem kết quả khi kiểm thử này đạt:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/listing-11-08/output.txt}}
 ```
 
-Looks good! Now let’s introduce a bug in our code by removing the condition
-that the `new` function will panic if the value is greater than 100:
+Trông tốt! Giờ hãy đưa một lỗi vào mã bằng cách loại bỏ điều kiện khiến hàm `new` panic nếu giá trị lớn hơn 100:
 
 ```rust,not_desired_behavior,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-08-guess-with-bug/src/lib.rs:here}}
 ```
 
-When we run the test in Listing 11-8, it will fail:
+Khi chạy kiểm thử trong Listing 11-8, nó sẽ thất bại:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-08-guess-with-bug/output.txt}}
 ```
 
-We don’t get a very helpful message in this case, but when we look at the test
-function, we see that it’s annotated with `#[should_panic]`. The failure we got
-means that the code in the test function did not cause a panic.
+Chúng ta không nhận được thông báo hữu ích lắm trong trường hợp này, nhưng khi nhìn vào hàm kiểm thử, chúng ta thấy nó được chú thích bằng `#[should_panic]`. Thất bại chúng ta nhận được nghĩa là mã trong hàm kiểm thử không gây ra panic.
 
-Tests that use `should_panic` can be imprecise. A `should_panic` test would
-pass even if the test panics for a different reason from the one we were
-expecting. To make `should_panic` tests more precise, we can add an optional
-`expected` parameter to the `should_panic` attribute. The test harness will
-make sure that the failure message contains the provided text. For example,
-consider the modified code for `Guess` in Listing 11-9 where the `new` function
-panics with different messages depending on whether the value is too small or
-too large.
+Các kiểm thử dùng `should_panic` có thể không chính xác. Một kiểm thử `should_panic` sẽ đạt ngay cả khi kiểm thử panic vì lý do khác với lý do chúng ta mong đợi. Để làm các kiểm thử `should_panic` chính xác hơn, chúng ta có thể thêm một tham số tùy chọn `expected` vào thuộc tính `should_panic`. Test harness sẽ đảm bảo rằng thông báo thất bại chứa văn bản được cung cấp. Ví dụ, hãy xét mã đã sửa đổi cho `Guess` trong Listing 11-9 nơi hàm `new` panic với các thông điệp khác nhau tùy theo giá trị quá nhỏ hay quá lớn.
 
-<Listing number="11-9" file-name="src/lib.rs" caption="Testing for a `panic!` with a panic message containing a specified substring">
+<Listing number="11-9" file-name="src/lib.rs" caption="Kiểm thử một `panic!` với thông điệp panic chứa một chuỗi con được chỉ định">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/listing-11-09/src/lib.rs:here}}
@@ -489,63 +316,37 @@ too large.
 
 </Listing>
 
-This test will pass because the value we put in the `should_panic` attribute’s
-`expected` parameter is a substring of the message that the `Guess::new`
-function panics with. We could have specified the entire panic message that we
-expect, which in this case would be `Guess value must be less than or equal to
-100, got 200`. What you choose to specify depends on how much of the panic
-message is unique or dynamic and how precise you want your test to be. In this
-case, a substring of the panic message is enough to ensure that the code in the
-test function executes the `else if value > 100` case.
+Kiểm thử này sẽ đạt vì giá trị chúng ta đặt trong tham số `expected` của thuộc tính `should_panic` là một chuỗi con của thông điệp mà hàm `Guess::new` panic. Chúng ta có thể đã chỉ định toàn bộ thông điệp panic mà chúng ta mong đợi, trong trường hợp này sẽ là `Guess value must be less than or equal to 100, got 200`. Điều bạn chọn chỉ định phụ thuộc vào mức độ thông điệp panic là duy nhất hay động và mức độ chính xác bạn muốn kiểm thử của mình. Trong trường hợp này, một chuỗi con của thông điệp panic là đủ để đảm bảo rằng mã trong hàm kiểm thử thực thi trường hợp `else if value > 100`.
 
-To see what happens when a `should_panic` test with an `expected` message
-fails, let’s again introduce a bug into our code by swapping the bodies of the
-`if value < 1` and the `else if value > 100` blocks:
+Để xem điều gì xảy ra khi một kiểm thử `should_panic` có thông điệp `expected` thất bại, hãy lại đưa một lỗi vào mã bằng cách hoán đổi thân của các khối `if value < 1` và `else if value > 100`:
 
 ```rust,ignore,not_desired_behavior
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-09-guess-with-panic-msg-bug/src/lib.rs:here}}
 ```
 
-This time when we run the `should_panic` test, it will fail:
+Lần này khi chạy kiểm thử `should_panic`, nó sẽ thất bại:
 
 ```console
 {{#include ../listings/ch11-writing-automated-tests/no-listing-09-guess-with-panic-msg-bug/output.txt}}
 ```
 
-The failure message indicates that this test did indeed panic as we expected,
-but the panic message did not include the expected string `less than or equal
-to 100`. The panic message that we did get in this case was `Guess value must
-be greater than or equal to 1, got 200`. Now we can start figuring out where
-our bug is!
+Thông báo thất bại cho biết kiểm thử này quả thực đã panic như chúng ta mong đợi, nhưng thông điệp panic không bao gồm chuỗi mong đợi `less than or equal to 100`. Thông điệp panic mà chúng ta thực sự nhận được trong trường hợp này là `Guess value must be greater than or equal to 1, got 200`. Giờ chúng ta có thể bắt đầu tìm xem lỗi nằm ở đâu!
 
-### Using `Result<T, E>` in Tests
+### Dùng `Result<T, E>` trong kiểm thử
 
-All of our tests so far panic when they fail. We can also write tests that use
-`Result<T, E>`! Here’s the test from Listing 11-1, rewritten to use `Result<T,
-E>` and return an `Err` instead of panicking:
+Tất cả các kiểm thử của chúng ta cho đến giờ đều panic khi thất bại. Chúng ta cũng có thể viết các kiểm thử dùng `Result<T, E>`! Đây là kiểm thử từ Listing 11-1, được viết lại để dùng `Result<T, E>` và trả về `Err` thay vì panic:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch11-writing-automated-tests/no-listing-10-result-in-tests/src/lib.rs:here}}
 ```
 
-The `it_works` function now has the `Result<(), String>` return type. In the
-body of the function, rather than calling the `assert_eq!` macro, we return
-`Ok(())` when the test passes and an `Err` with a `String` inside when the test
-fails.
+Hàm `it_works` giờ có kiểu trả về `Result<(), String>`. Trong thân hàm, thay vì gọi macro `assert_eq!`, chúng ta trả về `Ok(())` khi kiểm thử đạt và một `Err` chứa một `String` khi kiểm thử thất bại.
 
-Writing tests so that they return a `Result<T, E>` enables you to use the
-question mark operator in the body of tests, which can be a convenient way to
-write tests that should fail if any operation within them returns an `Err`
-variant.
+Viết kiểm thử để chúng trả về `Result<T, E>` cho phép bạn dùng toán tử dấu hỏi chấm trong thân kiểm thử, có thể là một cách tiện lợi để viết các kiểm thử nên thất bại nếu bất kỳ thao tác nào trong chúng trả về variant `Err`.
 
-You can’t use the `#[should_panic]` annotation on tests that use `Result<T,
-E>`. To assert that an operation returns an `Err` variant, _don’t_ use the
-question mark operator on the `Result<T, E>` value. Instead, use
-`assert!(value.is_err())`.
+Bạn không thể dùng chú thích `#[should_panic]` trên các kiểm thử dùng `Result<T, E>`. Để khẳng định một thao tác trả về variant `Err`, _đừng_ dùng toán tử dấu hỏi chấm trên giá trị `Result<T, E>`. Thay vào đó, hãy dùng `assert!(value.is_err())`.
 
-Now that you know several ways to write tests, let’s look at what is happening
-when we run our tests and explore the different options we can use with `cargo
-test`.
+Giờ bạn đã biết nhiều cách viết kiểm thử, hãy xem điều gì đang xảy ra khi chúng ta chạy kiểm thử và khám phá các tùy chọn khác nhau chúng ta có thể dùng với `cargo test`.
 
 [concatenating]: ch08-02-strings.html#concatenating-with--or-format
 [bench]: ../unstable-book/library-features/test.html

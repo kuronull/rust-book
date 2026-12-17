@@ -1,85 +1,44 @@
-## Macros
+## Macro
 
-We’ve used macros like `println!` throughout this book, but we haven’t fully
-explored what a macro is and how it works. The term _macro_ refers to a family
-of features in Rust—declarative macros with `macro_rules!` and three kinds of
-procedural macros:
+Chúng ta đã dùng các macro như `println!` xuyên suốt cuốn sách này, nhưng chúng ta chưa khám phá đầy đủ macro là gì và hoạt động ra sao. Thuật ngữ _macro_ chỉ một họ các tính năng trong Rust—macro khai báo (declarative macro) với `macro_rules!` và ba loại macro thủ tục (procedural macro):
 
-- Custom `#[derive]` macros that specify code added with the `derive` attribute
-  used on structs and enums
-- Attribute-like macros that define custom attributes usable on any item
-- Function-like macros that look like function calls but operate on the tokens
-  specified as their argument
+- Macro `#[derive]` tùy chỉnh chỉ định mã được thêm bằng thuộc tính `derive` dùng trên struct và enum
+- Macro giống thuộc tính (attribute-like) định nghĩa các thuộc tính tùy chỉnh dùng được trên bất kỳ mục nào
+- Macro giống hàm (function-like) trông như lời gọi hàm nhưng thao tác trên các token được chỉ định làm đối số của nó
 
-We’ll talk about each of these in turn, but first, let’s look at why we even
-need macros when we already have functions.
+Chúng ta sẽ nói về từng loại lần lượt, nhưng trước tiên, hãy xem vì sao chúng ta thậm chí cần macro khi đã có hàm.
 
-### The Difference Between Macros and Functions
+### Sự khác biệt giữa Macro và Hàm
 
-Fundamentally, macros are a way of writing code that writes other code, which
-is known as _metaprogramming_. In Appendix C, we discuss the `derive`
-attribute, which generates an implementation of various traits for you. We’ve
-also used the `println!` and `vec!` macros throughout the book. All of these
-macros _expand_ to produce more code than the code you’ve written manually.
+Về cơ bản, macro là một cách viết mã mà viết ra mã khác, được gọi là _metaprogramming_ (siêu lập trình). Trong Phụ lục C, chúng ta thảo luận thuộc tính `derive`, sinh ra một cài đặt của nhiều trait khác nhau cho bạn. Chúng ta cũng đã dùng các macro `println!` và `vec!` xuyên suốt cuốn sách. Tất cả các macro này _mở rộng_ để tạo ra nhiều mã hơn mã bạn đã viết thủ công.
 
-Metaprogramming is useful for reducing the amount of code you have to write and
-maintain, which is also one of the roles of functions. However, macros have
-some additional powers that functions don’t have.
+Metaprogramming hữu ích để giảm lượng mã bạn phải viết và bảo trì, đó cũng là một trong những vai trò của hàm. Tuy nhiên, macro có một số khả năng bổ sung mà hàm không có.
 
-A function signature must declare the number and type of parameters the
-function has. Macros, on the other hand, can take a variable number of
-parameters: We can call `println!("hello")` with one argument or
-`println!("hello {}", name)` with two arguments. Also, macros are expanded
-before the compiler interprets the meaning of the code, so a macro can, for
-example, implement a trait on a given type. A function can’t, because it gets
-called at runtime and a trait needs to be implemented at compile time.
+Chữ ký hàm phải khai báo số lượng và kiểu của các tham số mà hàm có. Ngược lại, macro có thể nhận một số lượng tham số thay đổi: chúng ta có thể gọi `println!("hello")` với một đối số hoặc `println!("hello {}", name)` với hai đối số. Ngoài ra, macro được mở rộng trước khi trình biên dịch diễn giải ý nghĩa của mã, nên một macro có thể, chẳng hạn, cài đặt một trait trên một kiểu cho trước. Hàm thì không thể, vì nó được gọi lúc chạy và một trait cần được cài đặt tại thời điểm biên dịch.
 
-The downside to implementing a macro instead of a function is that macro
-definitions are more complex than function definitions because you’re writing
-Rust code that writes Rust code. Due to this indirection, macro definitions are
-generally more difficult to read, understand, and maintain than function
-definitions.
+Nhược điểm của việc cài đặt một macro thay vì một hàm là định nghĩa macro phức tạp hơn định nghĩa hàm vì bạn đang viết mã Rust mà viết mã Rust. Do sự gián tiếp này, định nghĩa macro nhìn chung khó đọc, khó hiểu và khó bảo trì hơn định nghĩa hàm.
 
-Another important difference between macros and functions is that you must
-define macros or bring them into scope _before_ you call them in a file, as
-opposed to functions you can define anywhere and call anywhere.
+Một khác biệt quan trọng khác giữa macro và hàm là bạn phải định nghĩa macro hoặc đưa chúng vào phạm vi _trước khi_ bạn gọi chúng trong một file, trái với hàm mà bạn có thể định nghĩa ở bất kỳ đâu và gọi ở bất kỳ đâu.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="declarative-macros-with-macro_rules-for-general-metaprogramming"></a>
 
-### Declarative Macros for General Metaprogramming
+### Macro khai báo cho siêu lập trình tổng quát
 
-The most widely used form of macros in Rust is the _declarative macro_. These
-are also sometimes referred to as “macros by example,” “`macro_rules!` macros,”
-or just plain “macros.” At their core, declarative macros allow you to write
-something similar to a Rust `match` expression. As discussed in Chapter 6,
-`match` expressions are control structures that take an expression, compare the
-resultant value of the expression to patterns, and then run the code associated
-with the matching pattern. Macros also compare a value to patterns that are
-associated with particular code: In this situation, the value is the literal
-Rust source code passed to the macro; the patterns are compared with the
-structure of that source code; and the code associated with each pattern, when
-matched, replaces the code passed to the macro. This all happens during
-compilation.
+Dạng macro được dùng rộng rãi nhất trong Rust là _macro khai báo (declarative macro)_. Chúng đôi khi cũng được gọi là “macro theo ví dụ (macros by example),” “macro `macro_rules!`,” hoặc đơn giản là “macro.” Về cốt lõi, macro khai báo cho phép bạn viết một thứ tương tự biểu thức `match` của Rust. Như đã thảo luận ở Chương 6, biểu thức `match` là các cấu trúc điều khiển nhận một biểu thức, so sánh giá trị kết quả của biểu thức với các pattern, rồi chạy mã gắn với pattern khớp. Macro cũng so sánh một giá trị với các pattern gắn với mã cụ thể: trong tình huống này, giá trị là mã nguồn Rust nguyên văn được truyền cho macro; các pattern được so sánh với cấu trúc của mã nguồn đó; và mã gắn với mỗi pattern, khi khớp, thay thế mã được truyền cho macro. Tất cả điều này xảy ra trong quá trình biên dịch.
 
-To define a macro, you use the `macro_rules!` construct. Let’s explore how to
-use `macro_rules!` by looking at how the `vec!` macro is defined. Chapter 8
-covered how we can use the `vec!` macro to create a new vector with particular
-values. For example, the following macro creates a new vector containing three
-integers:
+Để định nghĩa một macro, bạn dùng cấu trúc `macro_rules!`. Hãy khám phá cách dùng `macro_rules!` bằng cách xem macro `vec!` được định nghĩa thế nào. Chương 8 đã đề cập cách chúng ta có thể dùng macro `vec!` để tạo một vector mới với các giá trị cụ thể. Ví dụ, macro sau tạo một vector mới chứa ba số nguyên:
 
 ```rust
 let v: Vec<u32> = vec![1, 2, 3];
 ```
 
-We could also use the `vec!` macro to make a vector of two integers or a vector
-of five string slices. We wouldn’t be able to use a function to do the same
-because we wouldn’t know the number or type of values up front.
+Chúng ta cũng có thể dùng macro `vec!` để tạo một vector hai số nguyên hoặc một vector năm string slice. Chúng ta sẽ không thể dùng một hàm để làm điều tương tự vì chúng ta sẽ không biết trước số lượng hay kiểu của các giá trị.
 
-Listing 20-35 shows a slightly simplified definition of the `vec!` macro.
+Listing 20-35 cho thấy một định nghĩa hơi đơn giản hóa của macro `vec!`.
 
-<Listing number="20-35" file-name="src/lib.rs" caption="A simplified version of the `vec!` macro definition">
+<Listing number="20-35" file-name="src/lib.rs" caption="Một phiên bản đơn giản hóa của định nghĩa macro `vec!`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-35/src/lib.rs}}
@@ -87,54 +46,23 @@ Listing 20-35 shows a slightly simplified definition of the `vec!` macro.
 
 </Listing>
 
-> Note: The actual definition of the `vec!` macro in the standard library
-> includes code to pre-allocate the correct amount of memory up front. That code
-> is an optimization that we don’t include here, to make the example simpler.
+> Lưu ý: Định nghĩa thực tế của macro `vec!` trong thư viện chuẩn bao gồm mã để cấp phát trước đúng lượng bộ nhớ. Mã đó là một tối ưu hóa mà chúng ta không bao gồm ở đây, để làm ví dụ đơn giản hơn.
 
-The `#[macro_export]` annotation indicates that this macro should be made
-available whenever the crate in which the macro is defined is brought into
-scope. Without this annotation, the macro can’t be brought into scope.
+Chú thích `#[macro_export]` cho biết macro này nên được làm cho có sẵn bất cứ khi nào crate nơi macro được định nghĩa được đưa vào phạm vi. Không có chú thích này, macro không thể được đưa vào phạm vi.
 
-We then start the macro definition with `macro_rules!` and the name of the
-macro we’re defining _without_ the exclamation mark. The name, in this case
-`vec`, is followed by curly brackets denoting the body of the macro definition.
+Sau đó chúng ta bắt đầu định nghĩa macro với `macro_rules!` và tên của macro chúng ta đang định nghĩa _không có_ dấu chấm than. Tên, trong trường hợp này là `vec`, được theo sau bởi dấu ngoặc nhọn biểu thị thân của định nghĩa macro.
 
-The structure in the `vec!` body is similar to the structure of a `match`
-expression. Here we have one arm with the pattern `( $( $x:expr ),* )`,
-followed by `=>` and the block of code associated with this pattern. If the
-pattern matches, the associated block of code will be emitted. Given that this
-is the only pattern in this macro, there is only one valid way to match; any
-other pattern will result in an error. More complex macros will have more than
-one arm.
+Cấu trúc trong thân `vec!` tương tự cấu trúc của một biểu thức `match`. Ở đây chúng ta có một nhánh với pattern `( $( $x:expr ),* )`, theo sau là `=>` và khối mã gắn với pattern này. Nếu pattern khớp, khối mã gắn kèm sẽ được phát ra. Vì đây là pattern duy nhất trong macro này, chỉ có một cách hợp lệ để khớp; bất kỳ pattern nào khác sẽ dẫn đến lỗi. Các macro phức tạp hơn sẽ có nhiều hơn một nhánh.
 
-Valid pattern syntax in macro definitions is different from the pattern syntax
-covered in Chapter 19 because macro patterns are matched against Rust code
-structure rather than values. Let’s walk through what the pattern pieces in
-Listing 20-29 mean; for the full macro pattern syntax, see the [Rust
-Reference][ref].
+Cú pháp pattern hợp lệ trong định nghĩa macro khác với cú pháp pattern đã đề cập ở Chương 19 vì pattern macro được khớp với cấu trúc mã Rust thay vì giá trị. Hãy đi qua ý nghĩa của các phần pattern trong Listing 20-29; để biết cú pháp pattern macro đầy đủ, xem [Rust Reference][ref].
 
-First, we use a set of parentheses to encompass the whole pattern. We use a
-dollar sign (`$`) to declare a variable in the macro system that will contain
-the Rust code matching the pattern. The dollar sign makes it clear this is a
-macro variable as opposed to a regular Rust variable. Next comes a set of
-parentheses that captures values that match the pattern within the parentheses
-for use in the replacement code. Within `$()` is `$x:expr`, which matches any
-Rust expression and gives the expression the name `$x`.
+Đầu tiên, chúng ta dùng một cặp dấu ngoặc đơn để bao toàn bộ pattern. Chúng ta dùng dấu đô la (`$`) để khai báo một biến trong hệ thống macro sẽ chứa mã Rust khớp với pattern. Dấu đô la làm rõ đây là một biến macro chứ không phải một biến Rust thông thường. Tiếp theo là một cặp dấu ngoặc đơn bắt các giá trị khớp với pattern trong dấu ngoặc để dùng trong mã thay thế. Trong `$()` là `$x:expr`, khớp với bất kỳ biểu thức Rust nào và đặt cho biểu thức tên `$x`.
 
-The comma following `$()` indicates that a literal comma separator character
-must appear between each instance of the code that matches the code in `$()`.
-The `*` specifies that the pattern matches zero or more of whatever precedes
-the `*`.
+Dấu phẩy theo sau `$()` cho biết một ký tự phân cách dấu phẩy nguyên văn phải xuất hiện giữa mỗi instance của mã khớp với mã trong `$()`. Dấu `*` chỉ định rằng pattern khớp với không hoặc nhiều lần bất cứ thứ gì đứng trước `*`.
 
-When we call this macro with `vec![1, 2, 3];`, the `$x` pattern matches three
-times with the three expressions `1`, `2`, and `3`.
+Khi chúng ta gọi macro này với `vec![1, 2, 3];`, pattern `$x` khớp ba lần với ba biểu thức `1`, `2` và `3`.
 
-Now let’s look at the pattern in the body of the code associated with this arm:
-`temp_vec.push()` within `$()*` is generated for each part that matches `$()`
-in the pattern zero or more times depending on how many times the pattern
-matches. The `$x` is replaced with each expression matched. When we call this
-macro with `vec![1, 2, 3];`, the code generated that replaces this macro call
-will be the following:
+Bây giờ hãy xem pattern trong thân của mã gắn với nhánh này: `temp_vec.push()` trong `$()*` được sinh ra cho mỗi phần khớp với `$()` trong pattern không hoặc nhiều lần tùy theo pattern khớp bao nhiêu lần. `$x` được thay bằng từng biểu thức khớp. Khi chúng ta gọi macro này với `vec![1, 2, 3];`, mã được sinh ra thay thế lời gọi macro này sẽ như sau:
 
 ```rust,ignore
 {
@@ -146,29 +74,17 @@ will be the following:
 }
 ```
 
-We’ve defined a macro that can take any number of arguments of any type and can
-generate code to create a vector containing the specified elements.
+Chúng ta đã định nghĩa một macro có thể nhận bất kỳ số lượng đối số thuộc bất kỳ kiểu nào và có thể sinh mã để tạo một vector chứa các phần tử được chỉ định.
 
-To learn more about how to write macros, consult the online documentation or
-other resources, such as [“The Little Book of Rust Macros”][tlborm] started by
-Daniel Keep and continued by Lukas Wirth.
+Để tìm hiểu thêm về cách viết macro, hãy tham khảo tài liệu trực tuyến hoặc các nguồn khác, chẳng hạn [“The Little Book of Rust Macros”][tlborm] do Daniel Keep khởi xướng và Lukas Wirth tiếp tục.
 
-### Procedural Macros for Generating Code from Attributes
+### Macro thủ tục để sinh mã từ thuộc tính
 
-The second form of macros is the procedural macro, which acts more like a
-function (and is a type of procedure). _Procedural macros_ accept some code as
-an input, operate on that code, and produce some code as an output rather than
-matching against patterns and replacing the code with other code as declarative
-macros do. The three kinds of procedural macros are custom `derive`,
-attribute-like, and function-like, and all work in a similar fashion.
+Dạng macro thứ hai là macro thủ tục (procedural macro), hoạt động giống một hàm hơn (và là một loại thủ tục). _Macro thủ tục_ chấp nhận một số mã làm đầu vào, thao tác trên mã đó, và tạo ra một số mã làm đầu ra thay vì khớp với các pattern và thay mã bằng mã khác như macro khai báo. Ba loại macro thủ tục là `derive` tùy chỉnh, giống thuộc tính và giống hàm, và tất cả hoạt động theo cách tương tự.
 
-When creating procedural macros, the definitions must reside in their own crate
-with a special crate type. This is for complex technical reasons that we hope
-to eliminate in the future. In Listing 20-36, we show how to define a
-procedural macro, where `some_attribute` is a placeholder for using a specific
-macro variety.
+Khi tạo macro thủ tục, các định nghĩa phải nằm trong crate riêng của chúng với một kiểu crate đặc biệt. Điều này là vì những lý do kỹ thuật phức tạp mà chúng tôi hy vọng sẽ loại bỏ trong tương lai. Trong Listing 20-36, chúng ta cho thấy cách định nghĩa một macro thủ tục, nơi `some_attribute` là một chỗ giữ chỗ để dùng một loại macro cụ thể.
 
-<Listing number="20-36" file-name="src/lib.rs" caption="An example of defining a procedural macro">
+<Listing number="20-36" file-name="src/lib.rs" caption="Một ví dụ định nghĩa một macro thủ tục">
 
 ```rust,ignore
 use proc_macro::TokenStream;
@@ -180,36 +96,19 @@ pub fn some_name(input: TokenStream) -> TokenStream {
 
 </Listing>
 
-The function that defines a procedural macro takes a `TokenStream` as an input
-and produces a `TokenStream` as an output. The `TokenStream` type is defined by
-the `proc_macro` crate that is included with Rust and represents a sequence of
-tokens. This is the core of the macro: The source code that the macro is
-operating on makes up the input `TokenStream`, and the code the macro produces
-is the output `TokenStream`. The function also has an attribute attached to it
-that specifies which kind of procedural macro we’re creating. We can have
-multiple kinds of procedural macros in the same crate.
+Hàm định nghĩa một macro thủ tục nhận một `TokenStream` làm đầu vào và tạo ra một `TokenStream` làm đầu ra. Kiểu `TokenStream` được định nghĩa bởi crate `proc_macro` đi kèm với Rust và biểu diễn một chuỗi các token. Đây là cốt lõi của macro: mã nguồn mà macro đang thao tác tạo nên `TokenStream` đầu vào, và mã mà macro tạo ra là `TokenStream` đầu ra. Hàm cũng có một thuộc tính gắn vào nó chỉ định loại macro thủ tục nào chúng ta đang tạo. Chúng ta có thể có nhiều loại macro thủ tục trong cùng một crate.
 
-Let’s look at the different kinds of procedural macros. We’ll start with a
-custom `derive` macro and then explain the small dissimilarities that make the
-other forms different.
+Hãy xem các loại macro thủ tục khác nhau. Chúng ta sẽ bắt đầu với macro `derive` tùy chỉnh rồi giải thích những khác biệt nhỏ làm cho các dạng khác khác đi.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="how-to-write-a-custom-derive-macro"></a>
 
-### Custom `derive` Macros
+### Macro `derive` tùy chỉnh
 
-Let’s create a crate named `hello_macro` that defines a trait named
-`HelloMacro` with one associated function named `hello_macro`. Rather than
-making our users implement the `HelloMacro` trait for each of their types,
-we’ll provide a procedural macro so that users can annotate their type with
-`#[derive(HelloMacro)]` to get a default implementation of the `hello_macro`
-function. The default implementation will print `Hello, Macro! My name is
-TypeName!` where `TypeName` is the name of the type on which this trait has
-been defined. In other words, we’ll write a crate that enables another
-programmer to write code like Listing 20-37 using our crate.
+Hãy tạo một crate tên `hello_macro` định nghĩa một trait tên `HelloMacro` với một hàm liên kết tên `hello_macro`. Thay vì bắt người dùng cài đặt trait `HelloMacro` cho từng kiểu của họ, chúng ta sẽ cung cấp một macro thủ tục để người dùng có thể chú thích kiểu của họ bằng `#[derive(HelloMacro)]` để có một cài đặt mặc định của hàm `hello_macro`. Cài đặt mặc định sẽ in `Hello, Macro! My name is TypeName!` với `TypeName` là tên của kiểu mà trait này được định nghĩa trên đó. Nói cách khác, chúng ta sẽ viết một crate cho phép một lập trình viên khác viết mã như Listing 20-37 dùng crate của chúng ta.
 
-<Listing number="20-37" file-name="src/main.rs" caption="The code a user of our crate will be able to write when using our procedural macro">
+<Listing number="20-37" file-name="src/main.rs" caption="Mã mà người dùng crate của chúng ta sẽ có thể viết khi dùng macro thủ tục của chúng ta">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-37/src/main.rs}}
@@ -217,17 +116,15 @@ programmer to write code like Listing 20-37 using our crate.
 
 </Listing>
 
-This code will print `Hello, Macro! My name is Pancakes!` when we’re done. The
-first step is to make a new library crate, like this:
+Mã này sẽ in `Hello, Macro! My name is Pancakes!` khi chúng ta hoàn tất. Bước đầu tiên là tạo một library crate mới, như sau:
 
 ```console
 $ cargo new hello_macro --lib
 ```
 
-Next, in Listing 20-38, we’ll define the `HelloMacro` trait and its associated
-function.
+Tiếp theo, trong Listing 20-38, chúng ta sẽ định nghĩa trait `HelloMacro` và hàm liên kết của nó.
 
-<Listing file-name="src/lib.rs" number="20-38" caption="A simple trait that we will use with the `derive` macro">
+<Listing file-name="src/lib.rs" number="20-38" caption="Một trait đơn giản mà chúng ta sẽ dùng với macro `derive`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-38/hello_macro/src/lib.rs}}
@@ -235,10 +132,9 @@ function.
 
 </Listing>
 
-We have a trait and its function. At this point, our crate user could implement
-the trait to achieve the desired functionality, as in Listing 20-39.
+Chúng ta có một trait và hàm của nó. Đến đây, người dùng crate của chúng ta có thể cài đặt trait để đạt chức năng mong muốn, như trong Listing 20-39.
 
-<Listing number="20-39" file-name="src/main.rs" caption="How it would look if users wrote a manual implementation of the `HelloMacro` trait">
+<Listing number="20-39" file-name="src/main.rs" caption="Nó sẽ trông thế nào nếu người dùng viết một cài đặt thủ công của trait `HelloMacro`">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-39/pancakes/src/main.rs}}
@@ -246,41 +142,19 @@ the trait to achieve the desired functionality, as in Listing 20-39.
 
 </Listing>
 
-However, they would need to write the implementation block for each type they
-wanted to use with `hello_macro`; we want to spare them from having to do this
-work.
+Tuy nhiên, họ sẽ cần viết khối cài đặt cho từng kiểu họ muốn dùng với `hello_macro`; chúng ta muốn giúp họ khỏi phải làm công việc này.
 
-Additionally, we can’t yet provide the `hello_macro` function with default
-implementation that will print the name of the type the trait is implemented
-on: Rust doesn’t have reflection capabilities, so it can’t look up the type’s
-name at runtime. We need a macro to generate code at compile time.
+Ngoài ra, chúng ta chưa thể cung cấp cho hàm `hello_macro` một cài đặt mặc định in tên của kiểu mà trait được cài đặt trên đó: Rust không có khả năng phản chiếu (reflection), nên nó không thể tra cứu tên của kiểu lúc chạy. Chúng ta cần một macro để sinh mã tại thời điểm biên dịch.
 
-The next step is to define the procedural macro. At the time of this writing,
-procedural macros need to be in their own crate. Eventually, this restriction
-might be lifted. The convention for structuring crates and macro crates is as
-follows: For a crate named `foo`, a custom `derive` procedural macro crate is
-called `foo_derive`. Let’s start a new crate called `hello_macro_derive` inside
-our `hello_macro` project:
+Bước tiếp theo là định nghĩa macro thủ tục. Tại thời điểm viết, macro thủ tục cần nằm trong crate riêng của chúng. Cuối cùng, hạn chế này có thể được dỡ bỏ. Quy ước để cấu trúc crate và crate macro như sau: với một crate tên `foo`, một crate macro thủ tục `derive` tùy chỉnh được gọi là `foo_derive`. Hãy bắt đầu một crate mới tên `hello_macro_derive` bên trong dự án `hello_macro` của chúng ta:
 
 ```console
 $ cargo new hello_macro_derive --lib
 ```
 
-Our two crates are tightly related, so we create the procedural macro crate
-within the directory of our `hello_macro` crate. If we change the trait
-definition in `hello_macro`, we’ll have to change the implementation of the
-procedural macro in `hello_macro_derive` as well. The two crates will need to
-be published separately, and programmers using these crates will need to add
-both as dependencies and bring them both into scope. We could instead have the
-`hello_macro` crate use `hello_macro_derive` as a dependency and re-export the
-procedural macro code. However, the way we’ve structured the project makes it
-possible for programmers to use `hello_macro` even if they don’t want the
-`derive` functionality.
+Hai crate của chúng ta liên quan chặt chẽ, nên chúng ta tạo crate macro thủ tục trong thư mục của crate `hello_macro`. Nếu chúng ta đổi định nghĩa trait trong `hello_macro`, chúng ta cũng sẽ phải đổi cài đặt của macro thủ tục trong `hello_macro_derive`. Hai crate sẽ cần được xuất bản riêng, và các lập trình viên dùng các crate này sẽ cần thêm cả hai làm dependency và đưa cả hai vào phạm vi. Thay vào đó, chúng ta có thể để crate `hello_macro` dùng `hello_macro_derive` làm dependency và re-export mã macro thủ tục. Tuy nhiên, cách chúng ta cấu trúc dự án làm cho lập trình viên có thể dùng `hello_macro` ngay cả khi họ không muốn chức năng `derive`.
 
-We need to declare the `hello_macro_derive` crate as a procedural macro crate.
-We’ll also need functionality from the `syn` and `quote` crates, as you’ll see
-in a moment, so we need to add them as dependencies. Add the following to the
-_Cargo.toml_ file for `hello_macro_derive`:
+Chúng ta cần khai báo crate `hello_macro_derive` là một crate macro thủ tục. Chúng ta cũng sẽ cần chức năng từ các crate `syn` và `quote`, như bạn sẽ thấy ngay sau đây, nên chúng ta cần thêm chúng làm dependency. Thêm đoạn sau vào file _Cargo.toml_ của `hello_macro_derive`:
 
 <Listing file-name="hello_macro_derive/Cargo.toml">
 
@@ -290,11 +164,9 @@ _Cargo.toml_ file for `hello_macro_derive`:
 
 </Listing>
 
-To start defining the procedural macro, place the code in Listing 20-40 into
-your _src/lib.rs_ file for the `hello_macro_derive` crate. Note that this code
-won’t compile until we add a definition for the `impl_hello_macro` function.
+Để bắt đầu định nghĩa macro thủ tục, hãy đặt mã trong Listing 20-40 vào file _src/lib.rs_ của crate `hello_macro_derive`. Lưu ý rằng mã này sẽ không biên dịch cho đến khi chúng ta thêm định nghĩa cho hàm `impl_hello_macro`.
 
-<Listing number="20-40" file-name="hello_macro_derive/src/lib.rs" caption="Code that most procedural macro crates will require in order to process Rust code">
+<Listing number="20-40" file-name="hello_macro_derive/src/lib.rs" caption="Mã mà hầu hết các crate macro thủ tục sẽ cần để xử lý mã Rust">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-40/hello_macro/hello_macro_derive/src/lib.rs}}
@@ -302,41 +174,17 @@ won’t compile until we add a definition for the `impl_hello_macro` function.
 
 </Listing>
 
-Notice that we’ve split the code into the `hello_macro_derive` function, which
-is responsible for parsing the `TokenStream`, and the `impl_hello_macro`
-function, which is responsible for transforming the syntax tree: This makes
-writing a procedural macro more convenient. The code in the outer function
-(`hello_macro_derive` in this case) will be the same for almost every
-procedural macro crate you see or create. The code you specify in the body of
-the inner function (`impl_hello_macro` in this case) will be different
-depending on your procedural macro’s purpose.
+Lưu ý rằng chúng ta đã tách mã thành hàm `hello_macro_derive`, chịu trách nhiệm phân tích `TokenStream`, và hàm `impl_hello_macro`, chịu trách nhiệm biến đổi cây cú pháp: điều này làm việc viết một macro thủ tục tiện hơn. Mã trong hàm ngoài (`hello_macro_derive` trong trường hợp này) sẽ giống nhau cho hầu hết mọi crate macro thủ tục bạn thấy hoặc tạo. Mã bạn chỉ định trong thân của hàm trong (`impl_hello_macro` trong trường hợp này) sẽ khác nhau tùy mục đích của macro thủ tục của bạn.
 
-We’ve introduced three new crates: `proc_macro`, [`syn`][syn]<!-- ignore -->,
-and [`quote`][quote]<!-- ignore -->. The `proc_macro` crate comes with Rust,
-so we didn’t need to add that to the dependencies in _Cargo.toml_. The
-`proc_macro` crate is the compiler’s API that allows us to read and manipulate
-Rust code from our code.
+Chúng ta đã giới thiệu ba crate mới: `proc_macro`, [`syn`][syn]<!-- ignore --> và [`quote`][quote]<!-- ignore -->. Crate `proc_macro` đi kèm với Rust, nên chúng ta không cần thêm nó vào dependency trong _Cargo.toml_. Crate `proc_macro` là API của trình biên dịch cho phép chúng ta đọc và thao tác mã Rust từ mã của chúng ta.
 
-The `syn` crate parses Rust code from a string into a data structure that we
-can perform operations on. The `quote` crate turns `syn` data structures back
-into Rust code. These crates make it much simpler to parse any sort of Rust
-code we might want to handle: Writing a full parser for Rust code is no simple
-task.
+Crate `syn` phân tích mã Rust từ một chuỗi thành một cấu trúc dữ liệu mà chúng ta có thể thực hiện các thao tác trên đó. Crate `quote` biến các cấu trúc dữ liệu `syn` trở lại thành mã Rust. Các crate này làm việc phân tích bất kỳ loại mã Rust nào chúng ta có thể muốn xử lý đơn giản hơn nhiều: viết một trình phân tích đầy đủ cho mã Rust không phải là việc đơn giản.
 
-The `hello_macro_derive` function will be called when a user of our library
-specifies `#[derive(HelloMacro)]` on a type. This is possible because we’ve
-annotated the `hello_macro_derive` function here with `proc_macro_derive` and
-specified the name `HelloMacro`, which matches our trait name; this is the
-convention most procedural macros follow.
+Hàm `hello_macro_derive` sẽ được gọi khi người dùng thư viện của chúng ta chỉ định `#[derive(HelloMacro)]` trên một kiểu. Điều này khả thi vì chúng ta đã chú thích hàm `hello_macro_derive` ở đây bằng `proc_macro_derive` và chỉ định tên `HelloMacro`, khớp với tên trait của chúng ta; đây là quy ước mà hầu hết macro thủ tục tuân theo.
 
-The `hello_macro_derive` function first converts the `input` from a
-`TokenStream` to a data structure that we can then interpret and perform
-operations on. This is where `syn` comes into play. The `parse` function in
-`syn` takes a `TokenStream` and returns a `DeriveInput` struct representing the
-parsed Rust code. Listing 20-41 shows the relevant parts of the `DeriveInput`
-struct we get from parsing the `struct Pancakes;` string.
+Hàm `hello_macro_derive` trước hết chuyển `input` từ một `TokenStream` thành một cấu trúc dữ liệu mà sau đó chúng ta có thể diễn giải và thực hiện các thao tác. Đây là nơi `syn` vào cuộc. Hàm `parse` trong `syn` nhận một `TokenStream` và trả về một struct `DeriveInput` biểu diễn mã Rust đã phân tích. Listing 20-41 cho thấy các phần liên quan của struct `DeriveInput` chúng ta nhận được từ việc phân tích chuỗi `struct Pancakes;`.
 
-<Listing number="20-41" caption="The `DeriveInput` instance we get when parsing the code that has the macro’s attribute in Listing 20-37">
+<Listing number="20-41" caption="Instance `DeriveInput` chúng ta nhận được khi phân tích mã có thuộc tính của macro trong Listing 20-37">
 
 ```rust,ignore
 DeriveInput {
@@ -360,31 +208,15 @@ DeriveInput {
 
 </Listing>
 
-The fields of this struct show that the Rust code we’ve parsed is a unit struct
-with the `ident` (_identifier_, meaning the name) of `Pancakes`. There are more
-fields on this struct for describing all sorts of Rust code; check the [`syn`
-documentation for `DeriveInput`][syn-docs] for more information.
+Các trường của struct này cho thấy mã Rust chúng ta đã phân tích là một unit struct với `ident` (_identifier_, nghĩa là tên) là `Pancakes`. Có thêm nhiều trường trên struct này để mô tả mọi loại mã Rust; hãy xem [tài liệu `syn` cho `DeriveInput`][syn-docs] để biết thêm thông tin.
 
-Soon we’ll define the `impl_hello_macro` function, which is where we’ll build
-the new Rust code we want to include. But before we do, note that the output
-for our `derive` macro is also a `TokenStream`. The returned `TokenStream` is
-added to the code that our crate users write, so when they compile their crate,
-they’ll get the extra functionality that we provide in the modified
-`TokenStream`.
+Chẳng bao lâu chúng ta sẽ định nghĩa hàm `impl_hello_macro`, nơi chúng ta sẽ xây dựng mã Rust mới mà chúng ta muốn đưa vào. Nhưng trước khi làm vậy, lưu ý rằng đầu ra của macro `derive` của chúng ta cũng là một `TokenStream`. `TokenStream` được trả về được thêm vào mã mà người dùng crate của chúng ta viết, nên khi họ biên dịch crate của họ, họ sẽ có chức năng bổ sung mà chúng ta cung cấp trong `TokenStream` đã được sửa đổi.
 
-You might have noticed that we’re calling `unwrap` to cause the
-`hello_macro_derive` function to panic if the call to the `syn::parse` function
-fails here. It’s necessary for our procedural macro to panic on errors because
-`proc_macro_derive` functions must return `TokenStream` rather than `Result` to
-conform to the procedural macro API. We’ve simplified this example by using
-`unwrap`; in production code, you should provide more specific error messages
-about what went wrong by using `panic!` or `expect`.
+Bạn có thể đã nhận thấy rằng chúng ta đang gọi `unwrap` để khiến hàm `hello_macro_derive` panic nếu lời gọi hàm `syn::parse` thất bại ở đây. Việc macro thủ tục của chúng ta panic khi có lỗi là cần thiết vì các hàm `proc_macro_derive` phải trả về `TokenStream` thay vì `Result` để tuân theo API macro thủ tục. Chúng ta đã đơn giản hóa ví dụ này bằng cách dùng `unwrap`; trong mã production, bạn nên cung cấp các thông báo lỗi cụ thể hơn về điều gì đã sai bằng cách dùng `panic!` hoặc `expect`.
 
-Now that we have the code to turn the annotated Rust code from a `TokenStream`
-into a `DeriveInput` instance, let’s generate the code that implements the
-`HelloMacro` trait on the annotated type, as shown in Listing 20-42.
+Giờ chúng ta đã có mã để biến mã Rust được chú thích từ một `TokenStream` thành một instance `DeriveInput`, hãy sinh mã cài đặt trait `HelloMacro` trên kiểu được chú thích, như trong Listing 20-42.
 
-<Listing number="20-42" file-name="hello_macro_derive/src/lib.rs" caption="Implementing the `HelloMacro` trait using the parsed Rust code">
+<Listing number="20-42" file-name="hello_macro_derive/src/lib.rs" caption="Cài đặt trait `HelloMacro` dùng mã Rust đã phân tích">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch20-advanced-features/listing-20-42/hello_macro/hello_macro_derive/src/lib.rs:here}}
@@ -392,134 +224,68 @@ into a `DeriveInput` instance, let’s generate the code that implements the
 
 </Listing>
 
-We get an `Ident` struct instance containing the name (identifier) of the
-annotated type using `ast.ident`. The struct in Listing 20-41 shows that when
-we run the `impl_hello_macro` function on the code in Listing 20-37, the
-`ident` we get will have the `ident` field with a value of `"Pancakes"`. Thus,
-the `name` variable in Listing 20-42 will contain an `Ident` struct instance
-that, when printed, will be the string `"Pancakes"`, the name of the struct in
-Listing 20-37.
+Chúng ta lấy một instance struct `Ident` chứa tên (identifier) của kiểu được chú thích bằng `ast.ident`. Struct trong Listing 20-41 cho thấy khi chúng ta chạy hàm `impl_hello_macro` trên mã trong Listing 20-37, `ident` chúng ta nhận được sẽ có trường `ident` với giá trị `"Pancakes"`. Do đó, biến `name` trong Listing 20-42 sẽ chứa một instance struct `Ident` mà, khi in ra, sẽ là chuỗi `"Pancakes"`, tên của struct trong Listing 20-37.
 
-The `quote!` macro lets us define the Rust code that we want to return. The
-compiler expects something different from the direct result of the `quote!`
-macro’s execution, so we need to convert it to a `TokenStream`. We do this by
-calling the `into` method, which consumes this intermediate representation and
-returns a value of the required `TokenStream` type.
+Macro `quote!` cho phép chúng ta định nghĩa mã Rust mà chúng ta muốn trả về. Trình biên dịch mong đợi một thứ khác với kết quả trực tiếp của việc thực thi macro `quote!`, nên chúng ta cần chuyển nó thành một `TokenStream`. Chúng ta làm điều này bằng cách gọi phương thức `into`, tiêu thụ biểu diễn trung gian này và trả về một giá trị thuộc kiểu `TokenStream` bắt buộc.
 
-The `quote!` macro also provides some very cool templating mechanics: We can
-enter `#name`, and `quote!` will replace it with the value in the variable
-`name`. You can even do some repetition similar to the way regular macros work.
-Check out [the `quote` crate’s docs][quote-docs] for a thorough introduction.
+Macro `quote!` cũng cung cấp một số cơ chế tạo khuôn mẫu rất hay: chúng ta có thể nhập `#name`, và `quote!` sẽ thay nó bằng giá trị trong biến `name`. Bạn thậm chí có thể làm một số sự lặp lại tương tự cách macro thông thường hoạt động. Xem [tài liệu của crate `quote`][quote-docs] để có phần giới thiệu kỹ lưỡng.
 
-We want our procedural macro to generate an implementation of our `HelloMacro`
-trait for the type the user annotated, which we can get by using `#name`. The
-trait implementation has the one function `hello_macro`, whose body contains the
-functionality we want to provide: printing `Hello, Macro! My name is` and then
-the name of the annotated type.
+Chúng ta muốn macro thủ tục của mình sinh một cài đặt của trait `HelloMacro` cho kiểu mà người dùng đã chú thích, mà chúng ta có thể lấy bằng cách dùng `#name`. Cài đặt trait có một hàm `hello_macro`, mà thân của nó chứa chức năng chúng ta muốn cung cấp: in `Hello, Macro! My name is` rồi đến tên của kiểu được chú thích.
 
-The `stringify!` macro used here is built into Rust. It takes a Rust
-expression, such as `1 + 2`, and at compile time turns the expression into a
-string literal, such as `"1 + 2"`. This is different from `format!` or
-`println!`, which are macros that evaluate the expression and then turn the
-result into a `String`. There is a possibility that the `#name` input might be
-an expression to print literally, so we use `stringify!`. Using `stringify!`
-also saves an allocation by converting `#name` to a string literal at compile
-time.
+Macro `stringify!` dùng ở đây được tích hợp sẵn trong Rust. Nó nhận một biểu thức Rust, chẳng hạn `1 + 2`, và tại thời điểm biên dịch biến biểu thức thành một string literal, chẳng hạn `"1 + 2"`. Điều này khác với `format!` hoặc `println!`, là các macro đánh giá biểu thức rồi biến kết quả thành một `String`. Có khả năng đầu vào `#name` là một biểu thức cần in nguyên văn, nên chúng ta dùng `stringify!`. Dùng `stringify!` cũng tiết kiệm một lần cấp phát bằng cách chuyển `#name` thành một string literal tại thời điểm biên dịch.
 
-At this point, `cargo build` should complete successfully in both `hello_macro`
-and `hello_macro_derive`. Let’s hook up these crates to the code in Listing
-20-37 to see the procedural macro in action! Create a new binary project in
-your _projects_ directory using `cargo new pancakes`. We need to add
-`hello_macro` and `hello_macro_derive` as dependencies in the `pancakes`
-crate’s _Cargo.toml_. If you’re publishing your versions of `hello_macro` and
-`hello_macro_derive` to [crates.io](https://crates.io/)<!-- ignore -->, they
-would be regular dependencies; if not, you can specify them as `path`
-dependencies as follows:
+Đến đây, `cargo build` nên hoàn tất thành công trong cả `hello_macro` và `hello_macro_derive`. Hãy nối các crate này với mã trong Listing 20-37 để xem macro thủ tục hoạt động! Tạo một dự án binary mới trong thư mục _projects_ của bạn bằng `cargo new pancakes`. Chúng ta cần thêm `hello_macro` và `hello_macro_derive` làm dependency trong _Cargo.toml_ của crate `pancakes`. Nếu bạn đang xuất bản các phiên bản `hello_macro` và `hello_macro_derive` của mình lên [crates.io](https://crates.io/)<!-- ignore -->, chúng sẽ là dependency thông thường; nếu không, bạn có thể chỉ định chúng là dependency `path` như sau:
 
 ```toml
 {{#include ../listings/ch20-advanced-features/no-listing-21-pancakes/pancakes/Cargo.toml:6:8}}
 ```
 
-Put the code in Listing 20-37 into _src/main.rs_, and run `cargo run`: It
-should print `Hello, Macro! My name is Pancakes!`. The implementation of the
-`HelloMacro` trait from the procedural macro was included without the
-`pancakes` crate needing to implement it; the `#[derive(HelloMacro)]` added the
-trait implementation.
+Đặt mã trong Listing 20-37 vào _src/main.rs_, và chạy `cargo run`: nó sẽ in `Hello, Macro! My name is Pancakes!`. Cài đặt của trait `HelloMacro` từ macro thủ tục đã được đưa vào mà crate `pancakes` không cần cài đặt nó; `#[derive(HelloMacro)]` đã thêm cài đặt trait.
 
-Next, let’s explore how the other kinds of procedural macros differ from custom
-`derive` macros.
+Tiếp theo, hãy khám phá các loại macro thủ tục khác khác với macro `derive` tùy chỉnh như thế nào.
 
-### Attribute-Like Macros
+### Macro giống thuộc tính
 
-Attribute-like macros are similar to custom `derive` macros, but instead of
-generating code for the `derive` attribute, they allow you to create new
-attributes. They’re also more flexible: `derive` only works for structs and
-enums; attributes can be applied to other items as well, such as functions.
-Here’s an example of using an attribute-like macro. Say you have an attribute
-named `route` that annotates functions when using a web application framework:
+Macro giống thuộc tính (attribute-like) tương tự macro `derive` tùy chỉnh, nhưng thay vì sinh mã cho thuộc tính `derive`, chúng cho phép bạn tạo các thuộc tính mới. Chúng cũng linh hoạt hơn: `derive` chỉ hoạt động với struct và enum; thuộc tính có thể được áp dụng cho các mục khác nữa, chẳng hạn hàm. Đây là một ví dụ dùng macro giống thuộc tính. Giả sử bạn có một thuộc tính tên `route` chú thích các hàm khi dùng một web application framework:
 
 ```rust,ignore
 #[route(GET, "/")]
 fn index() {
 ```
 
-This `#[route]` attribute would be defined by the framework as a procedural
-macro. The signature of the macro definition function would look like this:
+Thuộc tính `#[route]` này sẽ được framework định nghĩa như một macro thủ tục. Chữ ký của hàm định nghĩa macro sẽ trông như thế này:
 
 ```rust,ignore
 #[proc_macro_attribute]
 pub fn route(attr: TokenStream, item: TokenStream) -> TokenStream {
 ```
 
-Here, we have two parameters of type `TokenStream`. The first is for the
-contents of the attribute: the `GET, "/"` part. The second is the body of the
-item the attribute is attached to: in this case, `fn index() {}` and the rest
-of the function’s body.
+Ở đây, chúng ta có hai tham số kiểu `TokenStream`. Tham số đầu là cho nội dung của thuộc tính: phần `GET, "/"`. Tham số thứ hai là thân của mục mà thuộc tính gắn vào: trong trường hợp này, `fn index() {}` và phần còn lại của thân hàm.
 
-Other than that, attribute-like macros work the same way as custom `derive`
-macros: You create a crate with the `proc-macro` crate type and implement a
-function that generates the code you want!
+Ngoài ra, macro giống thuộc tính hoạt động theo cùng cách như macro `derive` tùy chỉnh: bạn tạo một crate với kiểu crate `proc-macro` và cài đặt một hàm sinh mã bạn muốn!
 
-### Function-Like Macros
+### Macro giống hàm
 
-Function-like macros define macros that look like function calls. Similarly to
-`macro_rules!` macros, they’re more flexible than functions; for example, they
-can take an unknown number of arguments. However, `macro_rules!` macros can
-only be defined using the match-like syntax we discussed in the [“Declarative
-Macros for General Metaprogramming”][decl]<!-- ignore --> section earlier.
-Function-like macros take a `TokenStream` parameter, and their definition
-manipulates that `TokenStream` using Rust code as the other two types of
-procedural macros do. An example of a function-like macro is an `sql!` macro
-that might be called like so:
+Macro giống hàm (function-like) định nghĩa các macro trông như lời gọi hàm. Tương tự macro `macro_rules!`, chúng linh hoạt hơn hàm; ví dụ, chúng có thể nhận số lượng đối số không xác định. Tuy nhiên, macro `macro_rules!` chỉ có thể được định nghĩa bằng cú pháp giống match mà chúng ta đã thảo luận trong mục [“Macro khai báo cho siêu lập trình tổng quát”][decl]<!-- ignore --> ở trên. Macro giống hàm nhận một tham số `TokenStream`, và định nghĩa của chúng thao tác `TokenStream` đó bằng mã Rust như hai loại macro thủ tục kia. Một ví dụ về macro giống hàm là macro `sql!` có thể được gọi như sau:
 
 ```rust,ignore
 let sql = sql!(SELECT * FROM posts WHERE id=1);
 ```
 
-This macro would parse the SQL statement inside it and check that it’s
-syntactically correct, which is much more complex processing than a
-`macro_rules!` macro can do. The `sql!` macro would be defined like this:
+Macro này sẽ phân tích câu lệnh SQL bên trong nó và kiểm tra rằng nó đúng cú pháp, một xử lý phức tạp hơn nhiều so với những gì macro `macro_rules!` có thể làm. Macro `sql!` sẽ được định nghĩa như thế này:
 
 ```rust,ignore
 #[proc_macro]
 pub fn sql(input: TokenStream) -> TokenStream {
 ```
 
-This definition is similar to the custom `derive` macro’s signature: We receive
-the tokens that are inside the parentheses and return the code we wanted to
-generate.
+Định nghĩa này tương tự chữ ký của macro `derive` tùy chỉnh: chúng ta nhận các token nằm trong dấu ngoặc đơn và trả về mã chúng ta muốn sinh ra.
 
-## Summary
+## Tóm tắt
 
-Whew! Now you have some Rust features in your toolbox that you likely won’t use
-often, but you’ll know they’re available in very particular circumstances.
-We’ve introduced several complex topics so that when you encounter them in
-error message suggestions or in other people’s code, you’ll be able to
-recognize these concepts and syntax. Use this chapter as a reference to guide
-you to solutions.
+Phù! Giờ bạn có một số tính năng Rust trong hộp công cụ mà bạn có thể sẽ không dùng thường xuyên, nhưng bạn sẽ biết chúng có sẵn trong những hoàn cảnh rất đặc thù. Chúng ta đã giới thiệu nhiều chủ đề phức tạp để khi bạn gặp chúng trong các gợi ý của thông báo lỗi hoặc trong mã của người khác, bạn có thể nhận ra các khái niệm và cú pháp này. Hãy dùng chương này làm tài liệu tham khảo để dẫn bạn đến các giải pháp.
 
-Next, we’ll put everything we’ve discussed throughout the book into practice
-and do one more project!
+Tiếp theo, chúng ta sẽ đưa mọi thứ đã thảo luận xuyên suốt cuốn sách vào thực hành và làm thêm một dự án!
 
 [ref]: ../reference/macros-by-example.html
 [tlborm]: https://veykril.github.io/tlborm/

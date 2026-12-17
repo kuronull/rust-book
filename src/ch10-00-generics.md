@@ -1,48 +1,26 @@
-# Generic Types, Traits, and Lifetimes
+# Kiểu Generic, Trait và Lifetime
 
-Every programming language has tools for effectively handling the duplication
-of concepts. In Rust, one such tool is _generics_: abstract stand-ins for
-concrete types or other properties. We can express the behavior of generics or
-how they relate to other generics without knowing what will be in their place
-when compiling and running the code.
+Mọi ngôn ngữ lập trình đều có các công cụ để xử lý hiệu quả việc trùng lặp các khái niệm. Trong Rust, một công cụ như vậy là _generic_: các vật thay thế trừu tượng cho các kiểu cụ thể hoặc các thuộc tính khác. Chúng ta có thể biểu diễn hành vi của generic hoặc cách chúng liên hệ với các generic khác mà không cần
+biết thứ gì sẽ ở vị trí của chúng khi biên dịch và chạy mã.
 
-Functions can take parameters of some generic type, instead of a concrete type
-like `i32` or `String`, in the same way they take parameters with unknown
-values to run the same code on multiple concrete values. In fact, we already
-used generics in Chapter 6 with `Option<T>`, in Chapter 8 with `Vec<T>` and
-`HashMap<K, V>`, and in Chapter 9 with `Result<T, E>`. In this chapter, you’ll
-explore how to define your own types, functions, and methods with generics!
+Hàm có thể nhận các tham số thuộc một kiểu generic nào đó, thay vì một kiểu cụ thể như `i32` hay `String`, theo cùng cách chúng nhận các tham số có giá trị chưa biết để chạy cùng một mã trên nhiều giá trị cụ thể. Thực tế, chúng ta đã dùng generic ở Chương 6 với `Option<T>`, ở Chương 8 với `Vec<T>` và
+`HashMap<K, V>`, và ở Chương 9 với `Result<T, E>`. Trong chương này, bạn sẽ khám phá cách định nghĩa các kiểu, hàm và phương thức của riêng bạn bằng generic!
 
-First, we’ll review how to extract a function to reduce code duplication. We’ll
-then use the same technique to make a generic function from two functions that
-differ only in the types of their parameters. We’ll also explain how to use
-generic types in struct and enum definitions.
+Trước tiên, chúng ta sẽ ôn lại cách tách một hàm để giảm trùng lặp mã. Sau đó chúng ta sẽ dùng cùng kỹ thuật để tạo một hàm generic từ hai hàm chỉ khác nhau ở kiểu của các tham số. Chúng ta cũng sẽ giải thích cách dùng kiểu generic trong định nghĩa struct và enum.
 
-Then, you’ll learn how to use traits to define behavior in a generic way. You
-can combine traits with generic types to constrain a generic type to accept
-only those types that have a particular behavior, as opposed to just any type.
+Sau đó, bạn sẽ học cách dùng trait để định nghĩa hành vi theo cách generic. Bạn có thể kết hợp trait với kiểu generic để ràng buộc một kiểu generic chỉ chấp nhận những kiểu có một hành vi cụ thể, thay vì chỉ bất kỳ kiểu nào.
 
-Finally, we’ll discuss _lifetimes_: a variety of generics that give the
-compiler information about how references relate to each other. Lifetimes allow
-us to give the compiler enough information about borrowed values so that it can
-ensure that references will be valid in more situations than it could without
-our help.
+Cuối cùng, chúng ta sẽ thảo luận _lifetime_: một dạng generic cung cấp cho trình biên dịch thông tin về cách các tham chiếu liên hệ với nhau. Lifetime cho phép chúng ta cung cấp cho trình biên dịch đủ thông tin về các giá trị được mượn để nó có thể đảm bảo rằng các tham chiếu sẽ hợp lệ trong nhiều tình huống
+hơn so với khi không có sự giúp đỡ của chúng ta.
 
-## Removing Duplication by Extracting a Function
+## Loại bỏ trùng lặp bằng cách tách một hàm
 
-Generics allow us to replace specific types with a placeholder that represents
-multiple types to remove code duplication. Before diving into generics syntax,
-let’s first look at how to remove duplication in a way that doesn’t involve
-generic types by extracting a function that replaces specific values with a
-placeholder that represents multiple values. Then, we’ll apply the same
-technique to extract a generic function! By looking at how to recognize
-duplicated code you can extract into a function, you’ll start to recognize
-duplicated code that can use generics.
+Generic cho phép chúng ta thay thế các kiểu cụ thể bằng một chỗ giữ chỗ đại diện cho nhiều kiểu để loại bỏ trùng lặp mã. Trước khi đi sâu vào cú pháp generic, trước hết hãy xem cách loại bỏ trùng lặp theo cách không liên quan đến kiểu generic bằng cách tách một hàm thay thế các giá trị cụ thể bằng một chỗ giữ chỗ
+đại diện cho nhiều giá trị. Sau đó, chúng ta sẽ áp dụng cùng kỹ thuật để tách một hàm generic! Bằng cách xem cách nhận ra mã trùng lặp mà bạn có thể tách thành một hàm, bạn sẽ bắt đầu nhận ra mã trùng lặp có thể dùng generic.
 
-We’ll begin with the short program in Listing 10-1 that finds the largest
-number in a list.
+Chúng ta sẽ bắt đầu với chương trình ngắn trong Listing 10-1 tìm số lớn nhất trong một danh sách.
 
-<Listing number="10-1" file-name="src/main.rs" caption="Finding the largest number in a list of numbers">
+<Listing number="10-1" file-name="src/main.rs" caption="Tìm số lớn nhất trong một danh sách các số">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-01/src/main.rs:here}}
@@ -50,20 +28,12 @@ number in a list.
 
 </Listing>
 
-We store a list of integers in the variable `number_list` and place a reference
-to the first number in the list in a variable named `largest`. We then iterate
-through all the numbers in the list, and if the current number is greater than
-the number stored in `largest`, we replace the reference in that variable.
-However, if the current number is less than or equal to the largest number seen
-so far, the variable doesn’t change, and the code moves on to the next number
-in the list. After considering all the numbers in the list, `largest` should
-refer to the largest number, which in this case is 100.
+Chúng ta lưu một danh sách các số nguyên trong biến `number_list` và đặt một tham chiếu đến số đầu tiên trong danh sách vào một biến tên `largest`. Sau đó chúng ta lặp qua tất cả các số trong danh sách, và nếu số hiện tại lớn hơn số được lưu trong `largest`, chúng ta thay tham chiếu trong biến đó. Tuy
+nhiên, nếu số hiện tại nhỏ hơn hoặc bằng số lớn nhất đã thấy cho đến giờ, biến không thay đổi, và mã chuyển sang số tiếp theo trong danh sách. Sau khi xét tất cả các số trong danh sách, `largest` sẽ tham chiếu đến số lớn nhất, trong trường hợp này là 100.
 
-We’ve now been tasked with finding the largest number in two different lists of
-numbers. To do so, we can choose to duplicate the code in Listing 10-1 and use
-the same logic at two different places in the program, as shown in Listing 10-2.
+Giờ chúng ta được giao nhiệm vụ tìm số lớn nhất trong hai danh sách số khác nhau. Để làm vậy, chúng ta có thể chọn nhân đôi mã trong Listing 10-1 và dùng cùng logic ở hai nơi khác nhau trong chương trình, như trong Listing 10-2.
 
-<Listing number="10-2" file-name="src/main.rs" caption="Code to find the largest number in *two* lists of numbers">
+<Listing number="10-2" file-name="src/main.rs" caption="Mã tìm số lớn nhất trong *hai* danh sách số">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-02/src/main.rs}}
@@ -71,21 +41,14 @@ the same logic at two different places in the program, as shown in Listing 10-2.
 
 </Listing>
 
-Although this code works, duplicating code is tedious and error-prone. We also
-have to remember to update the code in multiple places when we want to change
-it.
+Dù mã này hoạt động, việc nhân đôi mã là tẻ nhạt và dễ sai sót. Chúng ta cũng phải nhớ cập nhật mã ở nhiều nơi khi muốn thay đổi nó.
 
-To eliminate this duplication, we’ll create an abstraction by defining a
-function that operates on any list of integers passed in as a parameter. This
-solution makes our code clearer and lets us express the concept of finding the
-largest number in a list abstractly.
+Để loại bỏ sự trùng lặp này, chúng ta sẽ tạo một abstraction bằng cách định nghĩa một hàm hoạt động trên bất kỳ danh sách số nguyên nào được truyền vào làm tham số. Giải pháp này làm mã của chúng ta rõ ràng hơn và cho phép chúng ta biểu diễn khái niệm tìm số lớn nhất trong một danh sách một cách trừu
+tượng.
 
-In Listing 10-3, we extract the code that finds the largest number into a
-function named `largest`. Then, we call the function to find the largest number
-in the two lists from Listing 10-2. We could also use the function on any other
-list of `i32` values we might have in the future.
+Trong Listing 10-3, chúng ta tách mã tìm số lớn nhất thành một hàm tên `largest`. Sau đó, chúng ta gọi hàm để tìm số lớn nhất trong hai danh sách từ Listing 10-2. Chúng ta cũng có thể dùng hàm này trên bất kỳ danh sách giá trị `i32` nào khác mà chúng ta có thể có trong tương lai.
 
-<Listing number="10-3" file-name="src/main.rs" caption="Abstracted code to find the largest number in two lists">
+<Listing number="10-3" file-name="src/main.rs" caption="Mã được trừu tượng hóa để tìm số lớn nhất trong hai danh sách">
 
 ```rust
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-03/src/main.rs:here}}
@@ -93,23 +56,14 @@ list of `i32` values we might have in the future.
 
 </Listing>
 
-The `largest` function has a parameter called `list`, which represents any
-concrete slice of `i32` values we might pass into the function. As a result,
-when we call the function, the code runs on the specific values that we pass
-in.
+Hàm `largest` có một tham số gọi là `list`, đại diện cho bất kỳ slice cụ thể nào gồm các giá trị `i32` mà chúng ta có thể truyền vào hàm. Kết quả là, khi chúng ta gọi hàm, mã chạy trên các giá trị cụ thể mà chúng ta truyền vào.
 
-In summary, here are the steps we took to change the code from Listing 10-2 to
-Listing 10-3:
+Tóm lại, đây là các bước chúng ta đã thực hiện để đổi mã từ Listing 10-2 sang Listing 10-3:
 
-1. Identify duplicate code.
-1. Extract the duplicate code into the body of the function, and specify the
-   inputs and return values of that code in the function signature.
-1. Update the two instances of duplicated code to call the function instead.
+1. Xác định mã trùng lặp.
+1. Tách mã trùng lặp vào thân hàm, và chỉ định đầu vào và giá trị trả về của mã đó trong chữ ký hàm.
+1. Cập nhật hai chỗ có mã trùng lặp để gọi hàm thay thế.
 
-Next, we’ll use these same steps with generics to reduce code duplication. In
-the same way that the function body can operate on an abstract `list` instead
-of specific values, generics allow code to operate on abstract types.
+Tiếp theo, chúng ta sẽ dùng cùng các bước này với generic để giảm trùng lặp mã. Giống như thân hàm có thể hoạt động trên một `list` trừu tượng thay vì các giá trị cụ thể, generic cho phép mã hoạt động trên các kiểu trừu tượng.
 
-For example, say we had two functions: one that finds the largest item in a
-slice of `i32` values and one that finds the largest item in a slice of `char`
-values. How would we eliminate that duplication? Let’s find out!
+Ví dụ, giả sử chúng ta có hai hàm: một hàm tìm phần tử lớn nhất trong một slice các giá trị `i32` và một hàm tìm phần tử lớn nhất trong một slice các giá trị `char`. Làm sao chúng ta loại bỏ sự trùng lặp đó? Hãy cùng tìm hiểu!

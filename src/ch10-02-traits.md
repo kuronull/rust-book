@@ -2,37 +2,22 @@
 
 <a id="traits-defining-shared-behavior"></a>
 
-## Defining Shared Behavior with Traits
+## Định nghĩa hành vi chung với Trait
 
-A _trait_ defines the functionality a particular type has and can share with
-other types. We can use traits to define shared behavior in an abstract way. We
-can use _trait bounds_ to specify that a generic type can be any type that has
-certain behavior.
+Một _trait_ định nghĩa chức năng mà một kiểu cụ thể có và có thể chia sẻ với các kiểu khác. Chúng ta có thể dùng trait để định nghĩa hành vi chung theo cách trừu tượng. Chúng ta có thể dùng _trait bound_ để chỉ định rằng một kiểu generic có thể là bất kỳ kiểu nào có một hành vi nhất định.
 
-> Note: Traits are similar to a feature often called _interfaces_ in other
-> languages, although with some differences.
+> Lưu ý: Trait tương tự một tính năng thường được gọi là _interface_ ở các ngôn ngữ khác, dù có một số khác biệt.
 
-### Defining a Trait
+### Định nghĩa một Trait
 
-A type’s behavior consists of the methods we can call on that type. Different
-types share the same behavior if we can call the same methods on all of those
-types. Trait definitions are a way to group method signatures together to
-define a set of behaviors necessary to accomplish some purpose.
+Hành vi của một kiểu gồm các phương thức mà chúng ta có thể gọi trên kiểu đó. Các kiểu khác nhau chia sẻ cùng hành vi nếu chúng ta có thể gọi cùng các phương thức trên tất cả các kiểu đó. Định nghĩa trait là một cách nhóm các chữ ký phương thức lại với nhau để định nghĩa một tập hành vi cần thiết để hoàn thành một mục đích nào đó.
 
-For example, let’s say we have multiple structs that hold various kinds and
-amounts of text: a `NewsArticle` struct that holds a news story filed in a
-particular location and a `SocialPost` that can have, at most, 280 characters
-along with metadata that indicates whether it was a new post, a repost, or a
-reply to another post.
+Ví dụ, giả sử chúng ta có nhiều struct chứa nhiều loại và lượng văn bản khác nhau: một struct `NewsArticle` chứa một bản tin được đăng tại một địa điểm cụ thể và một `SocialPost` có thể có tối đa 280 ký tự cùng với metadata cho biết đó là bài đăng mới, bài đăng lại, hay một câu trả lời cho bài đăng khác.
 
-We want to make a media aggregator library crate named `aggregator` that can
-display summaries of data that might be stored in a `NewsArticle` or
-`SocialPost` instance. To do this, we need a summary from each type, and we’ll
-request that summary by calling a `summarize` method on an instance. Listing
-10-12 shows the definition of a public `Summary` trait that expresses this
-behavior.
+Chúng ta muốn tạo một library crate tổng hợp media tên `aggregator` có thể hiển thị bản tóm tắt của dữ liệu có thể được lưu trong một instance `NewsArticle` hoặc `SocialPost`. Để làm vậy, chúng ta cần một bản tóm tắt từ mỗi kiểu, và chúng ta sẽ yêu cầu bản tóm tắt đó bằng cách gọi phương thức `summarize` trên một instance. Listing 10-12 cho thấy
+định nghĩa của một trait `Summary` public biểu diễn hành vi này.
 
-<Listing number="10-12" file-name="src/lib.rs" caption="A `Summary` trait that consists of the behavior provided by a `summarize` method">
+<Listing number="10-12" file-name="src/lib.rs" caption="Một trait `Summary` gồm hành vi được cung cấp bởi phương thức `summarize`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-12/src/lib.rs}}
@@ -40,33 +25,19 @@ behavior.
 
 </Listing>
 
-Here, we declare a trait using the `trait` keyword and then the trait’s name,
-which is `Summary` in this case. We also declare the trait as `pub` so that
-crates depending on this crate can make use of this trait too, as we’ll see in
-a few examples. Inside the curly brackets, we declare the method signatures
-that describe the behaviors of the types that implement this trait, which in
-this case is `fn summarize(&self) -> String`.
+Ở đây, chúng ta khai báo một trait bằng từ khóa `trait` rồi đến tên của trait, trong trường hợp này là `Summary`. Chúng ta cũng khai báo trait là `pub` để các crate phụ thuộc vào crate này cũng có thể dùng trait này, như chúng ta sẽ thấy trong một vài ví dụ. Bên trong dấu ngoặc nhọn, chúng ta khai báo các chữ ký phương thức mô tả
+hành vi của các kiểu cài đặt trait này, trong trường hợp này là `fn summarize(&self) -> String`.
 
-After the method signature, instead of providing an implementation within curly
-brackets, we use a semicolon. Each type implementing this trait must provide
-its own custom behavior for the body of the method. The compiler will enforce
-that any type that has the `Summary` trait will have the method `summarize`
-defined with this signature exactly.
+Sau chữ ký phương thức, thay vì cung cấp phần cài đặt trong dấu ngoặc nhọn, chúng ta dùng dấu chấm phẩy. Mỗi kiểu cài đặt trait này phải cung cấp hành vi tùy chỉnh riêng của nó cho thân phương thức. Trình biên dịch sẽ đảm bảo rằng bất kỳ kiểu nào có trait `Summary` đều có phương thức `summarize` được định nghĩa với đúng chữ ký này.
 
-A trait can have multiple methods in its body: The method signatures are listed
-one per line, and each line ends in a semicolon.
+Một trait có thể có nhiều phương thức trong thân của nó: các chữ ký phương thức được liệt kê mỗi dòng một cái, và mỗi dòng kết thúc bằng dấu chấm phẩy.
 
-### Implementing a Trait on a Type
+### Cài đặt một Trait trên một kiểu
 
-Now that we’ve defined the desired signatures of the `Summary` trait’s methods,
-we can implement it on the types in our media aggregator. Listing 10-13 shows
-an implementation of the `Summary` trait on the `NewsArticle` struct that uses
-the headline, the author, and the location to create the return value of
-`summarize`. For the `SocialPost` struct, we define `summarize` as the username
-followed by the entire text of the post, assuming that the post content is
-already limited to 280 characters.
+Giờ chúng ta đã định nghĩa các chữ ký mong muốn của các phương thức của trait `Summary`, chúng ta có thể cài đặt nó trên các kiểu trong trình tổng hợp media của chúng ta. Listing 10-13 cho thấy một cài đặt của trait `Summary` trên struct `NewsArticle` dùng tiêu đề, tác giả và địa điểm để tạo giá trị trả về của `summarize`. Với struct
+`SocialPost`, chúng ta định nghĩa `summarize` là tên người dùng theo sau là toàn bộ văn bản của bài đăng, giả định rằng nội dung bài đăng đã được giới hạn ở 280 ký tự.
 
-<Listing number="10-13" file-name="src/lib.rs" caption="Implementing the `Summary` trait on the `NewsArticle` and `SocialPost` types">
+<Listing number="10-13" file-name="src/lib.rs" caption="Cài đặt trait `Summary` trên các kiểu `NewsArticle` và `SocialPost`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-13/src/lib.rs:here}}
@@ -74,64 +45,35 @@ already limited to 280 characters.
 
 </Listing>
 
-Implementing a trait on a type is similar to implementing regular methods. The
-difference is that after `impl`, we put the trait name we want to implement,
-then use the `for` keyword, and then specify the name of the type we want to
-implement the trait for. Within the `impl` block, we put the method signatures
-that the trait definition has defined. Instead of adding a semicolon after each
-signature, we use curly brackets and fill in the method body with the specific
-behavior that we want the methods of the trait to have for the particular type.
+Cài đặt một trait trên một kiểu tương tự cài đặt các phương thức thông thường. Điểm khác biệt là sau `impl`, chúng ta đặt tên trait muốn cài đặt, rồi dùng từ khóa `for`, rồi chỉ định tên kiểu muốn cài đặt trait cho. Trong khối `impl`, chúng ta đặt các chữ ký phương thức mà định nghĩa trait đã định nghĩa. Thay vì thêm dấu chấm phẩy sau mỗi
+chữ ký, chúng ta dùng dấu ngoặc nhọn và điền thân phương thức bằng hành vi cụ thể mà chúng ta muốn các phương thức của trait có cho kiểu cụ thể đó.
 
-Now that the library has implemented the `Summary` trait on `NewsArticle` and
-`SocialPost`, users of the crate can call the trait methods on instances of
-`NewsArticle` and `SocialPost` in the same way we call regular methods. The only
-difference is that the user must bring the trait into scope as well as the
-types. Here’s an example of how a binary crate could use our `aggregator`
-library crate:
+Giờ thư viện đã cài đặt trait `Summary` trên `NewsArticle` và `SocialPost`, người dùng crate có thể gọi các phương thức trait trên các instance của `NewsArticle` và `SocialPost` theo cùng cách chúng ta gọi các phương thức thông thường. Điểm khác biệt duy nhất là người dùng phải đưa trait vào phạm vi cũng như các kiểu. Đây là một ví dụ về
+cách một binary crate có thể dùng library crate `aggregator` của chúng ta:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-01-calling-trait-method/src/main.rs}}
 ```
 
-This code prints `1 new post: horse_ebooks: of course, as you probably already
-know, people`.
+Mã này in ra `1 new post: horse_ebooks: of course, as you probably already know, people`.
 
-Other crates that depend on the `aggregator` crate can also bring the `Summary`
-trait into scope to implement `Summary` on their own types. One restriction to
-note is that we can implement a trait on a type only if either the trait or the
-type, or both, are local to our crate. For example, we can implement standard
-library traits like `Display` on a custom type like `SocialPost` as part of our
-`aggregator` crate functionality because the type `SocialPost` is local to our
-`aggregator` crate. We can also implement `Summary` on `Vec<T>` in our
-`aggregator` crate because the trait `Summary` is local to our `aggregator`
-crate.
+Các crate khác phụ thuộc vào crate `aggregator` cũng có thể đưa trait `Summary` vào phạm vi để cài đặt `Summary` trên các kiểu của riêng chúng. Một hạn chế cần lưu ý là chúng ta chỉ có thể cài đặt một trait trên một kiểu nếu trait hoặc kiểu, hoặc cả hai, là cục bộ của crate của chúng ta. Ví dụ, chúng ta có thể cài đặt các trait của thư
+viện chuẩn như `Display` trên một kiểu tùy chỉnh như `SocialPost` như một phần chức năng của crate `aggregator` vì kiểu `SocialPost` là cục bộ của crate `aggregator`. Chúng ta cũng có thể cài đặt `Summary` trên `Vec<T>` trong crate `aggregator` vì trait `Summary` là cục bộ của crate `aggregator`.
 
-But we can’t implement external traits on external types. For example, we can’t
-implement the `Display` trait on `Vec<T>` within our `aggregator` crate,
-because `Display` and `Vec<T>` are both defined in the standard library and
-aren’t local to our `aggregator` crate. This restriction is part of a property
-called _coherence_, and more specifically the _orphan rule_, so named because
-the parent type is not present. This rule ensures that other people’s code
-can’t break your code and vice versa. Without the rule, two crates could
-implement the same trait for the same type, and Rust wouldn’t know which
-implementation to use.
+Nhưng chúng ta không thể cài đặt trait bên ngoài trên kiểu bên ngoài. Ví dụ, chúng ta không thể cài đặt trait `Display` trên `Vec<T>` trong crate `aggregator`, vì `Display` và `Vec<T>` đều được định nghĩa trong thư viện chuẩn và không cục bộ của crate `aggregator`. Hạn chế này là một phần của một thuộc tính gọi là _coherence_, và cụ thể hơn
+là _orphan rule_ (quy tắc mồ côi), được đặt tên như vậy vì kiểu cha không có mặt. Quy tắc này đảm bảo rằng mã của người khác không thể làm hỏng mã của bạn và ngược lại. Nếu không có quy tắc này, hai crate có thể cài đặt cùng một trait cho cùng một kiểu, và Rust sẽ không biết nên dùng cài đặt nào.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="default-implementations"></a>
 
-### Using Default Implementations
+### Dùng cài đặt mặc định
 
-Sometimes it’s useful to have default behavior for some or all of the methods
-in a trait instead of requiring implementations for all methods on every type.
-Then, as we implement the trait on a particular type, we can keep or override
-each method’s default behavior.
+Đôi khi hữu ích khi có hành vi mặc định cho một số hoặc tất cả các phương thức trong một trait thay vì yêu cầu cài đặt cho mọi phương thức trên mọi kiểu. Khi đó, khi chúng ta cài đặt trait trên một kiểu cụ thể, chúng ta có thể giữ hoặc ghi đè hành vi mặc định của từng phương thức.
 
-In Listing 10-14, we specify a default string for the `summarize` method of the
-`Summary` trait instead of only defining the method signature, as we did in
-Listing 10-12.
+Trong Listing 10-14, chúng ta chỉ định một chuỗi mặc định cho phương thức `summarize` của trait `Summary` thay vì chỉ định nghĩa chữ ký phương thức, như chúng ta đã làm trong Listing 10-12.
 
-<Listing number="10-14" file-name="src/lib.rs" caption="Defining a `Summary` trait with a default implementation of the `summarize` method">
+<Listing number="10-14" file-name="src/lib.rs" caption="Định nghĩa trait `Summary` với một cài đặt mặc định của phương thức `summarize`">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-14/src/lib.rs:here}}
@@ -139,94 +81,65 @@ Listing 10-12.
 
 </Listing>
 
-To use a default implementation to summarize instances of `NewsArticle`, we
-specify an empty `impl` block with `impl Summary for NewsArticle {}`.
+Để dùng cài đặt mặc định để tóm tắt các instance của `NewsArticle`, chúng ta chỉ định một khối `impl` rỗng với `impl Summary for NewsArticle {}`.
 
-Even though we’re no longer defining the `summarize` method on `NewsArticle`
-directly, we’ve provided a default implementation and specified that
-`NewsArticle` implements the `Summary` trait. As a result, we can still call
-the `summarize` method on an instance of `NewsArticle`, like this:
+Dù chúng ta không còn định nghĩa phương thức `summarize` trực tiếp trên `NewsArticle`, chúng ta đã cung cấp một cài đặt mặc định và chỉ định rằng `NewsArticle` cài đặt trait `Summary`. Kết quả là, chúng ta vẫn có thể gọi phương thức `summarize` trên một instance của `NewsArticle`, như sau:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-02-calling-default-impl/src/main.rs:here}}
 ```
 
-This code prints `New article available! (Read more...)`.
+Mã này in ra `New article available! (Read more...)`.
 
-Creating a default implementation doesn’t require us to change anything about
-the implementation of `Summary` on `SocialPost` in Listing 10-13. The reason is
-that the syntax for overriding a default implementation is the same as the
-syntax for implementing a trait method that doesn’t have a default
-implementation.
+Việc tạo một cài đặt mặc định không đòi hỏi chúng ta thay đổi gì về cài đặt `Summary` trên `SocialPost` trong Listing 10-13. Lý do là cú pháp để ghi đè một cài đặt mặc định giống với cú pháp để cài đặt một phương thức trait không có cài đặt mặc định.
 
-Default implementations can call other methods in the same trait, even if those
-other methods don’t have a default implementation. In this way, a trait can
-provide a lot of useful functionality and only require implementors to specify
-a small part of it. For example, we could define the `Summary` trait to have a
-`summarize_author` method whose implementation is required, and then define a
-`summarize` method that has a default implementation that calls the
-`summarize_author` method:
+Các cài đặt mặc định có thể gọi các phương thức khác trong cùng trait, ngay cả khi các phương thức khác đó không có cài đặt mặc định. Theo cách này, một trait có thể cung cấp nhiều chức năng hữu ích và chỉ yêu cầu bên cài đặt chỉ định một phần nhỏ của nó. Ví dụ, chúng ta có thể định nghĩa trait `Summary` có một phương thức `summarize_author`
+mà cài đặt của nó là bắt buộc, rồi định nghĩa một phương thức `summarize` có cài đặt mặc định gọi phương thức `summarize_author`:
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-03-default-impl-calls-other-methods/src/lib.rs:here}}
 ```
 
-To use this version of `Summary`, we only need to define `summarize_author`
-when we implement the trait on a type:
+Để dùng phiên bản `Summary` này, chúng ta chỉ cần định nghĩa `summarize_author` khi cài đặt trait trên một kiểu:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-03-default-impl-calls-other-methods/src/lib.rs:impl}}
 ```
 
-After we define `summarize_author`, we can call `summarize` on instances of the
-`SocialPost` struct, and the default implementation of `summarize` will call the
-definition of `summarize_author` that we’ve provided. Because we’ve implemented
-`summarize_author`, the `Summary` trait has given us the behavior of the
-`summarize` method without requiring us to write any more code. Here’s what
-that looks like:
+Sau khi chúng ta định nghĩa `summarize_author`, chúng ta có thể gọi `summarize` trên các instance của struct `SocialPost`, và cài đặt mặc định của `summarize` sẽ gọi định nghĩa của `summarize_author` mà chúng ta đã cung cấp. Vì chúng ta đã cài đặt `summarize_author`, trait `Summary` đã cho chúng ta hành vi của phương thức `summarize` mà không
+đòi hỏi chúng ta viết thêm mã nào. Đây là hình dạng của nó:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-03-default-impl-calls-other-methods/src/main.rs:here}}
 ```
 
-This code prints `1 new post: (Read more from @horse_ebooks...)`.
+Mã này in ra `1 new post: (Read more from @horse_ebooks...)`.
 
-Note that it isn’t possible to call the default implementation from an
-overriding implementation of that same method.
+Lưu ý rằng không thể gọi cài đặt mặc định từ một cài đặt ghi đè của chính phương thức đó.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="traits-as-parameters"></a>
 
-### Using Traits as Parameters
+### Dùng Trait làm tham số
 
-Now that you know how to define and implement traits, we can explore how to use
-traits to define functions that accept many different types. We’ll use the
-`Summary` trait we implemented on the `NewsArticle` and `SocialPost` types in
-Listing 10-13 to define a `notify` function that calls the `summarize` method
-on its `item` parameter, which is of some type that implements the `Summary`
-trait. To do this, we use the `impl Trait` syntax, like this:
+Giờ bạn đã biết cách định nghĩa và cài đặt trait, chúng ta có thể khám phá cách dùng trait để định nghĩa các hàm chấp nhận nhiều kiểu khác nhau. Chúng ta sẽ dùng trait `Summary` mà chúng ta đã cài đặt trên các kiểu `NewsArticle` và `SocialPost` trong Listing 10-13 để định nghĩa một hàm `notify` gọi phương thức `summarize` trên tham số `item`
+của nó, thuộc một kiểu nào đó cài đặt trait `Summary`. Để làm vậy, chúng ta dùng cú pháp `impl Trait`, như sau:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-04-traits-as-parameters/src/lib.rs:here}}
 ```
 
-Instead of a concrete type for the `item` parameter, we specify the `impl`
-keyword and the trait name. This parameter accepts any type that implements the
-specified trait. In the body of `notify`, we can call any methods on `item`
-that come from the `Summary` trait, such as `summarize`. We can call `notify`
-and pass in any instance of `NewsArticle` or `SocialPost`. Code that calls the
-function with any other type, such as a `String` or an `i32`, won’t compile,
-because those types don’t implement `Summary`.
+Thay vì một kiểu cụ thể cho tham số `item`, chúng ta chỉ định từ khóa `impl` và tên trait. Tham số này chấp nhận bất kỳ kiểu nào cài đặt trait được chỉ định. Trong thân của `notify`, chúng ta có thể gọi bất kỳ phương thức nào trên `item` đến từ trait `Summary`, chẳng hạn `summarize`. Chúng ta có thể gọi `notify` và truyền vào bất kỳ instance
+nào của `NewsArticle` hoặc `SocialPost`. Mã gọi hàm với bất kỳ kiểu nào khác, chẳng hạn `String` hoặc `i32`, sẽ không biên dịch được, vì những kiểu đó không cài đặt `Summary`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="fixing-the-largest-function-with-trait-bounds"></a>
 
-#### Trait Bound Syntax
+#### Cú pháp Trait Bound
 
-The `impl Trait` syntax works for straightforward cases but is actually syntax
-sugar for a longer form known as a _trait bound_; it looks like this:
+Cú pháp `impl Trait` hoạt động cho các trường hợp đơn giản nhưng thực ra là đường cú pháp cho một dạng dài hơn được gọi là _trait bound_; nó trông như sau:
 
 ```rust,ignore
 pub fn notify<T: Summary>(item: &T) {
@@ -234,128 +147,86 @@ pub fn notify<T: Summary>(item: &T) {
 }
 ```
 
-This longer form is equivalent to the example in the previous section but is
-more verbose. We place trait bounds with the declaration of the generic type
-parameter after a colon and inside angle brackets.
+Dạng dài hơn này tương đương với ví dụ ở mục trước nhưng dài dòng hơn. Chúng ta đặt trait bound cùng với khai báo tham số kiểu generic sau dấu hai chấm và bên trong dấu ngoặc nhọn góc.
 
-The `impl Trait` syntax is convenient and makes for more concise code in simple
-cases, while the fuller trait bound syntax can express more complexity in other
-cases. For example, we can have two parameters that implement `Summary`. Doing
-so with the `impl Trait` syntax looks like this:
+Cú pháp `impl Trait` tiện lợi và giúp mã ngắn gọn hơn trong các trường hợp đơn giản, trong khi cú pháp trait bound đầy đủ hơn có thể biểu diễn nhiều sự phức tạp hơn trong các trường hợp khác. Ví dụ, chúng ta có thể có hai tham số cài đặt `Summary`. Làm vậy với cú pháp `impl Trait` trông như sau:
 
 ```rust,ignore
 pub fn notify(item1: &impl Summary, item2: &impl Summary) {
 ```
 
-Using `impl Trait` is appropriate if we want this function to allow `item1` and
-`item2` to have different types (as long as both types implement `Summary`). If
-we want to force both parameters to have the same type, however, we must use a
-trait bound, like this:
+Dùng `impl Trait` là phù hợp nếu chúng ta muốn hàm này cho phép `item1` và `item2` có kiểu khác nhau (miễn là cả hai kiểu đều cài đặt `Summary`). Tuy nhiên, nếu chúng ta muốn buộc cả hai tham số có cùng kiểu, chúng ta phải dùng trait bound, như sau:
 
 ```rust,ignore
 pub fn notify<T: Summary>(item1: &T, item2: &T) {
 ```
 
-The generic type `T` specified as the type of the `item1` and `item2`
-parameters constrains the function such that the concrete type of the value
-passed as an argument for `item1` and `item2` must be the same.
+Kiểu generic `T` được chỉ định làm kiểu của các tham số `item1` và `item2` ràng buộc hàm sao cho kiểu cụ thể của giá trị được truyền làm đối số cho `item1` và `item2` phải giống nhau.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="specifying-multiple-trait-bounds-with-the--syntax"></a>
 
-#### Multiple Trait Bounds with the `+` Syntax
+#### Nhiều Trait Bound với cú pháp `+`
 
-We can also specify more than one trait bound. Say we wanted `notify` to use
-display formatting as well as `summarize` on `item`: We specify in the `notify`
-definition that `item` must implement both `Display` and `Summary`. We can do
-so using the `+` syntax:
+Chúng ta cũng có thể chỉ định nhiều hơn một trait bound. Giả sử chúng ta muốn `notify` dùng định dạng hiển thị cũng như `summarize` trên `item`: chúng ta chỉ định trong định nghĩa `notify` rằng `item` phải cài đặt cả `Display` và `Summary`. Chúng ta có thể làm vậy bằng cú pháp `+`:
 
 ```rust,ignore
 pub fn notify(item: &(impl Summary + Display)) {
 ```
 
-The `+` syntax is also valid with trait bounds on generic types:
+Cú pháp `+` cũng hợp lệ với trait bound trên kiểu generic:
 
 ```rust,ignore
 pub fn notify<T: Summary + Display>(item: &T) {
 ```
 
-With the two trait bounds specified, the body of `notify` can call `summarize`
-and use `{}` to format `item`.
+Với hai trait bound được chỉ định, thân của `notify` có thể gọi `summarize` và dùng `{}` để định dạng `item`.
 
-#### Clearer Trait Bounds with `where` Clauses
+#### Trait Bound rõ ràng hơn với mệnh đề `where`
 
-Using too many trait bounds has its downsides. Each generic has its own trait
-bounds, so functions with multiple generic type parameters can contain lots of
-trait bound information between the function’s name and its parameter list,
-making the function signature hard to read. For this reason, Rust has alternate
-syntax for specifying trait bounds inside a `where` clause after the function
-signature. So, instead of writing this:
+Dùng quá nhiều trait bound có những mặt hạn chế của nó. Mỗi generic có trait bound riêng, nên các hàm có nhiều tham số kiểu generic có thể chứa rất nhiều thông tin trait bound giữa tên hàm và danh sách tham số của nó, làm chữ ký hàm khó đọc. Vì lý do này, Rust có cú pháp thay thế để chỉ định trait bound bên trong một mệnh đề `where` sau
+chữ ký hàm. Vì vậy, thay vì viết:
 
 ```rust,ignore
 fn some_function<T: Display + Clone, U: Clone + Debug>(t: &T, u: &U) -> i32 {
 ```
 
-we can use a `where` clause, like this:
+chúng ta có thể dùng mệnh đề `where`, như sau:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-07-where-clause/src/lib.rs:here}}
 ```
 
-This function’s signature is less cluttered: The function name, parameter list,
-and return type are close together, similar to a function without lots of trait
-bounds.
+Chữ ký của hàm này ít lộn xộn hơn: tên hàm, danh sách tham số và kiểu trả về nằm gần nhau, tương tự một hàm không có nhiều trait bound.
 
-### Returning Types That Implement Traits
+### Trả về các kiểu cài đặt Trait
 
-We can also use the `impl Trait` syntax in the return position to return a
-value of some type that implements a trait, as shown here:
+Chúng ta cũng có thể dùng cú pháp `impl Trait` ở vị trí trả về để trả về một giá trị thuộc một kiểu nào đó cài đặt một trait, như trình bày ở đây:
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-05-returning-impl-trait/src/lib.rs:here}}
 ```
 
-By using `impl Summary` for the return type, we specify that the
-`returns_summarizable` function returns some type that implements the `Summary`
-trait without naming the concrete type. In this case, `returns_summarizable`
-returns a `SocialPost`, but the code calling this function doesn’t need to know
-that.
+Bằng cách dùng `impl Summary` cho kiểu trả về, chúng ta chỉ định rằng hàm `returns_summarizable` trả về một kiểu nào đó cài đặt trait `Summary` mà không nêu tên kiểu cụ thể. Trong trường hợp này, `returns_summarizable` trả về một `SocialPost`, nhưng mã gọi hàm này không cần biết điều đó.
 
-The ability to specify a return type only by the trait it implements is
-especially useful in the context of closures and iterators, which we cover in
-Chapter 13. Closures and iterators create types that only the compiler knows or
-types that are very long to specify. The `impl Trait` syntax lets you concisely
-specify that a function returns some type that implements the `Iterator` trait
-without needing to write out a very long type.
+Khả năng chỉ định kiểu trả về chỉ bằng trait mà nó cài đặt đặc biệt hữu ích trong ngữ cảnh của closure và iterator, mà chúng ta đề cập ở Chương 13. Closure và iterator tạo ra các kiểu chỉ trình biên dịch biết hoặc các kiểu rất dài để chỉ định. Cú pháp `impl Trait` cho phép bạn chỉ định ngắn gọn rằng một hàm trả về một kiểu nào đó cài đặt trait
+`Iterator` mà không cần viết ra một kiểu rất dài.
 
-However, you can only use `impl Trait` if you’re returning a single type. For
-example, this code that returns either a `NewsArticle` or a `SocialPost` with
-the return type specified as `impl Summary` wouldn’t work:
+Tuy nhiên, bạn chỉ có thể dùng `impl Trait` nếu bạn trả về một kiểu duy nhất. Ví dụ, mã này trả về `NewsArticle` hoặc `SocialPost` với kiểu trả về được chỉ định là `impl Summary` sẽ không hoạt động:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/no-listing-06-impl-trait-returns-one-type/src/lib.rs:here}}
 ```
 
-Returning either a `NewsArticle` or a `SocialPost` isn’t allowed due to
-restrictions around how the `impl Trait` syntax is implemented in the compiler.
-We’ll cover how to write a function with this behavior in the [“Using Trait
-Objects to Abstract over Shared Behavior”][trait-objects]<!-- ignore -->
-section of Chapter 18.
+Trả về `NewsArticle` hoặc `SocialPost` không được phép do các hạn chế xung quanh cách cú pháp `impl Trait` được cài đặt trong trình biên dịch. Chúng ta sẽ đề cập cách viết hàm có hành vi này trong mục [“Dùng Trait Object để trừu tượng hóa hành vi chung”][trait-objects]<!-- ignore --> của Chương 18.
 
-### Using Trait Bounds to Conditionally Implement Methods
+### Dùng Trait Bound để cài đặt phương thức có điều kiện
 
-By using a trait bound with an `impl` block that uses generic type parameters,
-we can implement methods conditionally for types that implement the specified
-traits. For example, the type `Pair<T>` in Listing 10-15 always implements the
-`new` function to return a new instance of `Pair<T>` (recall from the [“Method
-Syntax”][methods]<!-- ignore --> section of Chapter 5 that `Self` is a type
-alias for the type of the `impl` block, which in this case is `Pair<T>`). But
-in the next `impl` block, `Pair<T>` only implements the `cmp_display` method if
-its inner type `T` implements the `PartialOrd` trait that enables comparison
-_and_ the `Display` trait that enables printing.
+Bằng cách dùng trait bound với một khối `impl` dùng các tham số kiểu generic, chúng ta có thể cài đặt phương thức có điều kiện cho các kiểu cài đặt các trait được chỉ định. Ví dụ, kiểu `Pair<T>` trong Listing 10-15 luôn cài đặt hàm `new` để trả về một instance mới của `Pair<T>` (hãy nhớ từ mục [“Cú pháp phương thức”][methods]<!-- ignore -->
+ở Chương 5 rằng `Self` là một bí danh cho kiểu của khối `impl`, trong trường hợp này là `Pair<T>`). Nhưng trong khối `impl` tiếp theo, `Pair<T>` chỉ cài đặt phương thức `cmp_display` nếu kiểu bên trong `T` của nó cài đặt trait `PartialOrd` cho phép so sánh _và_ trait `Display` cho phép in.
 
-<Listing number="10-15" file-name="src/lib.rs" caption="Conditionally implementing methods on a generic type depending on trait bounds">
+<Listing number="10-15" file-name="src/lib.rs" caption="Cài đặt phương thức có điều kiện trên một kiểu generic tùy theo trait bound">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch10-generic-types-traits-and-lifetimes/listing-10-15/src/lib.rs}}
@@ -363,12 +234,8 @@ _and_ the `Display` trait that enables printing.
 
 </Listing>
 
-We can also conditionally implement a trait for any type that implements
-another trait. Implementations of a trait on any type that satisfies the trait
-bounds are called _blanket implementations_ and are used extensively in the
-Rust standard library. For example, the standard library implements the
-`ToString` trait on any type that implements the `Display` trait. The `impl`
-block in the standard library looks similar to this code:
+Chúng ta cũng có thể cài đặt có điều kiện một trait cho bất kỳ kiểu nào cài đặt một trait khác. Các cài đặt của một trait trên bất kỳ kiểu nào thỏa mãn các trait bound được gọi là _blanket implementation_ và được dùng rộng rãi trong thư viện chuẩn của Rust. Ví dụ, thư viện chuẩn cài đặt trait `ToString` trên bất kỳ kiểu nào cài đặt trait
+`Display`. Khối `impl` trong thư viện chuẩn trông tương tự mã này:
 
 ```rust,ignore
 impl<T: Display> ToString for T {
@@ -376,29 +243,17 @@ impl<T: Display> ToString for T {
 }
 ```
 
-Because the standard library has this blanket implementation, we can call the
-`to_string` method defined by the `ToString` trait on any type that implements
-the `Display` trait. For example, we can turn integers into their corresponding
-`String` values like this because integers implement `Display`:
+Vì thư viện chuẩn có blanket implementation này, chúng ta có thể gọi phương thức `to_string` được định nghĩa bởi trait `ToString` trên bất kỳ kiểu nào cài đặt trait `Display`. Ví dụ, chúng ta có thể biến số nguyên thành các giá trị `String` tương ứng như sau vì số nguyên cài đặt `Display`:
 
 ```rust
 let s = 3.to_string();
 ```
 
-Blanket implementations appear in the documentation for the trait in the
-“Implementors” section.
+Blanket implementation xuất hiện trong tài liệu của trait ở mục “Implementors”.
 
-Traits and trait bounds let us write code that uses generic type parameters to
-reduce duplication but also specify to the compiler that we want the generic
-type to have particular behavior. The compiler can then use the trait bound
-information to check that all the concrete types used with our code provide the
-correct behavior. In dynamically typed languages, we would get an error at
-runtime if we called a method on a type that didn’t define the method. But Rust
-moves these errors to compile time so that we’re forced to fix the problems
-before our code is even able to run. Additionally, we don’t have to write code
-that checks for behavior at runtime, because we’ve already checked at compile
-time. Doing so improves performance without having to give up the flexibility
-of generics.
+Trait và trait bound cho phép chúng ta viết mã dùng các tham số kiểu generic để giảm trùng lặp nhưng cũng chỉ định cho trình biên dịch rằng chúng ta muốn kiểu generic có hành vi cụ thể. Trình biên dịch sau đó có thể dùng thông tin trait bound để kiểm tra rằng tất cả các kiểu cụ thể được dùng với mã của chúng ta cung cấp đúng hành vi. Trong các
+ngôn ngữ định kiểu động, chúng ta sẽ nhận lỗi lúc chạy nếu gọi một phương thức trên một kiểu không định nghĩa phương thức đó. Nhưng Rust chuyển các lỗi này sang thời điểm biên dịch để chúng ta buộc phải sửa vấn đề trước khi mã thậm chí có thể chạy. Ngoài ra, chúng ta không phải viết mã kiểm tra hành vi lúc chạy, vì chúng ta đã kiểm tra lúc
+biên dịch. Làm vậy cải thiện hiệu năng mà không phải từ bỏ tính linh hoạt của generic.
 
 [trait-objects]: ch18-02-trait-objects.html#using-trait-objects-to-abstract-over-shared-behavior
 [methods]: ch05-03-method-syntax.html#method-syntax

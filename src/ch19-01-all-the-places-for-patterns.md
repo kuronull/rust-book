@@ -1,15 +1,10 @@
-## All the Places Patterns Can Be Used
+## Tất cả những nơi có thể dùng Pattern
 
-Patterns pop up in a number of places in Rust, and you’ve been using them a lot
-without realizing it! This section discusses all the places where patterns are
-valid.
+Pattern xuất hiện ở nhiều nơi trong Rust, và bạn đã dùng chúng rất nhiều mà không nhận ra! Mục này thảo luận tất cả những nơi pattern hợp lệ.
 
-### `match` Arms
+### Các nhánh `match`
 
-As discussed in Chapter 6, we use patterns in the arms of `match` expressions.
-Formally, `match` expressions are defined as the keyword `match`, a value to
-match on, and one or more match arms that consist of a pattern and an
-expression to run if the value matches that arm’s pattern, like this:
+Như đã thảo luận ở Chương 6, chúng ta dùng pattern trong các nhánh của biểu thức `match`. Về mặt hình thức, biểu thức `match` được định nghĩa là từ khóa `match`, một giá trị để match, và một hoặc nhiều nhánh match gồm một pattern và một biểu thức để chạy nếu giá trị khớp với pattern của nhánh đó, như sau:
 
 <!--
   Manually formatted rather than using Markdown intentionally: Markdown does not
@@ -22,8 +17,7 @@ expression to run if the value matches that arm’s pattern, like this:
     <em>PATTERN</em> => <em>EXPRESSION</em>,
 }</code></pre>
 
-For example, here’s the `match` expression from Listing 6-5 that matches on an
-`Option<i32>` value in the variable `x`:
+Ví dụ, đây là biểu thức `match` từ Listing 6-5 match trên một giá trị `Option<i32>` trong biến `x`:
 
 ```rust,ignore
 match x {
@@ -32,35 +26,21 @@ match x {
 }
 ```
 
-The patterns in this `match` expression are the `None` and `Some(i)` to the
-left of each arrow.
+Các pattern trong biểu thức `match` này là `None` và `Some(i)` ở bên trái mỗi mũi tên.
 
-One requirement for `match` expressions is that they need to be exhaustive in
-the sense that all possibilities for the value in the `match` expression must
-be accounted for. One way to ensure that you’ve covered every possibility is to
-have a catch-all pattern for the last arm: For example, a variable name
-matching any value can never fail and thus covers every remaining case.
+Một yêu cầu với biểu thức `match` là chúng cần đầy đủ (exhaustive) theo nghĩa là tất cả các khả năng cho giá trị trong biểu thức `match` phải được tính đến. Một cách để đảm bảo bạn đã bao phủ mọi khả năng là có một pattern bắt tất cả cho nhánh cuối: ví dụ, một tên biến khớp với bất kỳ giá trị nào không bao giờ có thể thất bại và do đó bao phủ mọi trường hợp còn lại.
 
-The particular pattern `_` will match anything, but it never binds to a
-variable, so it’s often used in the last match arm. The `_` pattern can be
-useful when you want to ignore any value not specified, for example. We’ll
-cover the `_` pattern in more detail in [“Ignoring Values in a
-Pattern”][ignoring-values-in-a-pattern]<!-- ignore --> later in this chapter.
+Pattern `_` cụ thể sẽ khớp với bất cứ thứ gì, nhưng nó không bao giờ gắn với một biến, nên nó thường được dùng ở nhánh match cuối. Pattern `_` có thể hữu ích khi bạn muốn bỏ qua mọi giá trị không được chỉ định, chẳng hạn. Chúng ta sẽ đề cập pattern `_` chi tiết hơn trong [“Bỏ qua giá trị trong một Pattern”][ignoring-values-in-a-pattern]<!-- ignore --> ở phần sau của chương này.
 
-### `let` Statements
+### Câu lệnh `let`
 
-Prior to this chapter, we had only explicitly discussed using patterns with
-`match` and `if let`, but in fact, we’ve used patterns in other places as well,
-including in `let` statements. For example, consider this straightforward
-variable assignment with `let`:
+Trước chương này, chúng ta chỉ thảo luận tường minh việc dùng pattern với `match` và `if let`, nhưng thực tế, chúng ta cũng đã dùng pattern ở những nơi khác, bao gồm trong các câu lệnh `let`. Ví dụ, hãy xét phép gán biến đơn giản này với `let`:
 
 ```rust
 let x = 5;
 ```
 
-Every time you’ve used a `let` statement like this you’ve been using patterns,
-although you might not have realized it! More formally, a `let` statement looks
-like this:
+Mỗi lần bạn dùng một câu lệnh `let` như thế này, bạn đã dùng pattern, dù có thể bạn không nhận ra! Về mặt hình thức hơn, một câu lệnh `let` trông như sau:
 
 <!--
   Manually formatted rather than using Markdown intentionally: Markdown does not
@@ -71,18 +51,12 @@ like this:
 <code>let <em>PATTERN</em> = <em>EXPRESSION</em>;</code>
 </pre>
 
-In statements like `let x = 5;` with a variable name in the PATTERN slot, the
-variable name is just a particularly simple form of a pattern. Rust compares
-the expression against the pattern and assigns any names it finds. So, in the
-`let x = 5;` example, `x` is a pattern that means “bind what matches here to
-the variable `x`.” Because the name `x` is the whole pattern, this pattern
-effectively means “bind everything to the variable `x`, whatever the value is.”
+Trong các câu lệnh như `let x = 5;` với một tên biến ở vị trí PATTERN, tên biến chỉ là một dạng pattern đặc biệt đơn giản. Rust so sánh biểu thức với pattern và gán bất kỳ tên nào nó tìm thấy. Vì vậy, trong ví dụ `let x = 5;`, `x` là một pattern có nghĩa “gắn thứ khớp ở đây với biến `x`.” Vì tên `x` là toàn bộ pattern, pattern này thực chất có nghĩa “gắn mọi thứ với biến `x`, bất kể giá trị là gì.”
 
-To see the pattern-matching aspect of `let` more clearly, consider Listing
-19-1, which uses a pattern with `let` to destructure a tuple.
+Để thấy rõ hơn khía cạnh khớp mẫu của `let`, hãy xét Listing 19-1, dùng một pattern với `let` để destructure một tuple.
 
 
-<Listing number="19-1" caption="Using a pattern to destructure a tuple and create three variables at once">
+<Listing number="19-1" caption="Dùng một pattern để destructure một tuple và tạo ba biến cùng lúc">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-01/src/main.rs:here}}
@@ -90,18 +64,11 @@ To see the pattern-matching aspect of `let` more clearly, consider Listing
 
 </Listing>
 
-Here, we match a tuple against a pattern. Rust compares the value `(1, 2, 3)`
-to the pattern `(x, y, z)` and sees that the value matches the pattern—that is,
-it sees that the number of elements is the same in both—so Rust binds `1` to
-`x`, `2` to `y`, and `3` to `z`. You can think of this tuple pattern as nesting
-three individual variable patterns inside it.
+Ở đây, chúng ta khớp một tuple với một pattern. Rust so sánh giá trị `(1, 2, 3)` với pattern `(x, y, z)` và thấy giá trị khớp với pattern—tức là nó thấy số phần tử giống nhau ở cả hai—nên Rust gắn `1` với `x`, `2` với `y` và `3` với `z`. Bạn có thể nghĩ pattern tuple này như việc lồng ba pattern biến riêng lẻ bên trong nó.
 
-If the number of elements in the pattern doesn’t match the number of elements
-in the tuple, the overall type won’t match and we’ll get a compiler error. For
-example, Listing 19-2 shows an attempt to destructure a tuple with three
-elements into two variables, which won’t work.
+Nếu số phần tử trong pattern không khớp với số phần tử trong tuple, kiểu tổng thể sẽ không khớp và chúng ta sẽ nhận lỗi trình biên dịch. Ví dụ, Listing 19-2 cho thấy một nỗ lực destructure một tuple ba phần tử thành hai biến, sẽ không hoạt động.
 
-<Listing number="19-2" caption="Incorrectly constructing a pattern whose variables don’t match the number of elements in the tuple">
+<Listing number="19-2" caption="Tạo sai một pattern có các biến không khớp với số phần tử trong tuple">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-02/src/main.rs:here}}
@@ -109,38 +76,23 @@ elements into two variables, which won’t work.
 
 </Listing>
 
-Attempting to compile this code results in this type error:
+Cố biên dịch mã này dẫn đến lỗi kiểu này:
 
 ```console
 {{#include ../listings/ch19-patterns-and-matching/listing-19-02/output.txt}}
 ```
 
-To fix the error, we could ignore one or more of the values in the tuple using
-`_` or `..`, as you’ll see in the [“Ignoring Values in a
-Pattern”][ignoring-values-in-a-pattern]<!-- ignore --> section. If the problem
-is that we have too many variables in the pattern, the solution is to make the
-types match by removing variables so that the number of variables equals the
-number of elements in the tuple.
+Để sửa lỗi, chúng ta có thể bỏ qua một hoặc nhiều giá trị trong tuple bằng `_` hoặc `..`, như bạn sẽ thấy trong mục [“Bỏ qua giá trị trong một Pattern”][ignoring-values-in-a-pattern]<!-- ignore -->. Nếu vấn đề là chúng ta có quá nhiều biến trong pattern, giải pháp là làm các kiểu khớp nhau bằng cách loại bỏ biến để số biến bằng số phần tử trong tuple.
 
-### Conditional `if let` Expressions
+### Biểu thức điều kiện `if let`
 
-In Chapter 6, we discussed how to use `if let` expressions mainly as a shorter
-way to write the equivalent of a `match` that only matches one case.
-Optionally, `if let` can have a corresponding `else` containing code to run if
-the pattern in the `if let` doesn’t match.
+Ở Chương 6, chúng ta đã thảo luận cách dùng biểu thức `if let` chủ yếu như một cách ngắn hơn để viết tương đương của một `match` chỉ khớp một trường hợp. Tùy chọn, `if let` có thể có một `else` tương ứng chứa mã để chạy nếu pattern trong `if let` không khớp.
 
-Listing 19-3 shows that it’s also possible to mix and match `if let`, `else
-if`, and `else if let` expressions. Doing so gives us more flexibility than a
-`match` expression in which we can express only one value to compare with the
-patterns. Also, Rust doesn’t require that the conditions in a series of `if
-let`, `else if`, and `else if let` arms relate to each other.
+Listing 19-3 cho thấy cũng có thể trộn và khớp các biểu thức `if let`, `else if` và `else if let`. Làm vậy cho chúng ta linh hoạt hơn một biểu thức `match` trong đó chúng ta chỉ có thể biểu đạt một giá trị để so sánh với các pattern. Ngoài ra, Rust không yêu cầu các điều kiện trong một chuỗi các nhánh `if let`, `else if` và `else if let` phải liên quan đến nhau.
 
-The code in Listing 19-3 determines what color to make your background based on
-a series of checks for several conditions. For this example, we’ve created
-variables with hardcoded values that a real program might receive from user
-input.
+Mã trong Listing 19-3 xác định màu nào để làm nền dựa trên một loạt kiểm tra cho một số điều kiện. Với ví dụ này, chúng ta đã tạo các biến với giá trị được viết cứng mà một chương trình thực có thể nhận từ đầu vào của người dùng.
 
-<Listing number="19-3" file-name="src/main.rs" caption="Mixing `if let`, `else if`, `else if let`, and `else`">
+<Listing number="19-3" file-name="src/main.rs" caption="Trộn `if let`, `else if`, `else if let` và `else`">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-03/src/main.rs}}
@@ -148,38 +100,19 @@ input.
 
 </Listing>
 
-If the user specifies a favorite color, that color is used as the background.
-If no favorite color is specified and today is Tuesday, the background color is
-green. Otherwise, if the user specifies their age as a string and we can parse
-it as a number successfully, the color is either purple or orange depending on
-the value of the number. If none of these conditions apply, the background
-color is blue.
+Nếu người dùng chỉ định một màu yêu thích, màu đó được dùng làm nền. Nếu không có màu yêu thích nào được chỉ định và hôm nay là thứ Ba, màu nền là xanh lá. Ngược lại, nếu người dùng chỉ định tuổi của họ dưới dạng chuỗi và chúng ta có thể phân tích nó thành một số thành công, màu là tím hoặc cam tùy thuộc vào giá trị của số. Nếu không điều kiện nào trong số này áp dụng, màu nền là xanh dương.
 
-This conditional structure lets us support complex requirements. With the
-hardcoded values we have here, this example will print `Using purple as the
-background color`.
+Cấu trúc điều kiện này cho phép chúng ta hỗ trợ các yêu cầu phức tạp. Với các giá trị được viết cứng chúng ta có ở đây, ví dụ này sẽ in `Using purple as the background color`.
 
-You can see that `if let` can also introduce new variables that shadow existing
-variables in the same way that `match` arms can: The line `if let Ok(age) = age`
-introduces a new `age` variable that contains the value inside the `Ok` variant,
-shadowing the existing `age` variable. This means we need to place the `if age >
-30` condition within that block: We can’t combine these two conditions into `if
-let Ok(age) = age && age > 30`. The new `age` we want to compare to 30 isn’t
-valid until the new scope starts with the curly bracket.
+Bạn có thể thấy `if let` cũng có thể đưa vào các biến mới che khuất các biến hiện có theo cùng cách các nhánh `match` làm: dòng `if let Ok(age) = age` đưa vào một biến `age` mới chứa giá trị bên trong variant `Ok`, che khuất biến `age` hiện có. Điều này nghĩa là chúng ta cần đặt điều kiện `if age > 30` trong khối đó: chúng ta không thể kết hợp hai điều kiện này thành `if let Ok(age) = age && age > 30`. `age` mới mà chúng ta muốn so sánh với 30 không hợp lệ cho đến khi phạm vi mới bắt đầu với dấu ngoặc nhọn.
 
-The downside of using `if let` expressions is that the compiler doesn’t check
-for exhaustiveness, whereas with `match` expressions it does. If we omitted the
-last `else` block and therefore missed handling some cases, the compiler would
-not alert us to the possible logic bug.
+Nhược điểm của việc dùng biểu thức `if let` là trình biên dịch không kiểm tra tính đầy đủ, trong khi với biểu thức `match` thì có. Nếu chúng ta bỏ khối `else` cuối cùng và do đó bỏ sót việc xử lý một số trường hợp, trình biên dịch sẽ không cảnh báo chúng ta về lỗi logic có thể có.
 
-### `while let` Conditional Loops
+### Vòng lặp điều kiện `while let`
 
-Similar in construction to `if let`, the `while let` conditional loop allows a
-`while` loop to run for as long as a pattern continues to match. In Listing
-19-4, we show a `while let` loop that waits on messages sent between threads,
-but in this case checking a `Result` instead of an `Option`.
+Tương tự về cấu trúc với `if let`, vòng lặp điều kiện `while let` cho phép một vòng lặp `while` chạy chừng nào một pattern tiếp tục khớp. Trong Listing 19-4, chúng ta cho thấy một vòng lặp `while let` chờ các thông điệp được gửi giữa các thread, nhưng trong trường hợp này kiểm tra một `Result` thay vì một `Option`.
 
-<Listing number="19-4" caption="Using a `while let` loop to print values for as long as `rx.recv()` returns `Ok`">
+<Listing number="19-4" caption="Dùng vòng lặp `while let` để in các giá trị chừng nào `rx.recv()` trả về `Ok`">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-04/src/main.rs:here}}
@@ -187,23 +120,14 @@ but in this case checking a `Result` instead of an `Option`.
 
 </Listing>
 
-This example prints `1`, `2`, and then `3`. The `recv` method takes the first
-message out of the receiver side of the channel and returns an `Ok(value)`. When
-we first saw `recv` back in Chapter 16, we unwrapped the error directly, or
-we interacted with it as an iterator using a `for` loop. As Listing 19-4 shows,
-though, we can also use `while let`, because the `recv` method returns an `Ok`
-each time a message arrives, as long as the sender exists, and then produces an
-`Err` once the sender side disconnects.
+Ví dụ này in `1`, `2` rồi `3`. Phương thức `recv` lấy thông điệp đầu tiên ra khỏi phía nhận của channel và trả về một `Ok(value)`. Khi chúng ta lần đầu thấy `recv` ở Chương 16, chúng ta đã unwrap lỗi trực tiếp, hoặc chúng ta tương tác với nó như một iterator bằng vòng lặp `for`. Tuy nhiên, như Listing 19-4 cho thấy, chúng ta cũng có thể dùng `while let`, vì phương thức `recv` trả về một `Ok` mỗi lần có thông điệp đến, chừng nào bên gửi còn tồn tại, rồi tạo ra một `Err` khi phía gửi ngắt kết nối.
 
-### `for` Loops
+### Vòng lặp `for`
 
-In a `for` loop, the value that directly follows the keyword `for` is a
-pattern. For example, in `for x in y`, the `x` is the pattern. Listing 19-5
-demonstrates how to use a pattern in a `for` loop to destructure, or break
-apart, a tuple as part of the `for` loop.
+Trong một vòng lặp `for`, giá trị ngay sau từ khóa `for` là một pattern. Ví dụ, trong `for x in y`, `x` là pattern. Listing 19-5 minh họa cách dùng một pattern trong vòng lặp `for` để destructure, hay tách ra, một tuple như một phần của vòng lặp `for`.
 
 
-<Listing number="19-5" caption="Using a pattern in a `for` loop to destructure a tuple">
+<Listing number="19-5" caption="Dùng một pattern trong vòng lặp `for` để destructure một tuple">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-05/src/main.rs:here}}
@@ -211,27 +135,21 @@ apart, a tuple as part of the `for` loop.
 
 </Listing>
 
-The code in Listing 19-5 will print the following:
+Mã trong Listing 19-5 sẽ in ra như sau:
 
 
 ```console
 {{#include ../listings/ch19-patterns-and-matching/listing-19-05/output.txt}}
 ```
 
-We adapt an iterator using the `enumerate` method so that it produces a value
-and the index for that value, placed into a tuple. The first value produced is
-the tuple `(0, 'a')`. When this value is matched to the pattern `(index,
-value)`, index will be `0` and value will be `'a'`, printing the first line of
-the output.
+Chúng ta điều hợp một iterator bằng phương thức `enumerate` để nó tạo ra một giá trị và chỉ số của giá trị đó, được đặt vào một tuple. Giá trị đầu tiên được tạo ra là tuple `(0, 'a')`. Khi giá trị này được khớp với pattern `(index, value)`, index sẽ là `0` và value sẽ là `'a'`, in ra dòng đầu tiên của kết quả.
 
 
-### Function Parameters
+### Tham số hàm
 
-Function parameters can also be patterns. The code in Listing 19-6, which
-declares a function named `foo` that takes one parameter named `x` of type
-`i32`, should by now look familiar.
+Tham số hàm cũng có thể là pattern. Mã trong Listing 19-6, khai báo một hàm tên `foo` nhận một tham số tên `x` kiểu `i32`, giờ hẳn đã trông quen thuộc.
 
-<Listing number="19-6" caption="A function signature using patterns in the parameters">
+<Listing number="19-6" caption="Một chữ ký hàm dùng pattern trong các tham số">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-06/src/main.rs:here}}
@@ -239,11 +157,9 @@ declares a function named `foo` that takes one parameter named `x` of type
 
 </Listing>
 
-The `x` part is a pattern! As we did with `let`, we could match a tuple in a
-function’s arguments to the pattern. Listing 19-7 splits the values in a tuple
-as we pass it to a function.
+Phần `x` là một pattern! Như chúng ta đã làm với `let`, chúng ta có thể khớp một tuple trong các đối số của hàm với pattern. Listing 19-7 tách các giá trị trong một tuple khi chúng ta truyền nó cho một hàm.
 
-<Listing number="19-7" file-name="src/main.rs" caption="A function with parameters that destructure a tuple">
+<Listing number="19-7" file-name="src/main.rs" caption="Một hàm có các tham số destructure một tuple">
 
 ```rust
 {{#rustdoc_include ../listings/ch19-patterns-and-matching/listing-19-07/src/main.rs}}
@@ -251,16 +167,10 @@ as we pass it to a function.
 
 </Listing>
 
-This code prints `Current location: (3, 5)`. The values `&(3, 5)` match the
-pattern `&(x, y)`, so `x` is the value `3` and `y` is the value `5`.
+Mã này in `Current location: (3, 5)`. Các giá trị `&(3, 5)` khớp với pattern `&(x, y)`, nên `x` là giá trị `3` và `y` là giá trị `5`.
 
-We can also use patterns in closure parameter lists in the same way as in
-function parameter lists because closures are similar to functions, as
-discussed in Chapter 13.
+Chúng ta cũng có thể dùng pattern trong danh sách tham số của closure theo cùng cách như trong danh sách tham số của hàm vì closure tương tự hàm, như đã thảo luận ở Chương 13.
 
-At this point, you’ve seen several ways to use patterns, but patterns don’t
-work the same in every place we can use them. In some places, the patterns must
-be irrefutable; in other circumstances, they can be refutable. We’ll discuss
-these two concepts next.
+Đến đây, bạn đã thấy nhiều cách dùng pattern, nhưng pattern không hoạt động giống nhau ở mọi nơi chúng ta có thể dùng chúng. Ở một số nơi, pattern phải là irrefutable; trong các hoàn cảnh khác, chúng có thể là refutable. Chúng ta sẽ thảo luận hai khái niệm này tiếp theo.
 
 [ignoring-values-in-a-pattern]: ch19-03-pattern-syntax.html#ignoring-values-in-a-pattern

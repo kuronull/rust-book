@@ -1,79 +1,41 @@
-## Refactoring to Improve Modularity and Error Handling
+## Tái cấu trúc để cải thiện tính module hóa và xử lý lỗi
 
-To improve our program, we’ll fix four problems that have to do with the
-program’s structure and how it’s handling potential errors. First, our `main`
-function now performs two tasks: It parses arguments and reads files. As our
-program grows, the number of separate tasks the `main` function handles will
-increase. As a function gains responsibilities, it becomes more difficult to
-reason about, harder to test, and harder to change without breaking one of its
-parts. It’s best to separate functionality so that each function is responsible
-for one task.
+Để cải thiện chương trình của chúng ta, chúng ta sẽ sửa bốn vấn đề liên quan đến cấu trúc của chương trình và cách nó xử lý các lỗi tiềm ẩn. Thứ nhất, hàm `main` của chúng ta hiện thực hiện hai tác vụ: nó phân tích đối số và đọc file. Khi chương trình lớn lên, số lượng tác vụ riêng biệt mà hàm `main` xử lý sẽ tăng. Khi một hàm có thêm trách nhiệm, nó trở nên khó suy luận hơn, khó kiểm thử hơn, và khó thay đổi hơn mà không làm hỏng một trong các phần của nó. Tốt nhất là tách chức năng để mỗi hàm chịu trách nhiệm cho một tác vụ.
 
-This issue also ties into the second problem: Although `query` and `file_path`
-are configuration variables to our program, variables like `contents` are used
-to perform the program’s logic. The longer `main` becomes, the more variables
-we’ll need to bring into scope; the more variables we have in scope, the harder
-it will be to keep track of the purpose of each. It’s best to group the
-configuration variables into one structure to make their purpose clear.
+Vấn đề này cũng gắn với vấn đề thứ hai: dù `query` và `file_path` là các biến cấu hình của chương trình, các biến như `contents` được dùng để thực hiện logic của chương trình. `main` càng dài, chúng ta càng cần đưa nhiều biến vào phạm vi; càng có nhiều biến trong phạm vi, càng khó theo dõi mục đích của từng biến. Tốt nhất là nhóm các biến cấu hình vào một cấu trúc để làm rõ mục đích của chúng.
 
-The third problem is that we’ve used `expect` to print an error message when
-reading the file fails, but the error message just prints `Should have been
-able to read the file`. Reading a file can fail in a number of ways: For
-example, the file could be missing, or we might not have permission to open it.
-Right now, regardless of the situation, we’d print the same error message for
-everything, which wouldn’t give the user any information!
+Vấn đề thứ ba là chúng ta đã dùng `expect` để in thông báo lỗi khi đọc file thất bại, nhưng thông báo lỗi chỉ in `Should have been able to read the file`. Đọc một file có thể thất bại theo nhiều cách: ví dụ, file có thể bị thiếu, hoặc chúng ta có thể không có quyền mở nó. Hiện giờ, bất kể tình huống nào, chúng ta sẽ in cùng một thông báo lỗi cho mọi thứ, điều này sẽ không cung cấp cho người dùng bất kỳ thông tin nào!
 
-Fourth, we use `expect` to handle an error, and if the user runs our program
-without specifying enough arguments, they’ll get an `index out of bounds` error
-from Rust that doesn’t clearly explain the problem. It would be best if all the
-error-handling code were in one place so that future maintainers had only one
-place to consult the code if the error-handling logic needed to change. Having
-all the error-handling code in one place will also ensure that we’re printing
-messages that will be meaningful to our end users.
+Thứ tư, chúng ta dùng `expect` để xử lý lỗi, và nếu người dùng chạy chương trình mà không chỉ định đủ đối số, họ sẽ nhận lỗi `index out of bounds` từ Rust mà không giải thích rõ vấn đề. Sẽ tốt nhất nếu tất cả mã xử lý lỗi nằm ở một nơi để những người bảo trì tương lai chỉ có một nơi để tham khảo mã nếu logic xử lý lỗi cần thay đổi. Việc có tất cả mã xử lý lỗi ở một nơi cũng sẽ đảm bảo chúng ta đang in các thông báo có ý nghĩa với người dùng cuối của chúng ta.
 
-Let’s address these four problems by refactoring our project.
+Hãy giải quyết bốn vấn đề này bằng cách tái cấu trúc dự án của chúng ta.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="separation-of-concerns-for-binary-projects"></a>
 
-### Separating Concerns in Binary Projects
+### Tách các mối quan tâm trong dự án Binary
 
-The organizational problem of allocating responsibility for multiple tasks to
-the `main` function is common to many binary projects. As a result, many Rust
-programmers find it useful to split up the separate concerns of a binary
-program when the `main` function starts getting large. This process has the
-following steps:
+Vấn đề tổ chức về việc giao trách nhiệm cho nhiều tác vụ cho hàm `main` là phổ biến với nhiều dự án binary. Do đó, nhiều lập trình viên Rust thấy hữu ích khi tách các mối quan tâm riêng biệt của một chương trình binary khi hàm `main` bắt đầu lớn. Quá trình này có các bước sau:
 
-- Split your program into a _main.rs_ file and a _lib.rs_ file and move your
-  program’s logic to _lib.rs_.
-- As long as your command line parsing logic is small, it can remain in
-  the `main` function.
-- When the command line parsing logic starts getting complicated, extract it
-  from the `main` function into other functions or types.
+- Tách chương trình của bạn thành file _main.rs_ và file _lib.rs_ và chuyển logic của chương trình sang _lib.rs_.
+- Miễn là logic phân tích dòng lệnh của bạn còn nhỏ, nó có thể ở lại trong hàm `main`.
+- Khi logic phân tích dòng lệnh bắt đầu trở nên phức tạp, hãy tách nó ra khỏi hàm `main` vào các hàm hoặc kiểu khác.
 
-The responsibilities that remain in the `main` function after this process
-should be limited to the following:
+Các trách nhiệm còn lại trong hàm `main` sau quá trình này nên giới hạn ở những điều sau:
 
-- Calling the command line parsing logic with the argument values
-- Setting up any other configuration
-- Calling a `run` function in _lib.rs_
-- Handling the error if `run` returns an error
+- Gọi logic phân tích dòng lệnh với các giá trị đối số
+- Thiết lập mọi cấu hình khác
+- Gọi hàm `run` trong _lib.rs_
+- Xử lý lỗi nếu `run` trả về lỗi
 
-This pattern is about separating concerns: _main.rs_ handles running the
-program and _lib.rs_ handles all the logic of the task at hand. Because you
-can’t test the `main` function directly, this structure lets you test all of
-your program’s logic by moving it out of the `main` function. The code that
-remains in the `main` function will be small enough to verify its correctness
-by reading it. Let’s rework our program by following this process.
+Mẫu này là về việc tách các mối quan tâm: _main.rs_ xử lý việc chạy chương trình và _lib.rs_ xử lý toàn bộ logic của tác vụ đang làm. Vì bạn không thể kiểm thử trực tiếp hàm `main`, cấu trúc này cho phép bạn kiểm thử toàn bộ logic của chương trình bằng cách chuyển nó ra khỏi hàm `main`. Mã còn lại trong hàm `main` sẽ đủ nhỏ để xác minh tính đúng đắn của nó bằng cách đọc nó. Hãy làm lại chương trình của chúng ta theo quy trình này.
 
-#### Extracting the Argument Parser
+#### Tách bộ phân tích đối số
 
-We’ll extract the functionality for parsing arguments into a function that
-`main` will call. Listing 12-5 shows the new start of the `main` function that
-calls a new function `parse_config`, which we’ll define in _src/main.rs_.
+Chúng ta sẽ tách chức năng phân tích đối số thành một hàm mà `main` sẽ gọi. Listing 12-5 cho thấy phần đầu mới của hàm `main` gọi một hàm mới `parse_config`, mà chúng ta sẽ định nghĩa trong _src/main.rs_.
 
-<Listing number="12-5" file-name="src/main.rs" caption="Extracting a `parse_config` function from `main`">
+<Listing number="12-5" file-name="src/main.rs" caption="Tách hàm `parse_config` từ `main`">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-05/src/main.rs:here}}
@@ -81,40 +43,19 @@ calls a new function `parse_config`, which we’ll define in _src/main.rs_.
 
 </Listing>
 
-We’re still collecting the command line arguments into a vector, but instead of
-assigning the argument value at index 1 to the variable `query` and the
-argument value at index 2 to the variable `file_path` within the `main`
-function, we pass the whole vector to the `parse_config` function. The
-`parse_config` function then holds the logic that determines which argument
-goes in which variable and passes the values back to `main`. We still create
-the `query` and `file_path` variables in `main`, but `main` no longer has the
-responsibility of determining how the command line arguments and variables
-correspond.
+Chúng ta vẫn đang thu thập các đối số dòng lệnh vào một vector, nhưng thay vì gán giá trị đối số ở chỉ số 1 cho biến `query` và giá trị đối số ở chỉ số 2 cho biến `file_path` trong hàm `main`, chúng ta truyền toàn bộ vector cho hàm `parse_config`. Hàm `parse_config` khi đó chứa logic xác định đối số nào đi vào biến nào và truyền các giá trị trở lại cho `main`. Chúng ta vẫn tạo các biến `query` và `file_path` trong `main`, nhưng `main` không còn trách nhiệm xác định các đối số dòng lệnh và biến tương ứng như thế nào.
 
-This rework may seem like overkill for our small program, but we’re refactoring
-in small, incremental steps. After making this change, run the program again to
-verify that the argument parsing still works. It’s good to check your progress
-often, to help identify the cause of problems when they occur.
+Việc làm lại này có thể có vẻ quá mức cần thiết cho chương trình nhỏ của chúng ta, nhưng chúng ta đang tái cấu trúc theo các bước nhỏ, tăng dần. Sau khi thực hiện thay đổi này, hãy chạy lại chương trình để xác minh việc phân tích đối số vẫn hoạt động. Việc kiểm tra tiến độ thường xuyên là tốt, để giúp xác định nguyên nhân của các vấn đề khi chúng xảy ra.
 
-#### Grouping Configuration Values
+#### Nhóm các giá trị cấu hình
 
-We can take another small step to improve the `parse_config` function further.
-At the moment, we’re returning a tuple, but then we immediately break that
-tuple into individual parts again. This is a sign that perhaps we don’t have
-the right abstraction yet.
+Chúng ta có thể thực hiện một bước nhỏ khác để cải thiện hàm `parse_config` hơn nữa. Hiện giờ, chúng ta đang trả về một tuple, nhưng sau đó chúng ta lại ngay lập tức tách tuple đó thành các phần riêng lẻ. Đây là dấu hiệu có lẽ chúng ta chưa có abstraction đúng.
 
-Another indicator that shows there’s room for improvement is the `config` part
-of `parse_config`, which implies that the two values we return are related and
-are both part of one configuration value. We’re not currently conveying this
-meaning in the structure of the data other than by grouping the two values into
-a tuple; we’ll instead put the two values into one struct and give each of the
-struct fields a meaningful name. Doing so will make it easier for future
-maintainers of this code to understand how the different values relate to each
-other and what their purpose is.
+Một chỉ báo khác cho thấy còn chỗ để cải thiện là phần `config` của `parse_config`, ngụ ý rằng hai giá trị chúng ta trả về có liên quan và đều là một phần của một giá trị cấu hình. Hiện giờ chúng ta chưa truyền đạt ý nghĩa này trong cấu trúc của dữ liệu ngoài việc nhóm hai giá trị vào một tuple; thay vào đó chúng ta sẽ đặt hai giá trị vào một struct và đặt cho mỗi trường struct một cái tên có ý nghĩa. Làm vậy sẽ giúp những người bảo trì mã này trong tương lai dễ hiểu hơn các giá trị khác nhau liên hệ với nhau thế nào và mục đích của chúng là gì.
 
-Listing 12-6 shows the improvements to the `parse_config` function.
+Listing 12-6 cho thấy các cải tiến cho hàm `parse_config`.
 
-<Listing number="12-6" file-name="src/main.rs" caption="Refactoring `parse_config` to return an instance of a `Config` struct">
+<Listing number="12-6" file-name="src/main.rs" caption="Tái cấu trúc `parse_config` để trả về một instance của struct `Config`">
 
 ```rust,should_panic,noplayground
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-06/src/main.rs:here}}
@@ -122,65 +63,25 @@ Listing 12-6 shows the improvements to the `parse_config` function.
 
 </Listing>
 
-We’ve added a struct named `Config` defined to have fields named `query` and
-`file_path`. The signature of `parse_config` now indicates that it returns a
-`Config` value. In the body of `parse_config`, where we used to return
-string slices that reference `String` values in `args`, we now define `Config`
-to contain owned `String` values. The `args` variable in `main` is the owner of
-the argument values and is only letting the `parse_config` function borrow
-them, which means we’d violate Rust’s borrowing rules if `Config` tried to take
-ownership of the values in `args`.
+Chúng ta đã thêm một struct tên `Config` được định nghĩa có các trường tên `query` và `file_path`. Chữ ký của `parse_config` giờ cho biết nó trả về một giá trị `Config`. Trong thân của `parse_config`, nơi trước đây chúng ta trả về các string slice tham chiếu đến các giá trị `String` trong `args`, giờ chúng ta định nghĩa `Config` để chứa các giá trị `String` có ownership. Biến `args` trong `main` là chủ sở hữu của các giá trị đối số và chỉ cho hàm `parse_config` mượn chúng, nghĩa là chúng ta sẽ vi phạm các quy tắc borrowing của Rust nếu `Config` cố nhận ownership của các giá trị trong `args`.
 
-There are a number of ways we could manage the `String` data; the easiest,
-though somewhat inefficient, route is to call the `clone` method on the values.
-This will make a full copy of the data for the `Config` instance to own, which
-takes more time and memory than storing a reference to the string data.
-However, cloning the data also makes our code very straightforward because we
-don’t have to manage the lifetimes of the references; in this circumstance,
-giving up a little performance to gain simplicity is a worthwhile trade-off.
+Có nhiều cách chúng ta có thể quản lý dữ liệu `String`; con đường dễ nhất, dù hơi kém hiệu quả, là gọi phương thức `clone` trên các giá trị. Điều này sẽ tạo một bản sao đầy đủ của dữ liệu để instance `Config` sở hữu, tốn nhiều thời gian và bộ nhớ hơn lưu một tham chiếu đến dữ liệu chuỗi. Tuy nhiên, clone dữ liệu cũng làm mã của chúng ta rất đơn giản vì chúng ta không phải quản lý lifetime của các tham chiếu; trong hoàn cảnh này, từ bỏ một chút hiệu năng để có sự đơn giản là một sự đánh đổi đáng giá.
 
-> ### The Trade-Offs of Using `clone`
+> ### Sự đánh đổi khi dùng `clone`
 >
-> There’s a tendency among many Rustaceans to avoid using `clone` to fix
-> ownership problems because of its runtime cost. In
-> [Chapter 13][ch13]<!-- ignore -->, you’ll learn how to use more efficient
-> methods in this type of situation. But for now, it’s okay to copy a few
-> strings to continue making progress because you’ll make these copies only
-> once and your file path and query string are very small. It’s better to have
-> a working program that’s a bit inefficient than to try to hyperoptimize code
-> on your first pass. As you become more experienced with Rust, it’ll be
-> easier to start with the most efficient solution, but for now, it’s
-> perfectly acceptable to call `clone`.
+> Có xu hướng ở nhiều Rustacean là tránh dùng `clone` để sửa các vấn đề về ownership vì chi phí lúc chạy của nó. Trong [Chương 13][ch13]<!-- ignore -->, bạn sẽ học cách dùng các phương thức hiệu quả hơn trong loại tình huống này. Nhưng hiện giờ, việc sao chép một vài chuỗi để tiếp tục tiến bộ là ổn vì bạn sẽ chỉ tạo các bản sao này một lần và đường dẫn file cùng chuỗi truy vấn của bạn rất nhỏ. Có một chương trình chạy được hơi kém hiệu quả tốt hơn là cố tối ưu hóa mã quá mức ngay lần đầu. Khi bạn có nhiều kinh nghiệm hơn với Rust, sẽ dễ dàng hơn để bắt đầu với giải pháp hiệu quả nhất, nhưng hiện giờ, hoàn toàn chấp nhận được khi gọi `clone`.
 
-We’ve updated `main` so that it places the instance of `Config` returned by
-`parse_config` into a variable named `config`, and we updated the code that
-previously used the separate `query` and `file_path` variables so that it now
-uses the fields on the `Config` struct instead.
+Chúng ta đã cập nhật `main` để nó đặt instance của `Config` do `parse_config` trả về vào một biến tên `config`, và chúng ta đã cập nhật mã trước đây dùng các biến `query` và `file_path` riêng biệt để giờ nó dùng các trường trên struct `Config` thay thế.
 
-Now our code more clearly conveys that `query` and `file_path` are related and
-that their purpose is to configure how the program will work. Any code that
-uses these values knows to find them in the `config` instance in the fields
-named for their purpose.
+Giờ mã của chúng ta truyền đạt rõ ràng hơn rằng `query` và `file_path` có liên quan và mục đích của chúng là cấu hình cách chương trình hoạt động. Bất kỳ mã nào dùng các giá trị này đều biết tìm chúng trong instance `config` ở các trường được đặt tên theo mục đích của chúng.
 
-#### Creating a Constructor for `Config`
+#### Tạo hàm khởi tạo cho `Config`
 
-So far, we’ve extracted the logic responsible for parsing the command line
-arguments from `main` and placed it in the `parse_config` function. Doing so
-helped us see that the `query` and `file_path` values were related, and that
-relationship should be conveyed in our code. We then added a `Config` struct to
-name the related purpose of `query` and `file_path` and to be able to return the
-values’ names as struct field names from the `parse_config` function.
+Cho đến giờ, chúng ta đã tách logic chịu trách nhiệm phân tích các đối số dòng lệnh khỏi `main` và đặt nó vào hàm `parse_config`. Làm vậy giúp chúng ta thấy rằng các giá trị `query` và `file_path` có liên quan, và mối quan hệ đó nên được truyền đạt trong mã của chúng ta. Sau đó chúng ta thêm một struct `Config` để đặt tên cho mục đích liên quan của `query` và `file_path` và để có thể trả về tên của các giá trị dưới dạng tên trường struct từ hàm `parse_config`.
 
-So, now that the purpose of the `parse_config` function is to create a `Config`
-instance, we can change `parse_config` from a plain function to a function
-named `new` that is associated with the `Config` struct. Making this change
-will make the code more idiomatic. We can create instances of types in the
-standard library, such as `String`, by calling `String::new`. Similarly, by
-changing `parse_config` into a `new` function associated with `Config`, we’ll
-be able to create instances of `Config` by calling `Config::new`. Listing 12-7
-shows the changes we need to make.
+Vậy, giờ mục đích của hàm `parse_config` là tạo một instance `Config`, chúng ta có thể đổi `parse_config` từ một hàm thông thường thành một hàm tên `new` gắn với struct `Config`. Thực hiện thay đổi này sẽ làm mã theo thông lệ hơn. Chúng ta có thể tạo instance của các kiểu trong thư viện chuẩn, chẳng hạn `String`, bằng cách gọi `String::new`. Tương tự, bằng cách đổi `parse_config` thành một hàm `new` gắn với `Config`, chúng ta sẽ có thể tạo instance của `Config` bằng cách gọi `Config::new`. Listing 12-7 cho thấy các thay đổi chúng ta cần thực hiện.
 
-<Listing number="12-7" file-name="src/main.rs" caption="Changing `parse_config` into `Config::new`">
+<Listing number="12-7" file-name="src/main.rs" caption="Đổi `parse_config` thành `Config::new`">
 
 ```rust,should_panic,noplayground
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-07/src/main.rs:here}}
@@ -188,33 +89,23 @@ shows the changes we need to make.
 
 </Listing>
 
-We’ve updated `main` where we were calling `parse_config` to instead call
-`Config::new`. We’ve changed the name of `parse_config` to `new` and moved it
-within an `impl` block, which associates the `new` function with `Config`. Try
-compiling this code again to make sure it works.
+Chúng ta đã cập nhật `main` nơi chúng ta gọi `parse_config` để thay vào đó gọi `Config::new`. Chúng ta đã đổi tên `parse_config` thành `new` và chuyển nó vào trong một khối `impl`, gắn hàm `new` với `Config`. Hãy thử biên dịch lại mã này để đảm bảo nó hoạt động.
 
-### Fixing the Error Handling
+### Sửa việc xử lý lỗi
 
-Now we’ll work on fixing our error handling. Recall that attempting to access
-the values in the `args` vector at index 1 or index 2 will cause the program to
-panic if the vector contains fewer than three items. Try running the program
-without any arguments; it will look like this:
+Giờ chúng ta sẽ làm việc sửa xử lý lỗi. Hãy nhớ rằng cố truy cập các giá trị trong vector `args` ở chỉ số 1 hoặc chỉ số 2 sẽ khiến chương trình panic nếu vector chứa ít hơn ba mục. Hãy thử chạy chương trình mà không có đối số nào; nó sẽ trông như sau:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-07/output.txt}}
 ```
 
-The line `index out of bounds: the len is 1 but the index is 1` is an error
-message intended for programmers. It won’t help our end users understand what
-they should do instead. Let’s fix that now.
+Dòng `index out of bounds: the len is 1 but the index is 1` là một thông báo lỗi dành cho lập trình viên. Nó sẽ không giúp người dùng cuối hiểu họ nên làm gì thay thế. Hãy sửa điều đó ngay bây giờ.
 
-#### Improving the Error Message
+#### Cải thiện thông báo lỗi
 
-In Listing 12-8, we add a check in the `new` function that will verify that the
-slice is long enough before accessing index 1 and index 2. If the slice isn’t
-long enough, the program panics and displays a better error message.
+Trong Listing 12-8, chúng ta thêm một bước kiểm tra trong hàm `new` sẽ xác minh rằng slice đủ dài trước khi truy cập chỉ số 1 và chỉ số 2. Nếu slice không đủ dài, chương trình panic và hiển thị thông báo lỗi tốt hơn.
 
-<Listing number="12-8" file-name="src/main.rs" caption="Adding a check for the number of arguments">
+<Listing number="12-8" file-name="src/main.rs" caption="Thêm một bước kiểm tra số lượng đối số">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-08/src/main.rs:here}}
@@ -222,50 +113,27 @@ long enough, the program panics and displays a better error message.
 
 </Listing>
 
-This code is similar to [the `Guess::new` function we wrote in Listing
-9-13][ch9-custom-types]<!-- ignore -->, where we called `panic!` when the
-`value` argument was out of the range of valid values. Instead of checking for
-a range of values here, we’re checking that the length of `args` is at least
-`3` and the rest of the function can operate under the assumption that this
-condition has been met. If `args` has fewer than three items, this condition
-will be `true`, and we call the `panic!` macro to end the program immediately.
+Mã này tương tự [hàm `Guess::new` mà chúng ta đã viết trong Listing 9-13][ch9-custom-types]<!-- ignore -->, nơi chúng ta gọi `panic!` khi đối số `value` nằm ngoài phạm vi các giá trị hợp lệ. Thay vì kiểm tra một phạm vi giá trị ở đây, chúng ta kiểm tra rằng độ dài của `args` ít nhất là `3` và phần còn lại của hàm có thể hoạt động theo giả định rằng điều kiện này đã được thỏa mãn. Nếu `args` có ít hơn ba mục, điều kiện này sẽ là `true`, và chúng ta gọi macro `panic!` để kết thúc chương trình ngay lập tức.
 
-With these extra few lines of code in `new`, let’s run the program without any
-arguments again to see what the error looks like now:
+Với vài dòng mã bổ sung này trong `new`, hãy chạy lại chương trình mà không có đối số để xem lỗi giờ trông thế nào:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-08/output.txt}}
 ```
 
-This output is better: We now have a reasonable error message. However, we also
-have extraneous information we don’t want to give to our users. Perhaps the
-technique we used in Listing 9-13 isn’t the best one to use here: A call to
-`panic!` is more appropriate for a programming problem than a usage problem,
-[as discussed in Chapter 9][ch9-error-guidelines]<!-- ignore -->. Instead,
-we’ll use the other technique you learned about in Chapter 9—[returning a
-`Result`][ch9-result]<!-- ignore --> that indicates either success or an error.
+Kết quả này tốt hơn: chúng ta giờ có một thông báo lỗi hợp lý. Tuy nhiên, chúng ta cũng có thông tin thừa mà chúng ta không muốn đưa cho người dùng. Có lẽ kỹ thuật chúng ta đã dùng trong Listing 9-13 không phải là kỹ thuật tốt nhất để dùng ở đây: một lời gọi `panic!` phù hợp với một vấn đề lập trình hơn là một vấn đề sử dụng, [như đã thảo luận ở Chương 9][ch9-error-guidelines]<!-- ignore -->. Thay vào đó, chúng ta sẽ dùng kỹ thuật khác mà bạn đã học ở Chương 9—[trả về một `Result`][ch9-result]<!-- ignore --> cho biết thành công hoặc lỗi.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="returning-a-result-from-new-instead-of-calling-panic"></a>
 
-#### Returning a `Result` Instead of Calling `panic!`
+#### Trả về `Result` thay vì gọi `panic!`
 
-We can instead return a `Result` value that will contain a `Config` instance in
-the successful case and will describe the problem in the error case. We’re also
-going to change the function name from `new` to `build` because many
-programmers expect `new` functions to never fail. When `Config::build` is
-communicating to `main`, we can use the `Result` type to signal there was a
-problem. Then, we can change `main` to convert an `Err` variant into a more
-practical error for our users without the surrounding text about `thread
-'main'` and `RUST_BACKTRACE` that a call to `panic!` causes.
+Thay vào đó, chúng ta có thể trả về một giá trị `Result` sẽ chứa một instance `Config` trong trường hợp thành công và sẽ mô tả vấn đề trong trường hợp lỗi. Chúng ta cũng sẽ đổi tên hàm từ `new` thành `build` vì nhiều lập trình viên mong đợi các hàm `new` không bao giờ thất bại. Khi `Config::build` giao tiếp với `main`, chúng ta có thể dùng kiểu `Result` để báo hiệu có vấn đề. Sau đó, chúng ta có thể đổi `main` để chuyển một variant `Err` thành một lỗi thực tế hơn cho người dùng của chúng ta mà không có phần văn bản xung quanh về `thread 'main'` và `RUST_BACKTRACE` mà một lời gọi `panic!` gây ra.
 
-Listing 12-9 shows the changes we need to make to the return value of the
-function we’re now calling `Config::build` and the body of the function needed
-to return a `Result`. Note that this won’t compile until we update `main` as
-well, which we’ll do in the next listing.
+Listing 12-9 cho thấy các thay đổi chúng ta cần thực hiện với giá trị trả về của hàm mà giờ chúng ta gọi là `Config::build` và thân hàm cần thiết để trả về một `Result`. Lưu ý rằng mã này sẽ không biên dịch được cho đến khi chúng ta cũng cập nhật `main`, điều chúng ta sẽ làm trong listing tiếp theo.
 
-<Listing number="12-9" file-name="src/main.rs" caption="Returning a `Result` from `Config::build`">
+<Listing number="12-9" file-name="src/main.rs" caption="Trả về một `Result` từ `Config::build`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-09/src/main.rs:here}}
@@ -273,33 +141,21 @@ well, which we’ll do in the next listing.
 
 </Listing>
 
-Our `build` function returns a `Result` with a `Config` instance in the success
-case and a string literal in the error case. Our error values will always be
-string literals that have the `'static` lifetime.
+Hàm `build` của chúng ta trả về một `Result` với một instance `Config` trong trường hợp thành công và một string literal trong trường hợp lỗi. Các giá trị lỗi của chúng ta sẽ luôn là các string literal có lifetime `'static`.
 
-We’ve made two changes in the body of the function: Instead of calling `panic!`
-when the user doesn’t pass enough arguments, we now return an `Err` value, and
-we’ve wrapped the `Config` return value in an `Ok`. These changes make the
-function conform to its new type signature.
+Chúng ta đã thực hiện hai thay đổi trong thân hàm: thay vì gọi `panic!` khi người dùng không truyền đủ đối số, giờ chúng ta trả về một giá trị `Err`, và chúng ta đã bọc giá trị trả về `Config` trong một `Ok`. Những thay đổi này làm cho hàm phù hợp với chữ ký kiểu mới của nó.
 
-Returning an `Err` value from `Config::build` allows the `main` function to
-handle the `Result` value returned from the `build` function and exit the
-process more cleanly in the error case.
+Trả về một giá trị `Err` từ `Config::build` cho phép hàm `main` xử lý giá trị `Result` được trả về từ hàm `build` và thoát tiến trình gọn gàng hơn trong trường hợp lỗi.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="calling-confignew-and-handling-errors"></a>
 
-#### Calling `Config::build` and Handling Errors
+#### Gọi `Config::build` và xử lý lỗi
 
-To handle the error case and print a user-friendly message, we need to update
-`main` to handle the `Result` being returned by `Config::build`, as shown in
-Listing 12-10. We’ll also take the responsibility of exiting the command line
-tool with a nonzero error code away from `panic!` and instead implement it by
-hand. A nonzero exit status is a convention to signal to the process that
-called our program that the program exited with an error state.
+Để xử lý trường hợp lỗi và in một thông báo thân thiện với người dùng, chúng ta cần cập nhật `main` để xử lý `Result` được trả về bởi `Config::build`, như trong Listing 12-10. Chúng ta cũng sẽ lấy trách nhiệm thoát công cụ dòng lệnh với một mã lỗi khác không khỏi `panic!` và thay vào đó tự cài đặt nó. Trạng thái thoát khác không là một quy ước để báo hiệu cho tiến trình đã gọi chương trình của chúng ta rằng chương trình đã thoát với trạng thái lỗi.
 
-<Listing number="12-10" file-name="src/main.rs" caption="Exiting with an error code if building a `Config` fails">
+<Listing number="12-10" file-name="src/main.rs" caption="Thoát với mã lỗi nếu việc build một `Config` thất bại">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-10/src/main.rs:here}}
@@ -307,52 +163,27 @@ called our program that the program exited with an error state.
 
 </Listing>
 
-In this listing, we’ve used a method we haven’t covered in detail yet:
-`unwrap_or_else`, which is defined on `Result<T, E>` by the standard library.
-Using `unwrap_or_else` allows us to define some custom, non-`panic!` error
-handling. If the `Result` is an `Ok` value, this method’s behavior is similar
-to `unwrap`: It returns the inner value that `Ok` is wrapping. However, if the
-value is an `Err` value, this method calls the code in the closure, which is
-an anonymous function we define and pass as an argument to `unwrap_or_else`.
-We’ll cover closures in more detail in [Chapter 13][ch13]<!-- ignore -->. For
-now, you just need to know that `unwrap_or_else` will pass the inner value of
-the `Err`, which in this case is the static string `"not enough arguments"`
-that we added in Listing 12-9, to our closure in the argument `err` that
-appears between the vertical pipes. The code in the closure can then use the
-`err` value when it runs.
+Trong listing này, chúng ta đã dùng một phương thức chưa đề cập chi tiết: `unwrap_or_else`, được thư viện chuẩn định nghĩa trên `Result<T, E>`. Dùng `unwrap_or_else` cho phép chúng ta định nghĩa một số xử lý lỗi tùy chỉnh, không phải `panic!`. Nếu `Result` là giá trị `Ok`, hành vi của phương thức này tương tự `unwrap`: nó trả về giá trị bên trong mà `Ok` đang bọc. Tuy nhiên, nếu giá trị là giá trị `Err`, phương thức này gọi mã trong closure, là một hàm ẩn danh mà chúng ta định nghĩa và truyền làm đối số cho `unwrap_or_else`. Chúng ta sẽ đề cập closure chi tiết hơn ở [Chương 13][ch13]<!-- ignore -->. Hiện giờ, bạn chỉ cần biết rằng `unwrap_or_else` sẽ truyền giá trị bên trong của `Err`, trong trường hợp này là chuỗi tĩnh `"not enough arguments"` mà chúng ta đã thêm trong Listing 12-9, cho closure của chúng ta trong đối số `err` xuất hiện giữa các dấu gạch đứng. Mã trong closure sau đó có thể dùng giá trị `err` khi nó chạy.
 
-We’ve added a new `use` line to bring `process` from the standard library into
-scope. The code in the closure that will be run in the error case is only two
-lines: We print the `err` value and then call `process::exit`. The
-`process::exit` function will stop the program immediately and return the
-number that was passed as the exit status code. This is similar to the
-`panic!`-based handling we used in Listing 12-8, but we no longer get all the
-extra output. Let’s try it:
+Chúng ta đã thêm một dòng `use` mới để đưa `process` từ thư viện chuẩn vào phạm vi. Mã trong closure sẽ được chạy trong trường hợp lỗi chỉ có hai dòng: chúng ta in giá trị `err` rồi gọi `process::exit`. Hàm `process::exit` sẽ dừng chương trình ngay lập tức và trả về số được truyền làm mã trạng thái thoát. Điều này tương tự việc xử lý dựa trên `panic!` mà chúng ta đã dùng trong Listing 12-8, nhưng chúng ta không còn nhận tất cả đầu ra thừa nữa. Hãy thử:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-10/output.txt}}
 ```
 
-Great! This output is much friendlier for our users.
+Tuyệt! Kết quả này thân thiện hơn nhiều với người dùng của chúng ta.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="extracting-logic-from-the-main-function"></a>
 
-### Extracting Logic from `main`
+### Tách logic khỏi `main`
 
-Now that we’ve finished refactoring the configuration parsing, let’s turn to
-the program’s logic. As we stated in [“Separating Concerns in Binary
-Projects”](#separation-of-concerns-for-binary-projects)<!-- ignore -->, we’ll
-extract a function named `run` that will hold all the logic currently in the
-`main` function that isn’t involved with setting up configuration or handling
-errors. When we’re done, the `main` function will be concise and easy to verify
-by inspection, and we’ll be able to write tests for all the other logic.
+Giờ chúng ta đã hoàn thành việc tái cấu trúc phần phân tích cấu hình, hãy chuyển sang logic của chương trình. Như chúng ta đã nói trong [“Tách các mối quan tâm trong dự án Binary”](#separation-of-concerns-for-binary-projects)<!-- ignore -->, chúng ta sẽ tách một hàm tên `run` sẽ chứa tất cả logic hiện có trong hàm `main` không liên quan đến việc thiết lập cấu hình hoặc xử lý lỗi. Khi xong, hàm `main` sẽ ngắn gọn và dễ xác minh bằng cách kiểm tra, và chúng ta sẽ có thể viết kiểm thử cho tất cả logic còn lại.
 
-Listing 12-11 shows the small, incremental improvement of extracting a `run`
-function.
+Listing 12-11 cho thấy cải tiến nhỏ, tăng dần của việc tách một hàm `run`.
 
-<Listing number="12-11" file-name="src/main.rs" caption="Extracting a `run` function containing the rest of the program logic">
+<Listing number="12-11" file-name="src/main.rs" caption="Tách một hàm `run` chứa phần còn lại của logic chương trình">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-11/src/main.rs:here}}
@@ -360,25 +191,17 @@ function.
 
 </Listing>
 
-The `run` function now contains all the remaining logic from `main`, starting
-from reading the file. The `run` function takes the `Config` instance as an
-argument.
+Hàm `run` giờ chứa tất cả logic còn lại từ `main`, bắt đầu từ việc đọc file. Hàm `run` nhận instance `Config` làm đối số.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="returning-errors-from-the-run-function"></a>
 
-#### Returning Errors from `run`
+#### Trả về lỗi từ `run`
 
-With the remaining program logic separated into the `run` function, we can
-improve the error handling, as we did with `Config::build` in Listing 12-9.
-Instead of allowing the program to panic by calling `expect`, the `run`
-function will return a `Result<T, E>` when something goes wrong. This will let
-us further consolidate the logic around handling errors into `main` in a
-user-friendly way. Listing 12-12 shows the changes we need to make to the
-signature and body of `run`.
+Với logic chương trình còn lại được tách vào hàm `run`, chúng ta có thể cải thiện việc xử lý lỗi, như chúng ta đã làm với `Config::build` trong Listing 12-9. Thay vì cho phép chương trình panic bằng cách gọi `expect`, hàm `run` sẽ trả về một `Result<T, E>` khi có gì đó sai. Điều này sẽ cho phép chúng ta củng cố thêm logic xung quanh việc xử lý lỗi vào `main` theo cách thân thiện với người dùng. Listing 12-12 cho thấy các thay đổi chúng ta cần thực hiện với chữ ký và thân của `run`.
 
-<Listing number="12-12" file-name="src/main.rs" caption="Changing the `run` function to return `Result`">
+<Listing number="12-12" file-name="src/main.rs" caption="Đổi hàm `run` để trả về `Result`">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-12/src/main.rs:here}}
@@ -386,80 +209,45 @@ signature and body of `run`.
 
 </Listing>
 
-We’ve made three significant changes here. First, we changed the return type of
-the `run` function to `Result<(), Box<dyn Error>>`. This function previously
-returned the unit type, `()`, and we keep that as the value returned in the
-`Ok` case.
+Chúng ta đã thực hiện ba thay đổi đáng kể ở đây. Thứ nhất, chúng ta đổi kiểu trả về của hàm `run` thành `Result<(), Box<dyn Error>>`. Hàm này trước đây trả về kiểu unit, `()`, và chúng ta giữ nó làm giá trị trả về trong trường hợp `Ok`.
 
-For the error type, we used the trait object `Box<dyn Error>` (and we brought
-`std::error::Error` into scope with a `use` statement at the top). We’ll cover
-trait objects in [Chapter 18][ch18]<!-- ignore -->. For now, just know that
-`Box<dyn Error>` means the function will return a type that implements the
-`Error` trait, but we don’t have to specify what particular type the return
-value will be. This gives us flexibility to return error values that may be of
-different types in different error cases. The `dyn` keyword is short for
-_dynamic_.
+Với kiểu lỗi, chúng ta dùng trait object `Box<dyn Error>` (và chúng ta đã đưa `std::error::Error` vào phạm vi bằng câu lệnh `use` ở đầu). Chúng ta sẽ đề cập trait object ở [Chương 18][ch18]<!-- ignore -->. Hiện giờ, chỉ cần biết rằng `Box<dyn Error>` nghĩa là hàm sẽ trả về một kiểu cài đặt trait `Error`, nhưng chúng ta không phải chỉ định kiểu cụ thể nào mà giá trị trả về sẽ là. Điều này cho chúng ta sự linh hoạt để trả về các giá trị lỗi có thể thuộc các kiểu khác nhau trong các trường hợp lỗi khác nhau. Từ khóa `dyn` là viết tắt của _dynamic_ (động).
 
-Second, we’ve removed the call to `expect` in favor of the `?` operator, as we
-talked about in [Chapter 9][ch9-question-mark]<!-- ignore -->. Rather than
-`panic!` on an error, `?` will return the error value from the current function
-for the caller to handle.
+Thứ hai, chúng ta đã loại bỏ lời gọi `expect` để dùng toán tử `?`, như chúng ta đã nói ở [Chương 9][ch9-question-mark]<!-- ignore -->. Thay vì `panic!` khi có lỗi, `?` sẽ trả giá trị lỗi từ hàm hiện tại cho bên gọi xử lý.
 
-Third, the `run` function now returns an `Ok` value in the success case.
-We’ve declared the `run` function’s success type as `()` in the signature,
-which means we need to wrap the unit type value in the `Ok` value. This
-`Ok(())` syntax might look a bit strange at first. But using `()` like this is
-the idiomatic way to indicate that we’re calling `run` for its side effects
-only; it doesn’t return a value we need.
+Thứ ba, hàm `run` giờ trả về một giá trị `Ok` trong trường hợp thành công. Chúng ta đã khai báo kiểu thành công của hàm `run` là `()` trong chữ ký, nghĩa là chúng ta cần bọc giá trị kiểu unit trong giá trị `Ok`. Cú pháp `Ok(())` này lúc đầu có thể trông hơi lạ. Nhưng dùng `()` như thế này là cách theo thông lệ để cho biết chúng ta đang gọi `run` chỉ vì tác dụng phụ của nó; nó không trả về giá trị chúng ta cần.
 
-When you run this code, it will compile but will display a warning:
+Khi chạy mã này, nó sẽ biên dịch được nhưng sẽ hiển thị một cảnh báo:
 
 ```console
 {{#include ../listings/ch12-an-io-project/listing-12-12/output.txt}}
 ```
 
-Rust tells us that our code ignored the `Result` value and the `Result` value
-might indicate that an error occurred. But we’re not checking to see whether or
-not there was an error, and the compiler reminds us that we probably meant to
-have some error-handling code here! Let’s rectify that problem now.
+Rust cho chúng ta biết mã của chúng ta đã bỏ qua giá trị `Result` và giá trị `Result` có thể cho biết một lỗi đã xảy ra. Nhưng chúng ta không kiểm tra xem có lỗi hay không, và trình biên dịch nhắc chúng ta rằng có lẽ chúng ta định có mã xử lý lỗi ở đây! Hãy sửa vấn đề đó ngay bây giờ.
 
-#### Handling Errors Returned from `run` in `main`
+#### Xử lý lỗi do `run` trả về trong `main`
 
-We’ll check for errors and handle them using a technique similar to one we used
-with `Config::build` in Listing 12-10, but with a slight difference:
+Chúng ta sẽ kiểm tra lỗi và xử lý chúng bằng một kỹ thuật tương tự kỹ thuật chúng ta đã dùng với `Config::build` trong Listing 12-10, nhưng có một chút khác biệt:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/no-listing-01-handling-errors-in-main/src/main.rs:here}}
 ```
 
-We use `if let` rather than `unwrap_or_else` to check whether `run` returns an
-`Err` value and to call `process::exit(1)` if it does. The `run` function
-doesn’t return a value that we want to `unwrap` in the same way that
-`Config::build` returns the `Config` instance. Because `run` returns `()` in
-the success case, we only care about detecting an error, so we don’t need
-`unwrap_or_else` to return the unwrapped value, which would only be `()`.
+Chúng ta dùng `if let` thay vì `unwrap_or_else` để kiểm tra xem `run` có trả về một giá trị `Err` hay không và gọi `process::exit(1)` nếu có. Hàm `run` không trả về một giá trị mà chúng ta muốn `unwrap` theo cùng cách như `Config::build` trả về instance `Config`. Vì `run` trả về `()` trong trường hợp thành công, chúng ta chỉ quan tâm đến việc phát hiện lỗi, nên chúng ta không cần `unwrap_or_else` để trả về giá trị đã unwrap, vốn chỉ là `()`.
 
-The bodies of the `if let` and the `unwrap_or_else` functions are the same in
-both cases: We print the error and exit.
+Thân của `if let` và các hàm `unwrap_or_else` giống nhau trong cả hai trường hợp: chúng ta in lỗi và thoát.
 
-### Splitting Code into a Library Crate
+### Tách mã thành một Library Crate
 
-Our `minigrep` project is looking good so far! Now we’ll split the
-_src/main.rs_ file and put some code into the _src/lib.rs_ file. That way, we
-can test the code and have a _src/main.rs_ file with fewer responsibilities.
+Dự án `minigrep` của chúng ta đang trông ổn cho đến giờ! Giờ chúng ta sẽ tách file _src/main.rs_ và đặt một số mã vào file _src/lib.rs_. Nhờ vậy, chúng ta có thể kiểm thử mã và có một file _src/main.rs_ với ít trách nhiệm hơn.
 
-Let’s define the code responsible for searching text in _src/lib.rs_ rather
-than in _src/main.rs_, which will let us (or anyone else using our
-`minigrep` library) call the searching function from more contexts than our
-`minigrep` binary.
+Hãy định nghĩa mã chịu trách nhiệm tìm kiếm văn bản trong _src/lib.rs_ thay vì trong _src/main.rs_, điều này sẽ cho phép chúng ta (hoặc bất kỳ ai khác dùng thư viện `minigrep` của chúng ta) gọi hàm tìm kiếm từ nhiều ngữ cảnh hơn là file nhị phân `minigrep` của chúng ta.
 
-First, let’s define the `search` function signature in _src/lib.rs_ as shown in
-Listing 12-13, with a body that calls the `unimplemented!` macro. We’ll explain
-the signature in more detail when we fill in the implementation.
+Trước tiên, hãy định nghĩa chữ ký hàm `search` trong _src/lib.rs_ như trong Listing 12-13, với phần thân gọi macro `unimplemented!`. Chúng ta sẽ giải thích chữ ký chi tiết hơn khi điền phần cài đặt.
 
-<Listing number="12-13" file-name="src/lib.rs" caption="Defining the `search` function in *src/lib.rs*">
+<Listing number="12-13" file-name="src/lib.rs" caption="Định nghĩa hàm `search` trong *src/lib.rs*">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-13/src/lib.rs}}
@@ -467,14 +255,11 @@ the signature in more detail when we fill in the implementation.
 
 </Listing>
 
-We’ve used the `pub` keyword on the function definition to designate `search`
-as part of our library crate’s public API. We now have a library crate that we
-can use from our binary crate and that we can test!
+Chúng ta đã dùng từ khóa `pub` trên định nghĩa hàm để chỉ định `search` là một phần của API công khai của library crate của chúng ta. Giờ chúng ta có một library crate mà chúng ta có thể dùng từ binary crate của chúng ta và có thể kiểm thử!
 
-Now we need to bring the code defined in _src/lib.rs_ into the scope of the
-binary crate in _src/main.rs_ and call it, as shown in Listing 12-14.
+Giờ chúng ta cần đưa mã được định nghĩa trong _src/lib.rs_ vào phạm vi của binary crate trong _src/main.rs_ và gọi nó, như trong Listing 12-14.
 
-<Listing number="12-14" file-name="src/main.rs" caption="Using the `minigrep` library crate’s `search` function in *src/main.rs*">
+<Listing number="12-14" file-name="src/main.rs" caption="Dùng hàm `search` của library crate `minigrep` trong *src/main.rs*">
 
 ```rust,ignore
 {{#rustdoc_include ../listings/ch12-an-io-project/listing-12-14/src/main.rs:here}}
@@ -482,28 +267,13 @@ binary crate in _src/main.rs_ and call it, as shown in Listing 12-14.
 
 </Listing>
 
-We add a `use minigrep::search` line to bring the `search` function from
-the library crate into the binary crate’s scope. Then, in the `run` function,
-rather than printing out the contents of the file, we call the `search`
-function and pass the `config.query` value and `contents` as arguments. Then,
-`run` will use a `for` loop to print each line returned from `search` that
-matched the query. This is also a good time to remove the `println!` calls in
-the `main` function that displayed the query and the file path so that our
-program only prints the search results (if no errors occur).
+Chúng ta thêm một dòng `use minigrep::search` để đưa hàm `search` từ library crate vào phạm vi của binary crate. Sau đó, trong hàm `run`, thay vì in ra nội dung của file, chúng ta gọi hàm `search` và truyền giá trị `config.query` và `contents` làm đối số. Sau đó, `run` sẽ dùng vòng lặp `for` để in từng dòng được `search` trả về khớp với truy vấn. Đây cũng là thời điểm tốt để loại bỏ các lời gọi `println!` trong hàm `main` hiển thị truy vấn và đường dẫn file để chương trình của chúng ta chỉ in kết quả tìm kiếm (nếu không có lỗi xảy ra).
 
-Note that the search function will be collecting all the results into a vector
-it returns before any printing happens. This implementation could be slow to
-display results when searching large files, because results aren’t printed as
-they’re found; we’ll discuss a possible way to fix this using iterators in
-Chapter 13.
+Lưu ý rằng hàm search sẽ thu thập tất cả kết quả vào một vector mà nó trả về trước khi bất kỳ việc in nào xảy ra. Cài đặt này có thể chậm hiển thị kết quả khi tìm kiếm các file lớn, vì kết quả không được in khi chúng được tìm thấy; chúng ta sẽ thảo luận một cách khả dĩ để sửa điều này bằng iterator ở Chương 13.
 
-Whew! That was a lot of work, but we’ve set ourselves up for success in the
-future. Now it’s much easier to handle errors, and we’ve made the code more
-modular. Almost all of our work will be done in _src/lib.rs_ from here on out.
+Phù! Đó là rất nhiều công việc, nhưng chúng ta đã chuẩn bị tốt cho thành công trong tương lai. Giờ việc xử lý lỗi dễ dàng hơn nhiều, và chúng ta đã làm cho mã module hóa hơn. Hầu hết mọi công việc của chúng ta từ đây sẽ được thực hiện trong _src/lib.rs_.
 
-Let’s take advantage of this newfound modularity by doing something that would
-have been difficult with the old code but is easy with the new code: We’ll
-write some tests!
+Hãy tận dụng tính module hóa mới có này bằng cách làm một việc vốn khó với mã cũ nhưng dễ với mã mới: chúng ta sẽ viết một số kiểm thử!
 
 [ch13]: ch13-00-functional-features.html
 [ch9-custom-types]: ch09-03-to-panic-or-not-to-panic.html#creating-custom-types-for-validation

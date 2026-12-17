@@ -1,22 +1,13 @@
-# Advanced Features
+# Tính năng nâng cao
 
-By now, you’ve learned the most commonly used parts of the Rust programming
-language. Before we do one more project, in Chapter 21, we’ll look at a few
-aspects of the language you might run into every once in a while but may not
-use every day. You can use this chapter as a reference for when you encounter
-any unknowns. The features covered here are useful in very specific situations.
-Although you might not reach for them often, we want to make sure you have a
-grasp of all the features Rust has to offer.
+Đến giờ, bạn đã học những phần được dùng phổ biến nhất của ngôn ngữ lập trình Rust. Trước khi chúng ta làm thêm một dự án, ở Chương 21, chúng ta sẽ xem một vài khía cạnh của ngôn ngữ mà bạn có thể thỉnh thoảng gặp nhưng có thể không dùng hằng ngày. Bạn có thể dùng chương này làm tài liệu tham khảo khi gặp bất kỳ điều gì chưa biết. Các tính năng được đề cập ở đây hữu ích trong những tình huống rất cụ thể. Dù bạn có thể không thường xuyên dùng đến chúng, chúng tôi muốn đảm bảo bạn nắm được tất cả các tính năng mà Rust cung cấp.
 
-In this chapter, we’ll cover:
+Trong chương này, chúng ta sẽ đề cập:
 
-- Unsafe Rust: How to opt out of some of Rust’s guarantees and take
-  responsibility for manually upholding those guarantees
-- Advanced traits: Associated types, default type parameters, fully qualified
-  syntax, supertraits, and the newtype pattern in relation to traits
-- Advanced types: More about the newtype pattern, type aliases, the never type,
-  and dynamically sized types
-- Advanced functions and closures: Function pointers and returning closures
-- Macros: Ways to define code that defines more code at compile time
+- Unsafe Rust: Cách từ bỏ một số đảm bảo của Rust và nhận trách nhiệm tự duy trì các đảm bảo đó
+- Trait nâng cao: Associated type, tham số kiểu mặc định, cú pháp đầy đủ điều kiện (fully qualified syntax), supertrait và mẫu newtype liên quan đến trait
+- Kiểu nâng cao: Thêm về mẫu newtype, bí danh kiểu (type alias), kiểu never và kiểu có kích thước động
+- Hàm và closure nâng cao: Con trỏ hàm và trả về closure
+- Macro: Các cách định nghĩa mã định nghĩa thêm mã tại thời điểm biên dịch
 
-It’s a panoply of Rust features with something for everyone! Let’s dive in!
+Đó là một bộ sưu tập các tính năng của Rust với thứ gì đó cho mọi người! Bắt đầu thôi!

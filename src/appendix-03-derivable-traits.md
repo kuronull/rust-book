@@ -1,183 +1,88 @@
-## Appendix C: Derivable Traits
+## Phụ lục C: Các Trait có thể Derive
 
-In various places in the book, we’ve discussed the `derive` attribute, which
-you can apply to a struct or enum definition. The `derive` attribute generates
-code that will implement a trait with its own default implementation on the
-type you’ve annotated with the `derive` syntax.
+Ở nhiều nơi trong cuốn sách, chúng ta đã thảo luận thuộc tính `derive`, mà bạn có thể áp dụng cho định nghĩa struct hoặc enum. Thuộc tính `derive` sinh mã sẽ cài đặt một trait với cài đặt mặc định riêng của nó trên kiểu bạn đã chú thích bằng cú pháp `derive`.
 
-In this appendix, we provide a reference of all the traits in the standard
-library that you can use with `derive`. Each section covers:
+Trong phụ lục này, chúng tôi cung cấp một tham chiếu về tất cả các trait trong thư viện chuẩn mà bạn có thể dùng với `derive`. Mỗi mục đề cập:
 
-- What operators and methods deriving this trait will enable
-- What the implementation of the trait provided by `derive` does
-- What implementing the trait signifies about the type
-- The conditions in which you’re allowed or not allowed to implement the trait
-- Examples of operations that require the trait
+- Những toán tử và phương thức nào sẽ được bật khi derive trait này
+- Cài đặt của trait do `derive` cung cấp làm gì
+- Việc cài đặt trait biểu thị điều gì về kiểu
+- Các điều kiện mà bạn được phép hoặc không được phép cài đặt trait
+- Ví dụ về các thao tác đòi hỏi trait
 
-If you want different behavior from that provided by the `derive` attribute,
-consult the [standard library documentation](../std/index.html)<!-- ignore -->
-for each trait for details on how to manually implement them.
+Nếu bạn muốn hành vi khác với hành vi do thuộc tính `derive` cung cấp, hãy tham khảo [tài liệu thư viện chuẩn](../std/index.html)<!-- ignore --> của từng trait để biết chi tiết về cách cài đặt chúng thủ công.
 
-The traits listed here are the only ones defined by the standard library that
-can be implemented on your types using `derive`. Other traits defined in the
-standard library don’t have sensible default behavior, so it’s up to you to
-implement them in the way that makes sense for what you’re trying to accomplish.
+Các trait được liệt kê ở đây là những trait duy nhất do thư viện chuẩn định nghĩa có thể được cài đặt trên các kiểu của bạn bằng `derive`. Các trait khác được định nghĩa trong thư viện chuẩn không có hành vi mặc định hợp lý, nên tùy bạn cài đặt chúng theo cách hợp lý cho những gì bạn đang cố đạt được.
 
-An example of a trait that can’t be derived is `Display`, which handles
-formatting for end users. You should always consider the appropriate way to
-display a type to an end user. What parts of the type should an end user be
-allowed to see? What parts would they find relevant? What format of the data
-would be most relevant to them? The Rust compiler doesn’t have this insight, so
-it can’t provide appropriate default behavior for you.
+Một ví dụ về trait không thể derive là `Display`, xử lý việc định dạng cho người dùng cuối. Bạn luôn nên cân nhắc cách phù hợp để hiển thị một kiểu cho người dùng cuối. Những phần nào của kiểu nên được phép cho người dùng cuối thấy? Những phần nào họ thấy liên quan? Định dạng dữ liệu nào sẽ liên quan nhất với họ? Trình biên dịch Rust không có hiểu biết này, nên nó không thể cung cấp hành vi mặc định phù hợp cho bạn.
 
-The list of derivable traits provided in this appendix is not comprehensive:
-Libraries can implement `derive` for their own traits, making the list of
-traits you can use `derive` with truly open ended. Implementing `derive`
-involves using a procedural macro, which is covered in the [“Custom `derive`
-Macros”][custom-derive-macros]<!-- ignore --> section in Chapter 20.
+Danh sách các trait có thể derive được cung cấp trong phụ lục này không đầy đủ: các thư viện có thể cài đặt `derive` cho trait của riêng chúng, làm cho danh sách các trait bạn có thể dùng `derive` thực sự mở. Cài đặt `derive` liên quan đến việc dùng một macro thủ tục, được đề cập trong mục [“Macro `derive` tùy chỉnh”][custom-derive-macros]<!-- ignore --> ở Chương 20.
 
-### `Debug` for Programmer Output
+### `Debug` cho đầu ra của lập trình viên
 
-The `Debug` trait enables debug formatting in format strings, which you
-indicate by adding `:?` within `{}` placeholders.
+Trait `Debug` bật định dạng debug trong các chuỗi định dạng, mà bạn chỉ ra bằng cách thêm `:?` trong các chỗ giữ chỗ `{}`.
 
-The `Debug` trait allows you to print instances of a type for debugging
-purposes, so you and other programmers using your type can inspect an instance
-at a particular point in a program’s execution.
+Trait `Debug` cho phép bạn in các instance của một kiểu cho mục đích gỡ lỗi, để bạn và các lập trình viên khác dùng kiểu của bạn có thể kiểm tra một instance tại một thời điểm cụ thể trong quá trình thực thi chương trình.
 
-The `Debug` trait is required, for example, in the use of the `assert_eq!`
-macro. This macro prints the values of instances given as arguments if the
-equality assertion fails so that programmers can see why the two instances
-weren’t equal.
+Trait `Debug` là bắt buộc, chẳng hạn, khi dùng macro `assert_eq!`. Macro này in giá trị của các instance được đưa làm đối số nếu khẳng định bằng nhau thất bại để lập trình viên có thể thấy vì sao hai instance không bằng nhau.
 
-### `PartialEq` and `Eq` for Equality Comparisons
+### `PartialEq` và `Eq` cho so sánh bằng
 
-The `PartialEq` trait allows you to compare instances of a type to check for
-equality and enables use of the `==` and `!=` operators.
+Trait `PartialEq` cho phép bạn so sánh các instance của một kiểu để kiểm tra sự bằng nhau và bật việc dùng các toán tử `==` và `!=`.
 
-Deriving `PartialEq` implements the `eq` method. When `PartialEq` is derived on
-structs, two instances are equal only if _all_ fields are equal, and the
-instances are not equal if _any_ fields are not equal. When derived on enums,
-each variant is equal to itself and not equal to the other variants.
+Derive `PartialEq` cài đặt phương thức `eq`. Khi `PartialEq` được derive trên struct, hai instance bằng nhau chỉ khi _tất cả_ các trường bằng nhau, và các instance không bằng nhau nếu _bất kỳ_ trường nào không bằng nhau. Khi derive trên enum, mỗi variant bằng chính nó và không bằng các variant khác.
 
-The `PartialEq` trait is required, for example, with the use of the
-`assert_eq!` macro, which needs to be able to compare two instances of a type
-for equality.
+Trait `PartialEq` là bắt buộc, chẳng hạn, với việc dùng macro `assert_eq!`, cần có khả năng so sánh hai instance của một kiểu về sự bằng nhau.
 
-The `Eq` trait has no methods. Its purpose is to signal that for every value of
-the annotated type, the value is equal to itself. The `Eq` trait can only be
-applied to types that also implement `PartialEq`, although not all types that
-implement `PartialEq` can implement `Eq`. One example of this is floating-point
-number types: The implementation of floating-point numbers states that two
-instances of the not-a-number (`NaN`) value are not equal to each other.
+Trait `Eq` không có phương thức. Mục đích của nó là báo hiệu rằng với mọi giá trị của kiểu được chú thích, giá trị đó bằng chính nó. Trait `Eq` chỉ có thể được áp dụng cho các kiểu cũng cài đặt `PartialEq`, dù không phải mọi kiểu cài đặt `PartialEq` đều có thể cài đặt `Eq`. Một ví dụ là các kiểu số dấu phẩy động: cài đặt của số dấu phẩy động quy định rằng hai instance của giá trị not-a-number (`NaN`) không bằng nhau.
 
-An example of when `Eq` is required is for keys in a `HashMap<K, V>` so that
-the `HashMap<K, V>` can tell whether two keys are the same.
+Một ví dụ về khi `Eq` là bắt buộc là cho các khóa trong một `HashMap<K, V>` để `HashMap<K, V>` có thể biết hai khóa có giống nhau không.
 
-### `PartialOrd` and `Ord` for Ordering Comparisons
+### `PartialOrd` và `Ord` cho so sánh thứ tự
 
-The `PartialOrd` trait allows you to compare instances of a type for sorting
-purposes. A type that implements `PartialOrd` can be used with the `<`, `>`,
-`<=`, and `>=` operators. You can only apply the `PartialOrd` trait to types
-that also implement `PartialEq`.
+Trait `PartialOrd` cho phép bạn so sánh các instance của một kiểu cho mục đích sắp xếp. Một kiểu cài đặt `PartialOrd` có thể được dùng với các toán tử `<`, `>`, `<=` và `>=`. Bạn chỉ có thể áp dụng trait `PartialOrd` cho các kiểu cũng cài đặt `PartialEq`.
 
-Deriving `PartialOrd` implements the `partial_cmp` method, which returns an
-`Option<Ordering>` that will be `None` when the values given don’t produce an
-ordering. An example of a value that doesn’t produce an ordering, even though
-most values of that type can be compared, is the `NaN` floating point value.
-Calling `partial_cmp` with any floating-point number and the `NaN`
-floating-point value will return `None`.
+Derive `PartialOrd` cài đặt phương thức `partial_cmp`, trả về một `Option<Ordering>` sẽ là `None` khi các giá trị được đưa không tạo ra một thứ tự. Một ví dụ về giá trị không tạo ra thứ tự, dù hầu hết các giá trị của kiểu đó có thể được so sánh, là giá trị dấu phẩy động `NaN`. Gọi `partial_cmp` với bất kỳ số dấu phẩy động nào và giá trị dấu phẩy động `NaN` sẽ trả về `None`.
 
-When derived on structs, `PartialOrd` compares two instances by comparing the
-value in each field in the order in which the fields appear in the struct
-definition. When derived on enums, variants of the enum declared earlier in the
-enum definition are considered less than the variants listed later.
+Khi derive trên struct, `PartialOrd` so sánh hai instance bằng cách so sánh giá trị trong mỗi trường theo thứ tự các trường xuất hiện trong định nghĩa struct. Khi derive trên enum, các variant của enum được khai báo sớm hơn trong định nghĩa enum được coi là nhỏ hơn các variant được liệt kê sau.
 
-The `PartialOrd` trait is required, for example, for the `gen_range` method
-from the `rand` crate that generates a random value in the range specified by a
-range expression.
+Trait `PartialOrd` là bắt buộc, chẳng hạn, cho phương thức `gen_range` từ crate `rand` sinh một giá trị ngẫu nhiên trong khoảng được chỉ định bởi một biểu thức khoảng.
 
-The `Ord` trait allows you to know that for any two values of the annotated
-type, a valid ordering will exist. The `Ord` trait implements the `cmp` method,
-which returns an `Ordering` rather than an `Option<Ordering>` because a valid
-ordering will always be possible. You can only apply the `Ord` trait to types
-that also implement `PartialOrd` and `Eq` (and `Eq` requires `PartialEq`). When
-derived on structs and enums, `cmp` behaves the same way as the derived
-implementation for `partial_cmp` does with `PartialOrd`.
+Trait `Ord` cho phép bạn biết rằng với hai giá trị bất kỳ của kiểu được chú thích, một thứ tự hợp lệ sẽ tồn tại. Trait `Ord` cài đặt phương thức `cmp`, trả về một `Ordering` thay vì một `Option<Ordering>` vì một thứ tự hợp lệ luôn khả thi. Bạn chỉ có thể áp dụng trait `Ord` cho các kiểu cũng cài đặt `PartialOrd` và `Eq` (và `Eq` đòi hỏi `PartialEq`). Khi derive trên struct và enum, `cmp` hoạt động giống cách cài đặt derive của `partial_cmp` với `PartialOrd`.
 
-An example of when `Ord` is required is when storing values in a `BTreeSet<T>`,
-a data structure that stores data based on the sort order of the values.
+Một ví dụ về khi `Ord` là bắt buộc là khi lưu các giá trị trong một `BTreeSet<T>`, một cấu trúc dữ liệu lưu dữ liệu dựa trên thứ tự sắp xếp của các giá trị.
 
-### `Clone` and `Copy` for Duplicating Values
+### `Clone` và `Copy` để nhân đôi giá trị
 
-The `Clone` trait allows you to explicitly create a deep copy of a value, and
-the duplication process might involve running arbitrary code and copying heap
-data. See the [“Variables and Data Interacting with
-Clone”][variables-and-data-interacting-with-clone]<!-- ignore --> section in
-Chapter 4 for more information on `Clone`.
+Trait `Clone` cho phép bạn tạo tường minh một bản sao sâu của một giá trị, và quá trình nhân đôi có thể liên quan đến việc chạy mã tùy ý và sao chép dữ liệu heap. Xem mục [“Biến và dữ liệu tương tác với Clone”][variables-and-data-interacting-with-clone]<!-- ignore --> ở Chương 4 để biết thêm thông tin về `Clone`.
 
-Deriving `Clone` implements the `clone` method, which when implemented for the
-whole type, calls `clone` on each of the parts of the type. This means all the
-fields or values in the type must also implement `Clone` to derive `Clone`.
+Derive `Clone` cài đặt phương thức `clone`, khi được cài đặt cho toàn bộ kiểu, gọi `clone` trên từng phần của kiểu. Điều này nghĩa là tất cả các trường hoặc giá trị trong kiểu cũng phải cài đặt `Clone` để derive `Clone`.
 
-An example of when `Clone` is required is when calling the `to_vec` method on a
-slice. The slice doesn’t own the type instances it contains, but the vector
-returned from `to_vec` will need to own its instances, so `to_vec` calls
-`clone` on each item. Thus, the type stored in the slice must implement `Clone`.
+Một ví dụ về khi `Clone` là bắt buộc là khi gọi phương thức `to_vec` trên một slice. Slice không sở hữu các instance kiểu mà nó chứa, nhưng vector được trả về từ `to_vec` sẽ cần sở hữu các instance của nó, nên `to_vec` gọi `clone` trên từng phần tử. Do đó, kiểu được lưu trong slice phải cài đặt `Clone`.
 
-The `Copy` trait allows you to duplicate a value by only copying bits stored on
-the stack; no arbitrary code is necessary. See the [“Stack-Only Data:
-Copy”][stack-only-data-copy]<!-- ignore --> section in Chapter 4 for more
-information on `Copy`.
+Trait `Copy` cho phép bạn nhân đôi một giá trị chỉ bằng cách sao chép các bit được lưu trên stack; không cần mã tùy ý. Xem mục [“Dữ liệu chỉ trên Stack: Copy”][stack-only-data-copy]<!-- ignore --> ở Chương 4 để biết thêm thông tin về `Copy`.
 
-The `Copy` trait doesn’t define any methods to prevent programmers from
-overloading those methods and violating the assumption that no arbitrary code
-is being run. That way, all programmers can assume that copying a value will be
-very fast.
+Trait `Copy` không định nghĩa phương thức nào để ngăn lập trình viên nạp chồng các phương thức đó và vi phạm giả định rằng không có mã tùy ý nào đang chạy. Nhờ vậy, mọi lập trình viên có thể giả định rằng sao chép một giá trị sẽ rất nhanh.
 
-You can derive `Copy` on any type whose parts all implement `Copy`. A type that
-implements `Copy` must also implement `Clone` because a type that implements
-`Copy` has a trivial implementation of `Clone` that performs the same task as
-`Copy`.
+Bạn có thể derive `Copy` trên bất kỳ kiểu nào mà tất cả các phần của nó cài đặt `Copy`. Một kiểu cài đặt `Copy` cũng phải cài đặt `Clone` vì một kiểu cài đặt `Copy` có một cài đặt `Clone` tầm thường thực hiện cùng tác vụ như `Copy`.
 
-The `Copy` trait is rarely required; types that implement `Copy` have
-optimizations available, meaning you don’t have to call `clone`, which makes
-the code more concise.
+Trait `Copy` hiếm khi bắt buộc; các kiểu cài đặt `Copy` có sẵn các tối ưu hóa, nghĩa là bạn không phải gọi `clone`, làm mã súc tích hơn.
 
-Everything possible with `Copy` you can also accomplish with `Clone`, but the
-code might be slower or have to use `clone` in places.
+Mọi thứ khả thi với `Copy` bạn cũng có thể đạt được với `Clone`, nhưng mã có thể chậm hơn hoặc phải dùng `clone` ở một số nơi.
 
-### `Hash` for Mapping a Value to a Value of Fixed Size
+### `Hash` để ánh xạ một giá trị sang giá trị có kích thước cố định
 
-The `Hash` trait allows you to take an instance of a type of arbitrary size and
-map that instance to a value of fixed size using a hash function. Deriving
-`Hash` implements the `hash` method. The derived implementation of the `hash`
-method combines the result of calling `hash` on each of the parts of the type,
-meaning all fields or values must also implement `Hash` to derive `Hash`.
+Trait `Hash` cho phép bạn lấy một instance của một kiểu có kích thước tùy ý và ánh xạ instance đó sang một giá trị có kích thước cố định bằng một hàm băm. Derive `Hash` cài đặt phương thức `hash`. Cài đặt derive của phương thức `hash` kết hợp kết quả của việc gọi `hash` trên từng phần của kiểu, nghĩa là tất cả các trường hoặc giá trị cũng phải cài đặt `Hash` để derive `Hash`.
 
-An example of when `Hash` is required is in storing keys in a `HashMap<K, V>`
-to store data efficiently.
+Một ví dụ về khi `Hash` là bắt buộc là khi lưu các khóa trong một `HashMap<K, V>` để lưu dữ liệu hiệu quả.
 
-### `Default` for Default Values
+### `Default` cho giá trị mặc định
 
-The `Default` trait allows you to create a default value for a type. Deriving
-`Default` implements the `default` function. The derived implementation of the
-`default` function calls the `default` function on each part of the type,
-meaning all fields or values in the type must also implement `Default` to
-derive `Default`.
+Trait `Default` cho phép bạn tạo một giá trị mặc định cho một kiểu. Derive `Default` cài đặt hàm `default`. Cài đặt derive của hàm `default` gọi hàm `default` trên từng phần của kiểu, nghĩa là tất cả các trường hoặc giá trị trong kiểu cũng phải cài đặt `Default` để derive `Default`.
 
-The `Default::default` function is commonly used in combination with the struct
-update syntax discussed in the [“Creating Instances from Other Instances with
-Struct Update
-Syntax”][creating-instances-from-other-instances-with-struct-update-syntax]<!--
-ignore --> section in Chapter 5. You can customize a few fields of a struct and
-then set and use a default value for the rest of the fields by using
-`..Default::default()`.
+Hàm `Default::default` thường được dùng kết hợp với cú pháp cập nhật struct đã thảo luận trong mục [“Tạo instance từ instance khác bằng cú pháp cập nhật Struct”][creating-instances-from-other-instances-with-struct-update-syntax]<!-- ignore --> ở Chương 5. Bạn có thể tùy chỉnh một vài trường của một struct rồi đặt và dùng một giá trị mặc định cho các trường còn lại bằng cách dùng `..Default::default()`.
 
-The `Default` trait is required when you use the method `unwrap_or_default` on
-`Option<T>` instances, for example. If the `Option<T>` is `None`, the method
-`unwrap_or_default` will return the result of `Default::default` for the type
-`T` stored in the `Option<T>`.
+Trait `Default` là bắt buộc khi bạn dùng phương thức `unwrap_or_default` trên các instance `Option<T>`, chẳng hạn. Nếu `Option<T>` là `None`, phương thức `unwrap_or_default` sẽ trả về kết quả của `Default::default` cho kiểu `T` được lưu trong `Option<T>`.
 
 [creating-instances-from-other-instances-with-struct-update-syntax]: ch05-01-defining-structs.html#creating-instances-from-other-instances-with-struct-update-syntax
 [stack-only-data-copy]: ch04-01-what-is-ownership.html#stack-only-data-copy

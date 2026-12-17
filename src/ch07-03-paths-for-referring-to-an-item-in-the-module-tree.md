@@ -1,34 +1,24 @@
-## Paths for Referring to an Item in the Module Tree
+## Đường dẫn để tham chiếu đến một mục trong cây Module
 
-To show Rust where to find an item in a module tree, we use a path in the same
-way we use a path when navigating a filesystem. To call a function, we need to
-know its path.
+Để chỉ cho Rust biết nơi tìm một mục trong cây module, chúng ta dùng một đường dẫn theo cách giống như khi dùng đường dẫn để điều hướng hệ thống file. Để gọi một hàm, chúng ta cần biết đường dẫn của nó.
 
-A path can take two forms:
+Một đường dẫn có thể có hai dạng:
 
-- An _absolute path_ is the full path starting from a crate root; for code
-  from an external crate, the absolute path begins with the crate name, and for
-  code from the current crate, it starts with the literal `crate`.
-- A _relative path_ starts from the current module and uses `self`, `super`, or
-  an identifier in the current module.
+- _Đường dẫn tuyệt đối (absolute path)_ là đường dẫn đầy đủ bắt đầu từ một crate root; với mã từ một crate bên ngoài, đường dẫn tuyệt đối bắt đầu bằng tên crate, và với mã từ crate hiện tại, nó bắt đầu bằng literal
+  `crate`.
+- _Đường dẫn tương đối (relative path)_ bắt đầu từ module hiện tại và dùng `self`, `super`, hoặc một định danh trong module hiện tại.
 
-Both absolute and relative paths are followed by one or more identifiers
-separated by double colons (`::`).
+Cả đường dẫn tuyệt đối và tương đối đều theo sau bởi một hoặc nhiều định danh ngăn cách bằng dấu hai chấm kép (`::`).
 
-Returning to Listing 7-1, say we want to call the `add_to_waitlist` function.
-This is the same as asking: What’s the path of the `add_to_waitlist` function?
-Listing 7-3 contains Listing 7-1 with some of the modules and functions removed.
+Quay lại Listing 7-1, giả sử chúng ta muốn gọi hàm `add_to_waitlist`. Điều này giống như hỏi: Đường dẫn của hàm `add_to_waitlist` là gì? Listing 7-3 chứa Listing 7-1 với một số module và hàm được lược bỏ.
 
-We’ll show two ways to call the `add_to_waitlist` function from a new function,
-`eat_at_restaurant`, defined in the crate root. These paths are correct, but
-there’s another problem remaining that will prevent this example from compiling
-as is. We’ll explain why in a bit.
+Chúng ta sẽ trình bày hai cách gọi hàm `add_to_waitlist` từ một hàm mới, `eat_at_restaurant`, được định nghĩa trong crate root. Các đường dẫn này đúng, nhưng còn một vấn đề khác sẽ ngăn ví dụ này biên dịch được
+như hiện tại. Chúng ta sẽ giải thích lý do ngay sau đây.
 
-The `eat_at_restaurant` function is part of our library crate’s public API, so
-we mark it with the `pub` keyword. In the [“Exposing Paths with the `pub`
-Keyword”][pub]<!-- ignore --> section, we’ll go into more detail about `pub`.
+Hàm `eat_at_restaurant` là một phần của API công khai của library crate chúng ta, nên chúng ta đánh dấu nó bằng từ khóa `pub`. Trong mục [“Phơi bày đường dẫn với từ khóa `pub`”][pub]<!-- ignore -->, chúng ta sẽ đi
+vào chi tiết hơn về `pub`.
 
-<Listing number="7-3" file-name="src/lib.rs" caption="Calling the `add_to_waitlist` function using absolute and relative paths">
+<Listing number="7-3" file-name="src/lib.rs" caption="Gọi hàm `add_to_waitlist` bằng đường dẫn tuyệt đối và tương đối">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-03/src/lib.rs}}
@@ -36,39 +26,21 @@ Keyword”][pub]<!-- ignore --> section, we’ll go into more detail about `pub`
 
 </Listing>
 
-The first time we call the `add_to_waitlist` function in `eat_at_restaurant`,
-we use an absolute path. The `add_to_waitlist` function is defined in the same
-crate as `eat_at_restaurant`, which means we can use the `crate` keyword to
-start an absolute path. We then include each of the successive modules until we
-make our way to `add_to_waitlist`. You can imagine a filesystem with the same
-structure: We’d specify the path `/front_of_house/hosting/add_to_waitlist` to
-run the `add_to_waitlist` program; using the `crate` name to start from the
-crate root is like using `/` to start from the filesystem root in your shell.
+Lần đầu tiên chúng ta gọi hàm `add_to_waitlist` trong `eat_at_restaurant`, chúng ta dùng đường dẫn tuyệt đối. Hàm `add_to_waitlist` được định nghĩa trong cùng crate với `eat_at_restaurant`, nghĩa là chúng ta có thể dùng
+từ khóa `crate` để bắt đầu một đường dẫn tuyệt đối. Sau đó chúng ta bao gồm từng module kế tiếp cho đến khi đến được `add_to_waitlist`. Bạn có thể hình dung một hệ thống file có cùng cấu trúc: chúng ta sẽ chỉ định
+đường dẫn `/front_of_house/hosting/add_to_waitlist` để chạy chương trình `add_to_waitlist`; dùng tên `crate` để bắt đầu từ crate root giống như dùng `/` để bắt đầu từ gốc hệ thống file trong shell của bạn.
 
-The second time we call `add_to_waitlist` in `eat_at_restaurant`, we use a
-relative path. The path starts with `front_of_house`, the name of the module
-defined at the same level of the module tree as `eat_at_restaurant`. Here the
-filesystem equivalent would be using the path
-`front_of_house/hosting/add_to_waitlist`. Starting with a module name means
-that the path is relative.
+Lần thứ hai chúng ta gọi `add_to_waitlist` trong `eat_at_restaurant`, chúng ta dùng đường dẫn tương đối. Đường dẫn bắt đầu bằng `front_of_house`, tên của module được định nghĩa ở cùng cấp của cây module với
+`eat_at_restaurant`. Ở đây tương đương trong hệ thống file sẽ là dùng đường dẫn `front_of_house/hosting/add_to_waitlist`. Bắt đầu bằng tên module nghĩa là đường dẫn là tương đối.
 
-Choosing whether to use a relative or absolute path is a decision you’ll make
-based on your project, and it depends on whether you’re more likely to move
-item definition code separately from or together with the code that uses the
-item. For example, if we moved the `front_of_house` module and the
-`eat_at_restaurant` function into a module named `customer_experience`, we’d
-need to update the absolute path to `add_to_waitlist`, but the relative path
-would still be valid. However, if we moved the `eat_at_restaurant` function
-separately into a module named `dining`, the absolute path to the
-`add_to_waitlist` call would stay the same, but the relative path would need to
-be updated. Our preference in general is to specify absolute paths because it’s
-more likely we’ll want to move code definitions and item calls independently of
-each other.
+Việc chọn dùng đường dẫn tương đối hay tuyệt đối là một quyết định bạn sẽ đưa ra dựa trên dự án của mình, và nó phụ thuộc vào việc bạn có nhiều khả năng di chuyển mã định nghĩa mục riêng biệt hay cùng với mã dùng mục
+đó. Ví dụ, nếu chúng ta chuyển module `front_of_house` và hàm `eat_at_restaurant` vào một module tên `customer_experience`, chúng ta sẽ cần cập nhật đường dẫn tuyệt đối đến `add_to_waitlist`, nhưng đường dẫn tương đối
+vẫn hợp lệ. Tuy nhiên, nếu chúng ta chuyển riêng hàm `eat_at_restaurant` vào một module tên `dining`, đường dẫn tuyệt đối trong lời gọi `add_to_waitlist` sẽ giữ nguyên, nhưng đường dẫn tương đối sẽ cần được cập nhật. Sở
+thích chung của chúng tôi là chỉ định đường dẫn tuyệt đối vì nhiều khả năng chúng ta sẽ muốn di chuyển các định nghĩa mã và các lời gọi mục độc lập với nhau.
 
-Let’s try to compile Listing 7-3 and find out why it won’t compile yet! The
-errors we get are shown in Listing 7-4.
+Hãy thử biên dịch Listing 7-3 và tìm hiểu vì sao nó chưa biên dịch được! Các lỗi chúng ta nhận được được trình bày trong Listing 7-4.
 
-<Listing number="7-4" caption="Compiler errors from building the code in Listing 7-3">
+<Listing number="7-4" caption="Lỗi trình biên dịch khi build mã trong Listing 7-3">
 
 ```console
 {{#include ../listings/ch07-managing-growing-projects/listing-07-03/output.txt}}
@@ -76,35 +48,23 @@ errors we get are shown in Listing 7-4.
 
 </Listing>
 
-The error messages say that module `hosting` is private. In other words, we
-have the correct paths for the `hosting` module and the `add_to_waitlist`
-function, but Rust won’t let us use them because it doesn’t have access to the
-private sections. In Rust, all items (functions, methods, structs, enums,
-modules, and constants) are private to parent modules by default. If you want
-to make an item like a function or struct private, you put it in a module.
+Các thông báo lỗi nói rằng module `hosting` là private. Nói cách khác, chúng ta có các đường dẫn đúng cho module `hosting` và hàm `add_to_waitlist`, nhưng Rust sẽ không cho chúng ta dùng chúng vì nó không có quyền truy cập
+vào các phần private. Trong Rust, mọi mục (hàm, phương thức, struct, enum, module và hằng số) mặc định là private đối với các module cha. Nếu bạn muốn làm một mục như hàm hoặc struct trở nên private, bạn đặt nó vào một
+module.
 
-Items in a parent module can’t use the private items inside child modules, but
-items in child modules can use the items in their ancestor modules. This is
-because child modules wrap and hide their implementation details, but the child
-modules can see the context in which they’re defined. To continue with our
-metaphor, think of the privacy rules as being like the back office of a
-restaurant: What goes on in there is private to restaurant customers, but
-office managers can see and do everything in the restaurant they operate.
+Các mục trong module cha không thể dùng các mục private bên trong module con, nhưng các mục trong module con có thể dùng các mục trong các module tổ tiên của chúng. Điều này là do module con bọc và ẩn chi tiết cài đặt
+của chúng, nhưng module con có thể thấy ngữ cảnh mà chúng được định nghĩa. Tiếp tục với phép ẩn dụ của chúng ta, hãy hình dung các quy tắc về tính riêng tư giống như văn phòng phía sau của một nhà hàng: những gì diễn ra
+trong đó là riêng tư đối với khách hàng của nhà hàng, nhưng các quản lý văn phòng có thể thấy và làm mọi thứ trong nhà hàng mà họ điều hành.
 
-Rust chose to have the module system function this way so that hiding inner
-implementation details is the default. That way, you know which parts of the
-inner code you can change without breaking the outer code. However, Rust does
-give you the option to expose inner parts of child modules’ code to outer
-ancestor modules by using the `pub` keyword to make an item public.
+Rust chọn cho hệ thống module hoạt động theo cách này để việc ẩn chi tiết cài đặt bên trong là mặc định. Nhờ vậy, bạn biết phần nào của mã bên trong có thể thay đổi mà không làm hỏng mã bên ngoài. Tuy nhiên, Rust cho bạn
+tùy chọn phơi bày các phần bên trong của mã module con cho các module tổ tiên bên ngoài bằng cách dùng từ khóa `pub` để làm một mục trở nên public.
 
-### Exposing Paths with the `pub` Keyword
+### Phơi bày đường dẫn với từ khóa `pub`
 
-Let’s return to the error in Listing 7-4 that told us the `hosting` module is
-private. We want the `eat_at_restaurant` function in the parent module to have
-access to the `add_to_waitlist` function in the child module, so we mark the
-`hosting` module with the `pub` keyword, as shown in Listing 7-5.
+Hãy quay lại lỗi trong Listing 7-4 cho chúng ta biết module `hosting` là private. Chúng ta muốn hàm `eat_at_restaurant` trong module cha có quyền truy cập vào hàm `add_to_waitlist` trong module con, nên chúng ta đánh dấu
+module `hosting` bằng từ khóa `pub`, như trong Listing 7-5.
 
-<Listing number="7-5" file-name="src/lib.rs" caption="Declaring the `hosting` module as `pub` to use it from `eat_at_restaurant`">
+<Listing number="7-5" file-name="src/lib.rs" caption="Khai báo module `hosting` là `pub` để dùng nó từ `eat_at_restaurant`">
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-05/src/lib.rs:here}}
@@ -112,10 +72,9 @@ access to the `add_to_waitlist` function in the child module, so we mark the
 
 </Listing>
 
-Unfortunately, the code in Listing 7-5 still results in compiler errors, as
-shown in Listing 7-6.
+Đáng tiếc, mã trong Listing 7-5 vẫn gây ra lỗi trình biên dịch, như trong Listing 7-6.
 
-<Listing number="7-6" caption="Compiler errors from building the code in Listing 7-5">
+<Listing number="7-6" caption="Lỗi trình biên dịch khi build mã trong Listing 7-5">
 
 ```console
 {{#include ../listings/ch07-managing-growing-projects/listing-07-05/output.txt}}
@@ -123,23 +82,15 @@ shown in Listing 7-6.
 
 </Listing>
 
-What happened? Adding the `pub` keyword in front of `mod hosting` makes the
-module public. With this change, if we can access `front_of_house`, we can
-access `hosting`. But the _contents_ of `hosting` are still private; making the
-module public doesn’t make its contents public. The `pub` keyword on a module
-only lets code in its ancestor modules refer to it, not access its inner code.
-Because modules are containers, there’s not much we can do by only making the
-module public; we need to go further and choose to make one or more of the
-items within the module public as well.
+Chuyện gì đã xảy ra? Thêm từ khóa `pub` trước `mod hosting` làm module trở nên public. Với thay đổi này, nếu chúng ta có thể truy cập `front_of_house`, chúng ta có thể truy cập `hosting`. Nhưng _nội dung_ của `hosting`
+vẫn là private; làm module public không làm nội dung của nó public. Từ khóa `pub` trên một module chỉ cho phép mã trong các module tổ tiên của nó tham chiếu đến nó, không phải truy cập mã bên trong nó. Vì module là các
+vật chứa, chúng ta không thể làm được nhiều nếu chỉ làm module public; chúng ta cần đi xa hơn và chọn làm một hoặc nhiều mục trong module cũng trở nên public.
 
-The errors in Listing 7-6 say that the `add_to_waitlist` function is private.
-The privacy rules apply to structs, enums, functions, and methods as well as
-modules.
+Các lỗi trong Listing 7-6 nói rằng hàm `add_to_waitlist` là private. Các quy tắc về tính riêng tư áp dụng cho struct, enum, hàm và phương thức cũng như module.
 
-Let’s also make the `add_to_waitlist` function public by adding the `pub`
-keyword before its definition, as in Listing 7-7.
+Hãy làm hàm `add_to_waitlist` cũng public bằng cách thêm từ khóa `pub` trước định nghĩa của nó, như trong Listing 7-7.
 
-<Listing number="7-7" file-name="src/lib.rs" caption="Adding the `pub` keyword to `mod hosting` and `fn add_to_waitlist` lets us call the function from `eat_at_restaurant`.">
+<Listing number="7-7" file-name="src/lib.rs" caption="Thêm từ khóa `pub` vào `mod hosting` và `fn add_to_waitlist` cho phép chúng ta gọi hàm từ `eat_at_restaurant`.">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-07/src/lib.rs:here}}
@@ -147,73 +98,42 @@ keyword before its definition, as in Listing 7-7.
 
 </Listing>
 
-Now the code will compile! To see why adding the `pub` keyword lets us use
-these paths in `eat_at_restaurant` with respect to the privacy rules, let’s
-look at the absolute and the relative paths.
+Bây giờ mã sẽ biên dịch được! Để thấy vì sao thêm từ khóa `pub` cho phép chúng ta dùng các đường dẫn này trong `eat_at_restaurant` theo các quy tắc về tính riêng tư, hãy xem đường dẫn tuyệt đối và tương đối.
 
-In the absolute path, we start with `crate`, the root of our crate’s module
-tree. The `front_of_house` module is defined in the crate root. While
-`front_of_house` isn’t public, because the `eat_at_restaurant` function is
-defined in the same module as `front_of_house` (that is, `eat_at_restaurant`
-and `front_of_house` are siblings), we can refer to `front_of_house` from
-`eat_at_restaurant`. Next is the `hosting` module marked with `pub`. We can
-access the parent module of `hosting`, so we can access `hosting`. Finally, the
-`add_to_waitlist` function is marked with `pub`, and we can access its parent
-module, so this function call works!
+Trong đường dẫn tuyệt đối, chúng ta bắt đầu bằng `crate`, gốc của cây module của crate. Module `front_of_house` được định nghĩa trong crate root. Dù `front_of_house` không public, vì hàm `eat_at_restaurant` được định
+nghĩa trong cùng module với `front_of_house` (tức là `eat_at_restaurant` và `front_of_house` là anh em), chúng ta có thể tham chiếu đến `front_of_house` từ `eat_at_restaurant`. Tiếp theo là module `hosting` được đánh dấu
+`pub`. Chúng ta có thể truy cập module cha của `hosting`, nên chúng ta có thể truy cập `hosting`. Cuối cùng, hàm `add_to_waitlist` được đánh dấu `pub`, và chúng ta có thể truy cập module cha của nó, nên lời gọi hàm này hoạt
+động!
 
-In the relative path, the logic is the same as the absolute path except for the
-first step: Rather than starting from the crate root, the path starts from
-`front_of_house`. The `front_of_house` module is defined within the same module
-as `eat_at_restaurant`, so the relative path starting from the module in which
-`eat_at_restaurant` is defined works. Then, because `hosting` and
-`add_to_waitlist` are marked with `pub`, the rest of the path works, and this
-function call is valid!
+Trong đường dẫn tương đối, logic giống như đường dẫn tuyệt đối ngoại trừ bước đầu tiên: thay vì bắt đầu từ crate root, đường dẫn bắt đầu từ `front_of_house`. Module `front_of_house` được định nghĩa trong cùng module với
+`eat_at_restaurant`, nên đường dẫn tương đối bắt đầu từ module nơi `eat_at_restaurant` được định nghĩa hoạt động được. Sau đó, vì `hosting` và `add_to_waitlist` được đánh dấu `pub`, phần còn lại của đường dẫn hoạt động,
+và lời gọi hàm này hợp lệ!
 
-If you plan to share your library crate so that other projects can use your
-code, your public API is your contract with users of your crate that determines
-how they can interact with your code. There are many considerations around
-managing changes to your public API to make it easier for people to depend on
-your crate. These considerations are beyond the scope of this book; if you’re
-interested in this topic, see [the Rust API Guidelines][api-guidelines].
+Nếu bạn định chia sẻ library crate của mình để các dự án khác có thể dùng mã của bạn, API công khai của bạn là hợp đồng giữa bạn với người dùng crate của bạn, xác định cách họ có thể tương tác với mã của bạn. Có nhiều cân
+nhắc về việc quản lý các thay đổi đối với API công khai của bạn để giúp mọi người dễ phụ thuộc vào crate của bạn hơn. Những cân nhắc này nằm ngoài phạm vi của cuốn sách này; nếu bạn quan tâm đến chủ đề này, hãy xem [Rust API
+Guidelines][api-guidelines].
 
-> #### Best Practices for Packages with a Binary and a Library
+> #### Thực hành tốt nhất cho các Package có cả Binary và Library
 >
-> We mentioned that a package can contain both a _src/main.rs_ binary crate
-> root as well as a _src/lib.rs_ library crate root, and both crates will have
-> the package name by default. Typically, packages with this pattern of
-> containing both a library and a binary crate will have just enough code in the
-> binary crate to start an executable that calls code defined in the library
-> crate. This lets other projects benefit from the most functionality that the
-> package provides because the library crate’s code can be shared.
+> Chúng ta đã đề cập rằng một package có thể chứa cả binary crate root _src/main.rs_ lẫn library crate root _src/lib.rs_, và cả hai crate sẽ mặc định có tên package. Thông thường, các package theo mẫu này chứa cả
+> library lẫn binary crate sẽ chỉ có vừa đủ mã trong binary crate để khởi động một file thực thi gọi mã được định nghĩa trong library crate. Điều này cho phép các dự án khác hưởng lợi từ nhiều chức năng nhất mà package
+> cung cấp vì mã của library crate có thể được chia sẻ.
 >
-> The module tree should be defined in _src/lib.rs_. Then, any public items can
-> be used in the binary crate by starting paths with the name of the package.
-> The binary crate becomes a user of the library crate just like a completely
-> external crate would use the library crate: It can only use the public API.
-> This helps you design a good API; not only are you the author, but you’re
-> also a client!
+> Cây module nên được định nghĩa trong _src/lib.rs_. Sau đó, bất kỳ mục public nào cũng có thể được dùng trong binary crate bằng cách bắt đầu đường dẫn bằng tên package. Binary crate trở thành người dùng của library crate
+> giống như một crate hoàn toàn bên ngoài sẽ dùng library crate: nó chỉ có thể dùng API công khai. Điều này giúp bạn thiết kế một API tốt; bạn không chỉ là tác giả mà còn là một client!
 >
-> In [Chapter 12][ch12]<!-- ignore -->, we’ll demonstrate this organizational
-> practice with a command line program that will contain both a binary crate
-> and a library crate.
+> Trong [Chương 12][ch12]<!-- ignore -->, chúng ta sẽ minh họa cách thực hành tổ chức này với một chương trình dòng lệnh chứa cả binary crate và library crate.
 
-### Starting Relative Paths with `super`
+### Bắt đầu đường dẫn tương đối bằng `super`
 
-We can construct relative paths that begin in the parent module, rather than
-the current module or the crate root, by using `super` at the start of the
-path. This is like starting a filesystem path with the `..` syntax that means
-to go to the parent directory. Using `super` allows us to reference an item
-that we know is in the parent module, which can make rearranging the module
-tree easier when the module is closely related to the parent but the parent
-might be moved elsewhere in the module tree someday.
+Chúng ta có thể xây dựng các đường dẫn tương đối bắt đầu ở module cha, thay vì module hiện tại hay crate root, bằng cách dùng `super` ở đầu đường dẫn. Điều này giống như bắt đầu một đường dẫn hệ thống file bằng cú pháp `..`
+có nghĩa là đi đến thư mục cha. Dùng `super` cho phép chúng ta tham chiếu đến một mục mà chúng ta biết nằm trong module cha, điều này có thể giúp việc sắp xếp lại cây module dễ hơn khi module có liên hệ chặt chẽ với module cha
+nhưng module cha có thể một ngày nào đó được chuyển đến nơi khác trong cây module.
 
-Consider the code in Listing 7-8 that models the situation in which a chef
-fixes an incorrect order and personally brings it out to the customer. The
-function `fix_incorrect_order` defined in the `back_of_house` module calls the
-function `deliver_order` defined in the parent module by specifying the path to
-`deliver_order`, starting with `super`.
+Hãy xét mã trong Listing 7-8 mô hình hóa tình huống một đầu bếp sửa một đơn hàng sai và đích thân mang nó ra cho khách. Hàm `fix_incorrect_order` được định nghĩa trong module `back_of_house` gọi hàm `deliver_order` được định
+nghĩa trong module cha bằng cách chỉ định đường dẫn đến `deliver_order`, bắt đầu bằng `super`.
 
-<Listing number="7-8" file-name="src/lib.rs" caption="Calling a function using a relative path starting with `super`">
+<Listing number="7-8" file-name="src/lib.rs" caption="Gọi một hàm bằng đường dẫn tương đối bắt đầu bằng `super`">
 
 ```rust,noplayground,test_harness
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-08/src/lib.rs}}
@@ -221,29 +141,18 @@ function `deliver_order` defined in the parent module by specifying the path to
 
 </Listing>
 
-The `fix_incorrect_order` function is in the `back_of_house` module, so we can
-use `super` to go to the parent module of `back_of_house`, which in this case
-is `crate`, the root. From there, we look for `deliver_order` and find it.
-Success! We think the `back_of_house` module and the `deliver_order` function
-are likely to stay in the same relationship to each other and get moved
-together should we decide to reorganize the crate’s module tree. Therefore, we
-used `super` so that we’ll have fewer places to update code in the future if
-this code gets moved to a different module.
+Hàm `fix_incorrect_order` nằm trong module `back_of_house`, nên chúng ta có thể dùng `super` để đi đến module cha của `back_of_house`, trong trường hợp này là `crate`, gốc. Từ đó, chúng ta tìm `deliver_order` và thấy nó.
+Thành công! Chúng ta nghĩ module `back_of_house` và hàm `deliver_order` nhiều khả năng sẽ giữ nguyên mối quan hệ với nhau và được di chuyển cùng nhau nếu chúng ta quyết định tổ chức lại cây module của crate. Do đó, chúng ta
+dùng `super` để sẽ có ít nơi cần cập nhật mã hơn trong tương lai nếu mã này được chuyển sang một module khác.
 
-### Making Structs and Enums Public
+### Làm struct và enum trở nên public
 
-We can also use `pub` to designate structs and enums as public, but there are a
-few extra details to the usage of `pub` with structs and enums. If we use `pub`
-before a struct definition, we make the struct public, but the struct’s fields
-will still be private. We can make each field public or not on a case-by-case
-basis. In Listing 7-9, we’ve defined a public `back_of_house::Breakfast` struct
-with a public `toast` field but a private `seasonal_fruit` field. This models
-the case in a restaurant where the customer can pick the type of bread that
-comes with a meal, but the chef decides which fruit accompanies the meal based
-on what’s in season and in stock. The available fruit changes quickly, so
-customers can’t choose the fruit or even see which fruit they’ll get.
+Chúng ta cũng có thể dùng `pub` để chỉ định struct và enum là public, nhưng có một vài chi tiết bổ sung khi dùng `pub` với struct và enum. Nếu chúng ta dùng `pub` trước định nghĩa struct, chúng ta làm struct public, nhưng các
+trường của struct vẫn là private. Chúng ta có thể làm từng trường public hay không theo từng trường hợp. Trong Listing 7-9, chúng ta đã định nghĩa một struct public `back_of_house::Breakfast` với một trường public `toast` nhưng
+một trường private `seasonal_fruit`. Điều này mô hình hóa trường hợp trong nhà hàng nơi khách hàng có thể chọn loại bánh mì đi kèm bữa ăn, nhưng đầu bếp quyết định loại trái cây nào đi kèm bữa ăn dựa trên những gì đang vào
+mùa và còn trong kho. Trái cây có sẵn thay đổi nhanh chóng, nên khách hàng không thể chọn trái cây hoặc thậm chí thấy mình sẽ nhận được trái cây nào.
 
-<Listing number="7-9" file-name="src/lib.rs" caption="A struct with some public fields and some private fields">
+<Listing number="7-9" file-name="src/lib.rs" caption="Một struct với một số trường public và một số trường private">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-09/src/lib.rs}}
@@ -251,23 +160,15 @@ customers can’t choose the fruit or even see which fruit they’ll get.
 
 </Listing>
 
-Because the `toast` field in the `back_of_house::Breakfast` struct is public,
-in `eat_at_restaurant` we can write and read to the `toast` field using dot
-notation. Notice that we can’t use the `seasonal_fruit` field in
-`eat_at_restaurant`, because `seasonal_fruit` is private. Try uncommenting the
-line modifying the `seasonal_fruit` field value to see what error you get!
+Vì trường `toast` trong struct `back_of_house::Breakfast` là public, trong `eat_at_restaurant` chúng ta có thể ghi và đọc trường `toast` bằng ký hiệu dấu chấm. Lưu ý rằng chúng ta không thể dùng trường `seasonal_fruit` trong
+`eat_at_restaurant`, vì `seasonal_fruit` là private. Hãy thử bỏ chú thích dòng sửa giá trị trường `seasonal_fruit` để xem bạn nhận được lỗi gì!
 
-Also, note that because `back_of_house::Breakfast` has a private field, the
-struct needs to provide a public associated function that constructs an
-instance of `Breakfast` (we’ve named it `summer` here). If `Breakfast` didn’t
-have such a function, we couldn’t create an instance of `Breakfast` in
-`eat_at_restaurant`, because we couldn’t set the value of the private
-`seasonal_fruit` field in `eat_at_restaurant`.
+Ngoài ra, lưu ý rằng vì `back_of_house::Breakfast` có một trường private, struct cần cung cấp một hàm liên kết public xây dựng một instance của `Breakfast` (chúng ta đặt tên là `summer` ở đây). Nếu `Breakfast` không có hàm
+như vậy, chúng ta sẽ không thể tạo một instance của `Breakfast` trong `eat_at_restaurant`, vì chúng ta không thể đặt giá trị của trường private `seasonal_fruit` trong `eat_at_restaurant`.
 
-In contrast, if we make an enum public, all of its variants are then public. We
-only need the `pub` before the `enum` keyword, as shown in Listing 7-10.
+Ngược lại, nếu chúng ta làm một enum public, tất cả các variant của nó sẽ public. Chúng ta chỉ cần `pub` trước từ khóa `enum`, như trong Listing 7-10.
 
-<Listing number="7-10" file-name="src/lib.rs" caption="Designating an enum as public makes all its variants public.">
+<Listing number="7-10" file-name="src/lib.rs" caption="Chỉ định một enum là public làm tất cả các variant của nó public.">
 
 ```rust,noplayground
 {{#rustdoc_include ../listings/ch07-managing-growing-projects/listing-07-10/src/lib.rs}}
@@ -275,18 +176,12 @@ only need the `pub` before the `enum` keyword, as shown in Listing 7-10.
 
 </Listing>
 
-Because we made the `Appetizer` enum public, we can use the `Soup` and `Salad`
-variants in `eat_at_restaurant`.
+Vì chúng ta đã làm enum `Appetizer` public, chúng ta có thể dùng các variant `Soup` và `Salad` trong `eat_at_restaurant`.
 
-Enums aren’t very useful unless their variants are public; it would be annoying
-to have to annotate all enum variants with `pub` in every case, so the default
-for enum variants is to be public. Structs are often useful without their
-fields being public, so struct fields follow the general rule of everything
-being private by default unless annotated with `pub`.
+Enum không hữu ích lắm trừ khi các variant của chúng là public; sẽ phiền phức nếu phải chú thích tất cả các variant enum bằng `pub` trong mọi trường hợp, nên mặc định cho variant enum là public. Struct thường hữu ích mà không
+cần các trường của chúng public, nên các trường struct tuân theo quy tắc chung là mọi thứ mặc định là private trừ khi được chú thích bằng `pub`.
 
-There’s one more situation involving `pub` that we haven’t covered, and that is
-our last module system feature: the `use` keyword. We’ll cover `use` by itself
-first, and then we’ll show how to combine `pub` and `use`.
+Còn một tình huống nữa liên quan đến `pub` mà chúng ta chưa đề cập, đó là tính năng cuối cùng của hệ thống module: từ khóa `use`. Chúng ta sẽ đề cập `use` riêng trước, rồi sau đó chúng ta sẽ cho thấy cách kết hợp `pub` và `use`.
 
 [pub]: ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html#exposing-paths-with-the-pub-keyword
 [api-guidelines]: https://rust-lang.github.io/api-guidelines/

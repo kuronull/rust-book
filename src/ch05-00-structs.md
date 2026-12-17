@@ -1,14 +1,11 @@
-# Using Structs to Structure Related Data
+# Dùng struct để cấu trúc dữ liệu liên quan
 
-A _struct_, or _structure_, is a custom data type that lets you package
-together and name multiple related values that make up a meaningful group. If
-you’re familiar with an object-oriented language, a struct is like an object’s
-data attributes. In this chapter, we’ll compare and contrast tuples with
-structs to build on what you already know and demonstrate when structs are a
-better way to group data.
+Một _struct_, hay _structure_, là một kiểu dữ liệu tùy chỉnh cho phép bạn đóng gói và đặt tên cho nhiều giá trị liên
+quan tạo thành một nhóm có ý nghĩa. Nếu bạn quen thuộc với một ngôn ngữ hướng đối tượng, struct giống như các thuộc
+tính dữ liệu của một đối tượng. Trong chương này, chúng ta sẽ so sánh và đối chiếu tuple với struct để xây dựng trên
+những gì bạn đã biết và chứng minh khi nào struct là cách tốt hơn để nhóm dữ liệu.
 
-We’ll demonstrate how to define and instantiate structs. We’ll discuss how to
-define associated functions, especially the kind of associated functions called
-_methods_, to specify behavior associated with a struct type. Structs and enums
-(discussed in Chapter 6) are the building blocks for creating new types in your
-program’s domain to take full advantage of Rust’s compile-time type checking.
+Chúng ta sẽ trình bày cách định nghĩa và khởi tạo struct. Chúng ta sẽ thảo luận cách định nghĩa các hàm liên kết
+(associated function), đặc biệt là loại hàm liên kết gọi là _phương thức (method)_, để chỉ định hành vi gắn với một kiểu
+struct. Struct và enum (được thảo luận ở Chương 6) là các khối xây dựng để tạo các kiểu mới trong miền của chương trình
+của bạn nhằm tận dụng đầy đủ khả năng kiểm tra kiểu lúc biên dịch của Rust.

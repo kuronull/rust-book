@@ -1,23 +1,23 @@
-# The Rust Programming Language
+# Ngôn ngữ lập trình Rust
 
-_by Steve Klabnik, Carol Nichols, and Chris Krycho, with contributions from the
-Rust Community_
+_của Steve Klabnik, Carol Nichols và Chris Krycho, cùng với sự đóng góp của
+cộng đồng Rust_
 
-This version of the text assumes you’re using Rust 1.99.1 (released 2026-10-15)
-or later with `edition = "2024"` in the *Cargo.toml* file of all projects to
-configure them to use Rust 2024 Edition idioms. See the [“Installation” section
-of Chapter 1][install]<!-- ignore --> for instructions on installing or
-updating Rust, and see [Appendix E][appendix-e]<!-- ignore --> for information
-on editions.
+Phiên bản này của cuốn sách giả định rằng bạn đang dùng Rust 1.99.1 (phát hành
+ngày 15-10-2026) trở lên, với `edition = "2024"` trong file *Cargo.toml* của
+mọi dự án để cấu hình chúng dùng các cách viết đặc trưng của Rust 2024 Edition.
+Xem [mục “Cài đặt” của Chương 1][install]<!-- ignore --> để biết cách cài đặt
+hoặc cập nhật Rust, và xem [Phụ lục E][appendix-e]<!-- ignore --> để biết thông
+tin về các edition.
 
-The HTML format is available online at
+Bản HTML có sẵn trực tuyến tại
 [https://doc.rust-lang.org/stable/book/](https://doc.rust-lang.org/stable/book/)
-and offline with installations of Rust made with `rustup`; run `rustup doc
---book` to open.
+và ngoại tuyến trong các bản cài Rust thực hiện bằng `rustup`; chạy `rustup doc
+--book` để mở.
 
-Several community [translations] are also available.
+Cũng có nhiều [bản dịch][translations] do cộng đồng thực hiện.
 
-This text is available in [paperback and ebook format from No Starch
+Cuốn sách này có bán dưới dạng [sách giấy và ebook của No Starch
 Press][nsprust].
 
 [install]: ch01-01-installation.html
@@ -25,6 +25,6 @@ Press][nsprust].
 [nsprust]: https://nostarch.com/rust-programming-language-3rd-edition
 [translations]: appendix-06-translation.html
 
-> **🚨 Want a more interactive learning experience? Try out a different version
-> of the Rust Book, featuring: quizzes, highlighting, visualizations, and
-> more**: <https://rust-book.cs.brown.edu>
+> **🚨 Bạn muốn một trải nghiệm học tương tác hơn? Hãy thử một phiên bản khác
+> của Rust Book, có thêm: câu hỏi trắc nghiệm, đánh dấu nổi bật, hình ảnh minh
+> họa trực quan, và nhiều hơn nữa**: <https://rust-book.cs.brown.edu>

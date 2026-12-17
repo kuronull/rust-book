@@ -1,31 +1,31 @@
 ## Hello, World!
 
-Now that you’ve installed Rust, it’s time to write your first Rust program.
-It’s traditional when learning a new language to write a little program that
-prints the text `Hello, world!` to the screen, so we’ll do the same here!
+Giờ bạn đã cài đặt Rust, đã đến lúc viết chương trình Rust đầu tiên. Khi học một
+ngôn ngữ mới, theo truyền thống ta sẽ viết một chương trình nhỏ in dòng chữ
+`Hello, world!` ra màn hình, vì vậy chúng ta cũng sẽ làm như thế ở đây!
 
-> Note: This book assumes basic familiarity with the command line. Rust makes
-> no specific demands about your editing or tooling or where your code lives, so
-> if you prefer to use an IDE instead of the command line, feel free to use your
-> favorite IDE. Many IDEs now have some degree of Rust support; check the IDE’s
-> documentation for details. The Rust team has been focusing on enabling great
-> IDE support via `rust-analyzer`. See [Appendix D][devtools]<!-- ignore -->
-> for more details.
+> Lưu ý: Cuốn sách này giả định bạn đã quen thuộc ở mức cơ bản với dòng lệnh.
+> Rust không đặt ra yêu cầu cụ thể nào về cách bạn soạn thảo, công cụ bạn dùng
+> hay nơi bạn đặt mã, vì vậy nếu bạn thích dùng IDE thay vì dòng lệnh, cứ thoải
+> mái dùng IDE yêu thích của mình. Hiện nay nhiều IDE đã hỗ trợ Rust ở một mức
+> độ nào đó; hãy xem tài liệu của IDE để biết chi tiết. Nhóm Rust đã tập trung
+> vào việc cung cấp hỗ trợ IDE tuyệt vời thông qua `rust-analyzer`. Xem [Phụ lục
+> D][devtools]<!-- ignore --> để biết thêm chi tiết.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="creating-a-project-directory"></a>
 
-### Project Directory Setup
+### Thiết lập thư mục dự án
 
-You’ll start by making a directory to store your Rust code. It doesn’t matter
-to Rust where your code lives, but for the exercises and projects in this book,
-we suggest making a _projects_ directory in your home directory and keeping all
-your projects there.
+Bạn sẽ bắt đầu bằng việc tạo một thư mục để lưu mã Rust của mình. Đối với Rust,
+mã của bạn nằm ở đâu không quan trọng, nhưng với các bài tập và dự án trong cuốn
+sách này, chúng tôi gợi ý tạo một thư mục _projects_ trong thư mục home của bạn
+và giữ tất cả các dự án ở đó.
 
-Open a terminal and enter the following commands to make a _projects_ directory
-and a directory for the “Hello, world!” project within the _projects_ directory.
+Hãy mở terminal và nhập các lệnh sau để tạo thư mục _projects_ và một thư mục
+cho dự án “Hello, world!” bên trong thư mục _projects_.
 
-For Linux, macOS, and PowerShell on Windows, enter this:
+Với Linux, macOS và PowerShell trên Windows, hãy nhập:
 
 ```console
 $ mkdir ~/projects
@@ -34,7 +34,7 @@ $ mkdir hello_world
 $ cd hello_world
 ```
 
-For Windows CMD, enter this:
+Với CMD trên Windows, hãy nhập:
 
 ```cmd
 > mkdir "%USERPROFILE%\projects"
@@ -46,16 +46,16 @@ For Windows CMD, enter this:
 <!-- Old headings. Do not remove or links may break. -->
 <a id="writing-and-running-a-rust-program"></a>
 
-### Rust Program Basics
+### Kiến thức cơ bản về chương trình Rust
 
-Next, make a new source file and call it _main.rs_. Rust files always end with
-the _.rs_ extension. If you’re using more than one word in your filename, the
-convention is to use an underscore to separate them. For example, use
-_hello_world.rs_ rather than _helloworld.rs_.
+Tiếp theo, hãy tạo một file mã nguồn mới và đặt tên là _main.rs_. File Rust luôn
+kết thúc bằng phần mở rộng _.rs_. Nếu tên file có nhiều hơn một từ, quy ước là
+dùng dấu gạch dưới để ngăn cách chúng. Ví dụ, hãy dùng _hello_world.rs_ thay vì
+_helloworld.rs_.
 
-Now open the _main.rs_ file you just created and enter the code in Listing 1-1.
+Bây giờ hãy mở file _main.rs_ bạn vừa tạo và nhập đoạn mã trong Listing 1-1.
 
-<Listing number="1-1" file-name="main.rs" caption="A program that prints `Hello, world!`">
+<Listing number="1-1" file-name="main.rs" caption="Một chương trình in ra `Hello, world!`">
 
 ```rust
 fn main() {
@@ -65,9 +65,8 @@ fn main() {
 
 </Listing>
 
-Save the file and go back to your terminal window in the
-_~/projects/hello_world_ directory. On Linux or macOS, enter the following
-commands to compile and run the file:
+Lưu file và quay lại cửa sổ terminal, ở thư mục _~/projects/hello_world_. Trên
+Linux hoặc macOS, hãy nhập các lệnh sau để biên dịch và chạy file:
 
 ```console
 $ rustc main.rs
@@ -75,7 +74,7 @@ $ ./main
 Hello, world!
 ```
 
-On Windows, enter the command `.\main` instead of `./main`:
+Trên Windows, hãy nhập lệnh `.\main` thay vì `./main`:
 
 ```powershell
 > rustc main.rs
@@ -83,22 +82,23 @@ On Windows, enter the command `.\main` instead of `./main`:
 Hello, world!
 ```
 
-Regardless of your operating system, the string `Hello, world!` should print to
-the terminal. If you don’t see this output, refer back to the
-[“Troubleshooting”][troubleshooting]<!-- ignore --> part of the Installation
-section for ways to get help.
+Bất kể hệ điều hành nào, chuỗi `Hello, world!` sẽ được in ra terminal. Nếu bạn
+không thấy kết quả này, hãy xem lại phần
+[“Khắc phục sự cố”][troubleshooting]<!-- ignore --> trong mục Cài đặt để biết
+cách nhờ trợ giúp.
 
-If `Hello, world!` did print, congratulations! You’ve officially written a Rust
-program. That makes you a Rust programmer—welcome!
+Nếu `Hello, world!` đã được in ra, xin chúc mừng! Bạn đã chính thức viết một
+chương trình Rust. Điều đó khiến bạn trở thành một lập trình viên Rust—chào
+mừng bạn!
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="anatomy-of-a-rust-program"></a>
 
-### The Anatomy of a Rust Program
+### Cấu trúc của một chương trình Rust
 
-Let’s review this “Hello, world!” program in detail. Here’s the first piece of
-the puzzle:
+Hãy xem xét chi tiết chương trình “Hello, world!” này. Đây là mảnh ghép đầu
+tiên:
 
 ```rust
 fn main() {
@@ -106,75 +106,73 @@ fn main() {
 }
 ```
 
-These lines define a function named `main`. The `main` function is special: It
-is always the first code that runs in every executable Rust program. Here, the
-first line declares a function named `main` that has no parameters and returns
-nothing. If there were parameters, they would go inside the parentheses (`()`).
+Những dòng này định nghĩa một hàm có tên `main`. Hàm `main` rất đặc biệt: nó
+luôn là đoạn mã đầu tiên chạy trong mọi chương trình Rust thực thi được. Ở đây,
+dòng đầu tiên khai báo một hàm tên `main`, không có tham số và không trả về gì
+cả. Nếu có tham số, chúng sẽ nằm bên trong cặp dấu ngoặc đơn (`()`).
 
-The function body is wrapped in `{}`. Rust requires curly brackets around all
-function bodies. It’s good style to place the opening curly bracket on the same
-line as the function declaration, adding one space in between.
+Thân hàm được bao trong `{}`. Rust yêu cầu có dấu ngoặc nhọn bao quanh mọi thân
+hàm. Phong cách tốt là đặt dấu ngoặc nhọn mở trên cùng dòng với phần khai báo
+hàm, cách nhau một dấu cách.
 
-> Note: If you want to stick to a standard style across Rust projects, you can
-> use an automatic formatter tool called `rustfmt` to format your code in a
-> particular style (more on `rustfmt` in
-> [Appendix D][devtools]<!-- ignore -->). The Rust team has included this tool
-> with the standard Rust distribution, as `rustc` is, so it should already be
-> installed on your computer!
+> Lưu ý: Nếu bạn muốn bám theo một phong cách chuẩn trên các dự án Rust, bạn có
+> thể dùng công cụ định dạng tự động tên `rustfmt` để định dạng mã theo một
+> phong cách cụ thể (xem thêm về `rustfmt` trong
+> [Phụ lục D][devtools]<!-- ignore -->). Nhóm Rust đã đưa công cụ này vào bản
+> phân phối Rust chuẩn, giống như `rustc`, nên nó hẳn đã được cài sẵn trên máy
+> của bạn!
 
-The body of the `main` function holds the following code:
+Thân của hàm `main` chứa đoạn mã sau:
 
 ```rust
 println!("Hello, world!");
 ```
 
-This line does all the work in this little program: It prints text to the
-screen. There are three important details to notice here.
+Dòng này làm toàn bộ công việc trong chương trình nhỏ này: nó in văn bản ra màn
+hình. Có ba chi tiết quan trọng cần lưu ý ở đây.
 
-First, `println!` calls a Rust macro. If it had called a function instead, it
-would be entered as `println` (without the `!`). Rust macros are a way to write
-code that generates code to extend Rust syntax, and we’ll discuss them in more
-detail in [Chapter 20][ch20-macros]<!-- ignore -->. For now, you just need to
-know that using a `!` means that you’re calling a macro instead of a normal
-function and that macros don’t always follow the same rules as functions.
+Thứ nhất, `println!` gọi một macro của Rust. Nếu nó gọi một hàm, nó sẽ được viết
+là `println` (không có `!`). Macro của Rust là một cách viết mã sinh ra mã để mở
+rộng cú pháp Rust, và chúng ta sẽ bàn chi tiết hơn về chúng ở [Chương
+20][ch20-macros]<!-- ignore -->. Hiện giờ, bạn chỉ cần biết rằng dấu `!` nghĩa
+là bạn đang gọi một macro thay vì một hàm thông thường, và macro không phải lúc
+nào cũng tuân theo các quy tắc giống như hàm.
 
-Second, you see the `"Hello, world!"` string. We pass this string as an argument
-to `println!`, and the string is printed to the screen.
+Thứ hai, bạn thấy chuỗi `"Hello, world!"`. Chúng ta truyền chuỗi này làm đối số
+cho `println!`, và chuỗi được in ra màn hình.
 
-Third, we end the line with a semicolon (`;`), which indicates that this
-expression is over, and the next one is ready to begin. Most lines of Rust code
-end with a semicolon.
+Thứ ba, chúng ta kết thúc dòng bằng dấu chấm phẩy (`;`), cho biết biểu thức này
+đã xong và biểu thức tiếp theo sẵn sàng bắt đầu. Hầu hết các dòng mã Rust kết
+thúc bằng dấu chấm phẩy.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="compiling-and-running-are-separate-steps"></a>
 
-### Compilation and Execution
+### Biên dịch và thực thi
 
-You’ve just run a newly created program, so let’s examine each step in the
-process.
+Bạn vừa chạy một chương trình mới tạo, vậy hãy xem xét từng bước trong quá
+trình đó.
 
-Before running a Rust program, you must compile it using the Rust compiler by
-entering the `rustc` command and passing it the name of your source file, like
-this:
+Trước khi chạy một chương trình Rust, bạn phải biên dịch nó bằng trình biên dịch
+Rust, bằng cách nhập lệnh `rustc` và truyền cho nó tên file mã nguồn, như sau:
 
 ```console
 $ rustc main.rs
 ```
 
-If you have a C or C++ background, you’ll notice that this is similar to `gcc`
-or `clang`. After compiling successfully, Rust outputs a binary executable.
+Nếu bạn có nền tảng C hoặc C++, bạn sẽ nhận thấy điều này tương tự `gcc` hoặc
+`clang`. Sau khi biên dịch thành công, Rust xuất ra một file nhị phân thực thi.
 
-On Linux, macOS, and PowerShell on Windows, you can see the executable by
-entering the `ls` command in your shell:
+Trên Linux, macOS và PowerShell trên Windows, bạn có thể thấy file thực thi bằng
+cách nhập lệnh `ls` trong shell:
 
 ```console
 $ ls
 main  main.rs
 ```
 
-On Linux and macOS, you’ll see two files. With PowerShell on Windows, you’ll
-see the same three files that you would see using CMD. With CMD on Windows, you
-would enter the following:
+Trên Linux và macOS, bạn sẽ thấy hai file. Với PowerShell trên Windows, bạn sẽ
+thấy cùng ba file như khi dùng CMD. Với CMD trên Windows, bạn sẽ nhập như sau:
 
 ```cmd
 > dir /B %= the /B option says to only show the file names =%
@@ -183,31 +181,31 @@ main.pdb
 main.rs
 ```
 
-This shows the source code file with the _.rs_ extension, the executable file
-(_main.exe_ on Windows, but _main_ on all other platforms), and, when using
-Windows, a file containing debugging information with the _.pdb_ extension.
-From here, you run the _main_ or _main.exe_ file, like this:
+Kết quả này cho thấy file mã nguồn có phần mở rộng _.rs_, file thực thi (_main.exe_
+trên Windows, nhưng _main_ trên mọi nền tảng khác), và, khi dùng Windows, một
+file chứa thông tin gỡ lỗi với phần mở rộng _.pdb_. Từ đây, bạn chạy file _main_
+hoặc _main.exe_, như sau:
 
 ```console
 $ ./main # or .\main on Windows
 ```
 
-If your _main.rs_ is your “Hello, world!” program, this line prints `Hello,
-world!` to your terminal.
+Nếu _main.rs_ của bạn là chương trình “Hello, world!”, dòng này sẽ in `Hello,
+world!` ra terminal.
 
-If you’re more familiar with a dynamic language, such as Ruby, Python, or
-JavaScript, you might not be used to compiling and running a program as
-separate steps. Rust is an _ahead-of-time compiled_ language, meaning you can
-compile a program and give the executable to someone else, and they can run it
-even without having Rust installed. If you give someone a _.rb_, _.py_, or
-_.js_ file, they need to have a Ruby, Python, or JavaScript implementation
-installed (respectively). But in those languages, you only need one command to
-compile and run your program. Everything is a trade-off in language design.
+Nếu bạn quen hơn với một ngôn ngữ động như Ruby, Python hoặc JavaScript, bạn có
+thể chưa quen với việc biên dịch và chạy chương trình là hai bước riêng biệt.
+Rust là một ngôn ngữ _biên dịch trước (ahead-of-time compiled)_, nghĩa là bạn có
+thể biên dịch một chương trình và đưa file thực thi cho người khác, và họ có thể
+chạy nó mà không cần cài Rust. Nếu bạn đưa cho ai đó một file _.rb_, _.py_ hoặc
+_.js_, họ cần cài đặt một bản triển khai Ruby, Python hoặc JavaScript tương ứng.
+Nhưng với các ngôn ngữ đó, bạn chỉ cần một lệnh để biên dịch và chạy chương
+trình. Mọi thứ trong thiết kế ngôn ngữ đều là sự đánh đổi.
 
-Just compiling with `rustc` is fine for simple programs, but as your project
-grows, you’ll want to manage all the options and make it easy to share your
-code. Next, we’ll introduce you to the Cargo tool, which will help you write
-real-world Rust programs.
+Chỉ biên dịch bằng `rustc` là đủ cho các chương trình đơn giản, nhưng khi dự án
+lớn dần, bạn sẽ muốn quản lý tất cả các tùy chọn và dễ dàng chia sẻ mã của mình.
+Tiếp theo, chúng tôi sẽ giới thiệu công cụ Cargo, giúp bạn viết các chương trình
+Rust thực tế.
 
 [troubleshooting]: ch01-01-installation.html#troubleshooting
 [devtools]: appendix-04-useful-development-tools.html

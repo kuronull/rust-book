@@ -1,64 +1,62 @@
 ## Hello, Cargo!
 
-Cargo is Rust’s build system and package manager. Most Rustaceans use this tool
-to manage their Rust projects because Cargo handles a lot of tasks for you,
-such as building your code, downloading the libraries your code depends on, and
-building those libraries. (We call the libraries that your code needs
-_dependencies_.)
+Cargo là hệ thống build và trình quản lý package của Rust. Hầu hết các
+Rustacean dùng công cụ này để quản lý dự án Rust của họ vì Cargo xử lý rất nhiều
+tác vụ cho bạn, chẳng hạn như build mã, tải về các thư viện mà mã của bạn phụ
+thuộc vào, và build những thư viện đó. (Chúng ta gọi các thư viện mà mã của bạn
+cần là _dependency_.)
 
-The simplest Rust programs, like the one we’ve written so far, don’t have any
-dependencies. If we had built the “Hello, world!” project with Cargo, it would
-only use the part of Cargo that handles building your code. As you write more
-complex Rust programs, you’ll add dependencies, and if you start a project
-using Cargo, adding dependencies will be much easier to do.
+Những chương trình Rust đơn giản nhất, như cái chúng ta đã viết cho đến giờ,
+không có dependency nào. Nếu chúng ta build dự án “Hello, world!” bằng Cargo, nó
+sẽ chỉ dùng phần của Cargo xử lý việc build mã. Khi bạn viết các chương trình
+Rust phức tạp hơn, bạn sẽ thêm dependency, và nếu bạn bắt đầu dự án bằng Cargo,
+việc thêm dependency sẽ dễ dàng hơn nhiều.
 
-Because the vast majority of Rust projects use Cargo, the rest of this book
-assumes that you’re using Cargo too. Cargo comes installed with Rust if you
-used the official installers discussed in the
-[“Installation”][installation]<!-- ignore --> section. If you installed Rust
-through some other means, check whether Cargo is installed by entering the
-following in your terminal:
+Vì phần lớn các dự án Rust dùng Cargo, phần còn lại của cuốn sách giả định rằng
+bạn cũng đang dùng Cargo. Cargo được cài sẵn cùng Rust nếu bạn dùng trình cài
+đặt chính thức đã nói đến trong mục [“Cài đặt”][installation]<!-- ignore -->.
+Nếu bạn cài Rust bằng cách khác, hãy kiểm tra xem Cargo đã được cài chưa bằng
+cách nhập lệnh sau vào terminal:
 
 ```console
 $ cargo --version
 ```
 
-If you see a version number, you have it! If you see an error, such as `command
-not found`, look at the documentation for your method of installation to
-determine how to install Cargo separately.
+Nếu thấy số phiên bản, tức là bạn đã có nó! Nếu thấy lỗi, chẳng hạn `command
+not found`, hãy xem tài liệu về phương pháp cài đặt của bạn để biết cách cài
+Cargo riêng.
 
-### Creating a Project with Cargo
+### Tạo dự án với Cargo
 
-Let’s create a new project using Cargo and look at how it differs from our
-original “Hello, world!” project. Navigate back to your _projects_ directory
-(or wherever you decided to store your code). Then, on any operating system,
-run the following:
+Hãy tạo một dự án mới bằng Cargo và xem nó khác thế nào so với dự án “Hello,
+world!” ban đầu của chúng ta. Hãy quay lại thư mục _projects_ của bạn (hoặc nơi
+bạn đã quyết định lưu mã). Sau đó, trên bất kỳ hệ điều hành nào, hãy chạy:
 
 ```console
 $ cargo new hello_cargo
 $ cd hello_cargo
 ```
 
-The first command creates a new directory and project called _hello_cargo_.
-We’ve named our project _hello_cargo_, and Cargo creates its files in a
-directory of the same name.
+Lệnh đầu tiên tạo một thư mục mới và dự án có tên _hello_cargo_. Chúng ta đặt
+tên dự án là _hello_cargo_, và Cargo tạo các file của nó trong một thư mục cùng
+tên.
 
-Go into the _hello_cargo_ directory and list the files. You’ll see that Cargo
-has generated two files and one directory for us: a _Cargo.toml_ file and a
-_src_ directory with a _main.rs_ file inside.
+Hãy vào thư mục _hello_cargo_ và liệt kê các file. Bạn sẽ thấy Cargo đã tạo cho
+chúng ta hai file và một thư mục: một file _Cargo.toml_ và một thư mục _src_ với
+file _main.rs_ bên trong.
 
-It has also initialized a new Git repository along with a _.gitignore_ file.
-Git files won’t be generated if you run `cargo new` within an existing Git
-repository; you can override this behavior by using `cargo new --vcs=git`.
+Nó cũng đã khởi tạo một kho Git mới cùng với file _.gitignore_. Các file Git sẽ
+không được tạo nếu bạn chạy `cargo new` bên trong một kho Git đã có sẵn; bạn có
+thể ghi đè hành vi này bằng cách dùng `cargo new --vcs=git`.
 
-> Note: Git is a common version control system. You can change `cargo new` to
-> use a different version control system or no version control system by using
-> the `--vcs` flag. Run `cargo new --help` to see the available options.
+> Lưu ý: Git là một hệ thống quản lý phiên bản phổ biến. Bạn có thể đổi `cargo
+> new` để dùng một hệ thống quản lý phiên bản khác hoặc không dùng hệ thống nào
+> bằng cách dùng cờ `--vcs`. Chạy `cargo new --help` để xem các tùy chọn có sẵn.
 
-Open _Cargo.toml_ in your text editor of choice. It should look similar to the
-code in Listing 1-2.
+Hãy mở _Cargo.toml_ bằng trình soạn thảo văn bản bạn chọn. Nó sẽ trông tương tự
+đoạn mã trong Listing 1-2.
 
-<Listing number="1-2" file-name="Cargo.toml" caption="Contents of *Cargo.toml* generated by `cargo new`">
+<Listing number="1-2" file-name="Cargo.toml" caption="Nội dung của *Cargo.toml* do `cargo new` tạo ra">
 
 ```toml
 [package]
@@ -71,25 +69,25 @@ edition = "2024"
 
 </Listing>
 
-This file is in the [_TOML_][toml]<!-- ignore --> (_Tom’s Obvious, Minimal
-Language_) format, which is Cargo’s configuration format.
+File này ở định dạng [_TOML_][toml]<!-- ignore --> (_Tom’s Obvious, Minimal
+Language_), là định dạng cấu hình của Cargo.
 
-The first line, `[package]`, is a section heading that indicates that the
-following statements are configuring a package. As we add more information to
-this file, we’ll add other sections.
+Dòng đầu tiên, `[package]`, là tiêu đề của một phần (section), cho biết các câu
+lệnh tiếp theo đang cấu hình một package. Khi chúng ta thêm nhiều thông tin hơn
+vào file này, chúng ta sẽ thêm các section khác.
 
-The next three lines set the configuration information Cargo needs to compile
-your program: the name, the version, and the edition of Rust to use. We’ll talk
-about the `edition` key in [Appendix E][appendix-e]<!-- ignore -->.
+Ba dòng tiếp theo thiết lập thông tin cấu hình mà Cargo cần để biên dịch chương
+trình của bạn: tên, phiên bản, và edition của Rust sẽ dùng. Chúng ta sẽ nói về
+khóa `edition` trong [Phụ lục E][appendix-e]<!-- ignore -->.
 
-The last line, `[dependencies]`, is the start of a section for you to list any
-of your project’s dependencies. In Rust, packages of code are referred to as
-_crates_. We won’t need any other crates for this project, but we will in the
-first project in Chapter 2, so we’ll use this dependencies section then.
+Dòng cuối cùng, `[dependencies]`, là điểm bắt đầu của một section để bạn liệt kê
+các dependency của dự án. Trong Rust, các gói mã được gọi là _crate_. Chúng ta
+sẽ không cần crate nào khác cho dự án này, nhưng sẽ cần trong dự án đầu tiên ở
+Chương 2, nên lúc đó chúng ta sẽ dùng section dependencies này.
 
-Now open _src/main.rs_ and take a look:
+Bây giờ hãy mở _src/main.rs_ và xem:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 fn main() {
@@ -97,28 +95,26 @@ fn main() {
 }
 ```
 
-Cargo has generated a “Hello, world!” program for you, just like the one we
-wrote in Listing 1-1! So far, the differences between our project and the
-project Cargo generated are that Cargo placed the code in the _src_ directory,
-and we have a _Cargo.toml_ configuration file in the top directory.
+Cargo đã tạo cho bạn một chương trình “Hello, world!”, giống hệt cái chúng ta đã
+viết trong Listing 1-1! Cho đến giờ, những khác biệt giữa dự án của chúng ta và
+dự án do Cargo tạo ra là Cargo đặt mã trong thư mục _src_, và chúng ta có một
+file cấu hình _Cargo.toml_ ở thư mục cấp cao nhất.
 
-Cargo expects your source files to live inside the _src_ directory. The
-top-level project directory is just for README files, license information,
-configuration files, and anything else not related to your code. Using Cargo
-helps you organize your projects. There’s a place for everything, and
-everything is in its place.
+Cargo mong đợi các file mã nguồn của bạn nằm trong thư mục _src_. Thư mục dự án
+cấp cao nhất chỉ dành cho các file README, thông tin giấy phép, file cấu hình và
+mọi thứ khác không liên quan đến mã của bạn. Dùng Cargo giúp bạn tổ chức dự án.
+Mọi thứ đều có chỗ của nó, và mọi thứ đều nằm đúng chỗ.
 
-If you started a project that doesn’t use Cargo, as we did with the “Hello,
-world!” project, you can convert it to a project that does use Cargo. Move the
-project code into the _src_ directory and create an appropriate _Cargo.toml_
-file. One easy way to get that _Cargo.toml_ file is to run `cargo init`, which
-will create it for you automatically.
+Nếu bạn bắt đầu một dự án không dùng Cargo, như chúng ta đã làm với dự án “Hello,
+world!”, bạn có thể chuyển nó thành dự án dùng Cargo. Hãy chuyển mã của dự án
+vào thư mục _src_ và tạo một file _Cargo.toml_ phù hợp. Một cách dễ để có file
+_Cargo.toml_ đó là chạy `cargo init`, lệnh này sẽ tự động tạo nó cho bạn.
 
-### Building and Running a Cargo Project
+### Build và chạy một dự án Cargo
 
-Now let’s look at what’s different when we build and run the “Hello, world!”
-program with Cargo! From your _hello_cargo_ directory, build your project by
-entering the following command:
+Bây giờ hãy xem có gì khác khi chúng ta build và chạy chương trình “Hello,
+world!” bằng Cargo! Từ thư mục _hello_cargo_ của bạn, hãy build dự án bằng cách
+nhập lệnh sau:
 
 ```console
 $ cargo build
@@ -126,26 +122,25 @@ $ cargo build
     Finished dev [unoptimized + debuginfo] target(s) in 2.85 secs
 ```
 
-This command creates an executable file in _target/debug/hello_cargo_ (or
-_target\debug\hello_cargo.exe_ on Windows) rather than in your current
-directory. Because the default build is a debug build, Cargo puts the binary in
-a directory named _debug_. You can run the executable with this command:
+Lệnh này tạo một file thực thi trong _target/debug/hello_cargo_ (hoặc
+_target\debug\hello_cargo.exe_ trên Windows) thay vì trong thư mục hiện tại của
+bạn. Vì bản build mặc định là bản debug, Cargo đặt file nhị phân trong một thư
+mục tên _debug_. Bạn có thể chạy file thực thi bằng lệnh này:
 
 ```console
 $ ./target/debug/hello_cargo # or .\target\debug\hello_cargo.exe on Windows
 Hello, world!
 ```
 
-If all goes well, `Hello, world!` should print to the terminal. Running `cargo
-build` for the first time also causes Cargo to create a new file at the top
-level: _Cargo.lock_. This file keeps track of the exact versions of
-dependencies in your project. This project doesn’t have dependencies, so the
-file is a bit sparse. You won’t ever need to change this file manually; Cargo
-manages its contents for you.
+Nếu mọi thứ suôn sẻ, `Hello, world!` sẽ được in ra terminal. Chạy `cargo build`
+lần đầu cũng khiến Cargo tạo một file mới ở cấp cao nhất: _Cargo.lock_. File này
+theo dõi chính xác phiên bản của các dependency trong dự án của bạn. Dự án này
+không có dependency, nên file khá thưa thớt. Bạn sẽ không bao giờ cần sửa file
+này thủ công; Cargo quản lý nội dung của nó cho bạn.
 
-We just built a project with `cargo build` and ran it with
-`./target/debug/hello_cargo`, but we can also use `cargo run` to compile the
-code and then run the resultant executable all in one command:
+Chúng ta vừa build một dự án bằng `cargo build` và chạy nó bằng
+`./target/debug/hello_cargo`, nhưng chúng ta cũng có thể dùng `cargo run` để biên
+dịch mã rồi chạy file thực thi thu được, tất cả trong một lệnh:
 
 ```console
 $ cargo run
@@ -154,15 +149,13 @@ $ cargo run
 Hello, world!
 ```
 
-Using `cargo run` is more convenient than having to remember to run `cargo
-build` and then use the whole path to the binary, so most developers use `cargo
-run`.
+Dùng `cargo run` tiện hơn là phải nhớ chạy `cargo build` rồi dùng đường dẫn đầy
+đủ đến file nhị phân, nên hầu hết lập trình viên dùng `cargo run`.
 
-Notice that this time we didn’t see output indicating that Cargo was compiling
-`hello_cargo`. Cargo figured out that the files hadn’t changed, so it didn’t
-rebuild but just ran the binary. If you had modified your source code, Cargo
-would have rebuilt the project before running it, and you would have seen this
-output:
+Lưu ý rằng lần này chúng ta không thấy kết quả cho biết Cargo đang biên dịch
+`hello_cargo`. Cargo nhận ra rằng các file không thay đổi, nên nó không build lại
+mà chỉ chạy file nhị phân. Nếu bạn đã sửa mã nguồn, Cargo sẽ build lại dự án
+trước khi chạy, và bạn sẽ thấy kết quả này:
 
 ```console
 $ cargo run
@@ -172,8 +165,8 @@ $ cargo run
 Hello, world!
 ```
 
-Cargo also provides a command called `cargo check`. This command quickly checks
-your code to make sure it compiles but doesn’t produce an executable:
+Cargo cũng cung cấp một lệnh gọi là `cargo check`. Lệnh này kiểm tra nhanh mã của
+bạn để đảm bảo nó biên dịch được nhưng không tạo file thực thi:
 
 ```console
 $ cargo check
@@ -181,55 +174,54 @@ $ cargo check
     Finished dev [unoptimized + debuginfo] target(s) in 0.32 secs
 ```
 
-Why would you not want an executable? Often, `cargo check` is much faster than
-`cargo build` because it skips the step of producing an executable. If you’re
-continually checking your work while writing the code, using `cargo check` will
-speed up the process of letting you know if your project is still compiling! As
-such, many Rustaceans run `cargo check` periodically as they write their
-program to make sure it compiles. Then, they run `cargo build` when they’re
-ready to use the executable.
+Tại sao bạn lại không muốn có file thực thi? Thông thường, `cargo check` nhanh hơn
+nhiều so với `cargo build` vì nó bỏ qua bước tạo file thực thi. Nếu bạn liên tục
+kiểm tra công việc trong khi viết mã, dùng `cargo check` sẽ đẩy nhanh quá trình
+cho bạn biết dự án có còn biên dịch được hay không! Vì vậy, nhiều Rustacean chạy
+`cargo check` định kỳ khi viết chương trình để đảm bảo nó biên dịch được. Sau đó,
+họ chạy `cargo build` khi sẵn sàng dùng file thực thi.
 
-Let’s recap what we’ve learned so far about Cargo:
+Hãy tóm tắt những gì chúng ta đã học về Cargo cho đến giờ:
 
-- We can create a project using `cargo new`.
-- We can build a project using `cargo build`.
-- We can build and run a project in one step using `cargo run`.
-- We can build a project without producing a binary to check for errors using
+- Chúng ta có thể tạo dự án bằng `cargo new`.
+- Chúng ta có thể build dự án bằng `cargo build`.
+- Chúng ta có thể build và chạy dự án trong một bước bằng `cargo run`.
+- Chúng ta có thể build dự án mà không tạo file nhị phân để kiểm tra lỗi bằng
   `cargo check`.
-- Instead of saving the result of the build in the same directory as our code,
-  Cargo stores it in the _target/debug_ directory.
+- Thay vì lưu kết quả build vào cùng thư mục với mã của chúng ta, Cargo lưu nó
+  trong thư mục _target/debug_.
 
-An additional advantage of using Cargo is that the commands are the same no
-matter which operating system you’re working on. So, at this point, we’ll no
-longer provide specific instructions for Linux and macOS versus Windows.
+Một lợi thế bổ sung của việc dùng Cargo là các lệnh giống nhau bất kể bạn làm
+việc trên hệ điều hành nào. Vì vậy, từ đây trở đi, chúng tôi sẽ không đưa ra
+hướng dẫn riêng cho Linux và macOS so với Windows nữa.
 
-### Building for Release
+### Build để phát hành
 
-When your project is finally ready for release, you can use `cargo build
---release` to compile it with optimizations. This command will create an
-executable in _target/release_ instead of _target/debug_. The optimizations
-make your Rust code run faster, but turning them on lengthens the time it takes
-for your program to compile. This is why there are two different profiles: one
-for development, when you want to rebuild quickly and often, and another for
-building the final program you’ll give to a user that won’t be rebuilt
-repeatedly and that will run as fast as possible. If you’re benchmarking your
-code’s running time, be sure to run `cargo build --release` and benchmark with
-the executable in _target/release_.
+Khi dự án của bạn cuối cùng đã sẵn sàng để phát hành, bạn có thể dùng `cargo build
+--release` để biên dịch nó với các tối ưu hóa. Lệnh này sẽ tạo file thực thi
+trong _target/release_ thay vì _target/debug_. Các tối ưu hóa làm mã Rust của
+bạn chạy nhanh hơn, nhưng bật chúng lên sẽ kéo dài thời gian biên dịch chương
+trình. Đó là lý do có hai profile khác nhau: một cho phát triển, khi bạn muốn
+build lại nhanh và thường xuyên, và một để build chương trình cuối cùng mà bạn sẽ
+đưa cho người dùng, thứ sẽ không bị build lại nhiều lần và sẽ chạy nhanh nhất có
+thể. Nếu bạn đang đo hiệu năng (benchmark) thời gian chạy của mã, hãy chắc chắn
+chạy `cargo build --release` và benchmark bằng file thực thi trong
+_target/release_.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="cargo-as-convention"></a>
 
-### Leveraging Cargo’s Conventions
+### Tận dụng các quy ước của Cargo
 
-With simple projects, Cargo doesn’t provide a lot of value over just using
-`rustc`, but it will prove its worth as your programs become more intricate.
-Once programs grow to multiple files or need a dependency, it’s much easier to
-let Cargo coordinate the build.
+Với các dự án đơn giản, Cargo không mang lại nhiều giá trị so với chỉ dùng
+`rustc`, nhưng nó sẽ chứng tỏ giá trị khi chương trình của bạn trở nên phức tạp
+hơn. Khi chương trình lớn lên thành nhiều file hoặc cần một dependency, để Cargo
+điều phối việc build sẽ dễ dàng hơn nhiều.
 
-Even though the `hello_cargo` project is simple, it now uses much of the real
-tooling you’ll use in the rest of your Rust career. In fact, to work on any
-existing projects, you can use the following commands to check out the code
-using Git, change to that project’s directory, and build:
+Dù dự án `hello_cargo` đơn giản, giờ nó đã dùng nhiều công cụ thực tế mà bạn sẽ
+dùng trong suốt sự nghiệp Rust của mình. Thực tế, để làm việc với bất kỳ dự án
+có sẵn nào, bạn có thể dùng các lệnh sau để lấy mã về bằng Git, chuyển đến thư
+mục của dự án đó và build:
 
 ```console
 $ git clone example.org/someproject
@@ -237,23 +229,24 @@ $ cd someproject
 $ cargo build
 ```
 
-For more information about Cargo, check out [its documentation][cargo].
+Để biết thêm thông tin về Cargo, hãy xem [tài liệu của nó][cargo].
 
-## Summary
+## Tóm tắt
 
-You’re already off to a great start on your Rust journey! In this chapter, you
-learned how to:
+Bạn đã có một khởi đầu rất tốt trên hành trình Rust! Trong chương này, bạn đã học
+cách:
 
-- Install the latest stable version of Rust using `rustup`.
-- Update to a newer Rust version.
-- Open locally installed documentation.
-- Write and run a “Hello, world!” program using `rustc` directly.
-- Create and run a new project using the conventions of Cargo.
+- Cài đặt phiên bản ổn định mới nhất của Rust bằng `rustup`.
+- Cập nhật lên phiên bản Rust mới hơn.
+- Mở tài liệu được cài cục bộ.
+- Viết và chạy chương trình “Hello, world!” bằng cách dùng trực tiếp `rustc`.
+- Tạo và chạy một dự án mới theo các quy ước của Cargo.
 
-This is a great time to build a more substantial program to get used to reading
-and writing Rust code. So, in Chapter 2, we’ll build a guessing game program.
-If you would rather start by learning how common programming concepts work in
-Rust, see Chapter 3 and then return to Chapter 2.
+Đây là thời điểm tuyệt vời để xây dựng một chương trình đáng kể hơn nhằm làm
+quen với việc đọc và viết mã Rust. Vì vậy, trong Chương 2, chúng ta sẽ xây dựng
+một chương trình trò chơi đoán số. Nếu bạn muốn bắt đầu bằng việc tìm hiểu cách
+các khái niệm lập trình phổ biến hoạt động trong Rust, hãy xem Chương 3 rồi quay
+lại Chương 2.
 
 [installation]: ch01-01-installation.html#installation
 [toml]: https://toml.io

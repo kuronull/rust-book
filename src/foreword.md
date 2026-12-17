@@ -1,51 +1,53 @@
-# Foreword
+# Lời tựa
 
-Taking a moment to reflect, it is truly remarkable how far the Rust Programming
-Language has come since its first stable release back in 2015. At that point it
-was nurtured by a small community of enthusiasts, incubated within Mozilla, and
-was slowly but surely turning heads. Today, a little over a decade later, it is
-one of the most loved and in-demand programming languages in the world. Was it
-inevitable that this one-time niche language would gain a serious foothold in
-systems programming? Maybe, in time, given Rust’s many excellent features. But
-the rapid scaling and embrace of Rust at a global level took many of us by
-surprise. Rust has increasingly appeared in a multitude of places no-one
-expected, and behind every use is a community of innovators working together to
-make things better with Rust.
+Nhìn lại một chút, thật đáng kinh ngạc khi thấy Ngôn ngữ lập trình Rust đã đi
+được bao xa kể từ bản phát hành ổn định đầu tiên vào năm 2015. Khi đó, nó được
+nuôi dưỡng bởi một cộng đồng nhỏ những người đam mê, được ấp ủ trong Mozilla,
+và đang chậm rãi nhưng chắc chắn thu hút sự chú ý. Ngày nay, hơn một thập kỷ
+sau, nó là một trong những ngôn ngữ lập trình được yêu thích nhất và có nhu cầu
+cao nhất trên thế giới. Liệu một ngôn ngữ từng chỉ dành cho một ngách nhỏ này
+có tất yếu giành được chỗ đứng vững chắc trong lập trình hệ thống hay không?
+Có thể, theo thời gian, nhờ rất nhiều tính năng xuất sắc của Rust. Nhưng tốc độ
+mở rộng và đón nhận Rust ở quy mô toàn cầu đã khiến nhiều người trong chúng tôi
+bất ngờ. Rust ngày càng xuất hiện ở vô số nơi mà không ai ngờ tới, và đằng sau
+mỗi trường hợp sử dụng là một cộng đồng những người đổi mới cùng nhau làm cho
+mọi thứ tốt hơn với Rust.
 
-It is easy to explain this popularity simply by pointing to the good stuff. Who
-doesn’t want memory safety, *and* fast performance, *and* a friendly compiler,
-*and* great tooling, amongst a host of other wonderful features? But neither
-individuals nor corporations choose a language only on the basis of good
-features. The adoption of new languages requires the investment of time, effort
-and money before any potential pay-off in speed or security, and adopters need
-to have confidence that the Rust they are investing in is here to stay. The
-fact that Rust is seen as a safe bet, a good investment, and time well spent,
-speaks to its overall quality as a language, and the trust that exists in the
-passionate community that builds and maintains it.
+Thật dễ để giải thích sự phổ biến này chỉ bằng cách chỉ ra những điểm tốt. Ai
+mà không muốn an toàn bộ nhớ, *và* hiệu năng nhanh, *và* một trình biên dịch
+thân thiện, *và* bộ công cụ tuyệt vời, cùng hàng loạt tính năng tuyệt vời khác?
+Nhưng cả cá nhân lẫn doanh nghiệp đều không chọn một ngôn ngữ chỉ dựa trên các
+tính năng tốt. Việc áp dụng một ngôn ngữ mới đòi hỏi đầu tư thời gian, công sức
+và tiền bạc trước khi có bất kỳ lợi ích tiềm năng nào về tốc độ hay bảo mật, và
+những người áp dụng cần tin tưởng rằng Rust mà họ đang đầu tư sẽ còn tồn tại
+lâu dài. Việc Rust được xem là một lựa chọn an toàn, một khoản đầu tư tốt và là
+khoảng thời gian bỏ ra xứng đáng cho thấy chất lượng tổng thể của nó với tư
+cách một ngôn ngữ, cũng như niềm tin đặt vào cộng đồng đầy nhiệt huyết đang xây
+dựng và duy trì nó.
 
-What makes Rust truly special, in my opinion, is its ability to empower you,
-the user, to achieve your goals, both individually and through collaboration.
-Thoughtful design is a core principle of the Rust community, and the language
-is built to support and enable you to bring your ideas to life. A diverse and
-passionate community of Rustaceans is here to welcome you. The Rust Project
-exists to maintain and develop this wonderful language, and the Rust Foundation
-works to ensure that the Rust ecosystem is secure, sustainable and well
-supported.
+Theo tôi, điều khiến Rust thực sự đặc biệt là khả năng trao quyền cho bạn, người
+dùng, để đạt được mục tiêu của mình, cả với tư cách cá nhân lẫn thông qua hợp
+tác. Thiết kế chu đáo là nguyên tắc cốt lõi của cộng đồng Rust, và ngôn ngữ này
+được xây dựng để hỗ trợ và giúp bạn biến ý tưởng thành hiện thực. Một cộng đồng
+Rustacean đa dạng và đầy nhiệt huyết luôn sẵn sàng chào đón bạn. Dự án Rust tồn
+tại để duy trì và phát triển ngôn ngữ tuyệt vời này, còn Rust Foundation làm
+việc để bảo đảm hệ sinh thái Rust an toàn, bền vững và được hỗ trợ tốt.
 
-This edition of *The Rust Programming Language* provides comprehensive updates
-and important new information. It reflects the evolution of the language, and
-encompasses many new developments. Importantly, it represents the enormous
-amount of thought, expertise, time and collaboration, devoted to making Rust
-even better, by a deeply committed community. This book has something for
-everyone, whether you are an experienced developer exploring Rust for the first
-time, or you are an established Rustacean looking for something specific.
+Ấn bản này của *Ngôn ngữ lập trình Rust* mang đến những cập nhật toàn diện và
+thông tin mới quan trọng. Nó phản ánh sự phát triển của ngôn ngữ và bao quát
+nhiều diễn biến mới. Quan trọng hơn, nó thể hiện lượng suy nghĩ, chuyên môn,
+thời gian và sự hợp tác khổng lồ mà một cộng đồng hết lòng cống hiến đã dành để
+làm cho Rust tốt hơn nữa. Cuốn sách này có thứ gì đó cho tất cả mọi người, dù
+bạn là một lập trình viên giàu kinh nghiệm đang khám phá Rust lần đầu, hay là
+một Rustacean lâu năm đang tìm kiếm điều gì đó cụ thể.
 
-*The Rust Programming Language* is a beloved asset in the Rust community, and I
-am certain that this edition will prove to be a helpful tutor and comforting
-guide to you in your Rust journey. In learning Rust, you are joining thousands
-of people around the world in making software better, safer and more enjoyable
-to work with, and I hope this book inspires you to create great things.
+*Ngôn ngữ lập trình Rust* là một tài sản được yêu quý trong cộng đồng Rust, và
+tôi tin chắc rằng ấn bản này sẽ là một người thầy hữu ích và một người dẫn
+đường đáng tin cậy trên hành trình học Rust của bạn. Khi học Rust, bạn đang
+cùng hàng nghìn người trên khắp thế giới làm cho phần mềm tốt hơn, an toàn hơn
+và dễ làm việc hơn, và tôi hy vọng cuốn sách này sẽ truyền cảm hứng để bạn tạo
+ra những điều tuyệt vời.
 
-Welcome to the Rust community!
+Chào mừng bạn đến với cộng đồng Rust!
 
-- Bec Rumbul, Executive Director of the Rust Foundation
+- Bec Rumbul, Giám đốc điều hành của Rust Foundation

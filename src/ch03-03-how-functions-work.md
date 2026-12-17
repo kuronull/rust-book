@@ -1,124 +1,115 @@
-## Functions
+## Hàm
 
-Functions are prevalent in Rust code. You’ve already seen one of the most
-important functions in the language: the `main` function, which is the entry
-point of many programs. You’ve also seen the `fn` keyword, which allows you to
-declare new functions.
+Hàm xuất hiện phổ biến trong mã Rust. Bạn đã thấy một trong những hàm quan trọng
+nhất của ngôn ngữ: hàm `main`, là điểm vào của nhiều chương trình. Bạn cũng đã thấy
+từ khóa `fn`, cho phép bạn khai báo hàm mới.
 
-Rust code uses _snake case_ as the conventional style for function and variable
-names, in which all letters are lowercase and underscores separate words.
-Here’s a program that contains an example function definition:
+Mã Rust dùng _snake case_ làm phong cách quy ước cho tên hàm và tên biến, trong đó
+mọi chữ cái đều viết thường và các từ được ngăn cách bằng dấu gạch dưới. Đây là một
+chương trình chứa ví dụ về định nghĩa hàm:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-16-functions/src/main.rs}}
 ```
 
-We define a function in Rust by entering `fn` followed by a function name and a
-set of parentheses. The curly brackets tell the compiler where the function
-body begins and ends.
+Chúng ta định nghĩa một hàm trong Rust bằng cách nhập `fn` theo sau là tên hàm và
+một cặp dấu ngoặc đơn. Dấu ngoặc nhọn cho trình biên dịch biết thân hàm bắt đầu và
+kết thúc ở đâu.
 
-We can call any function we’ve defined by entering its name followed by a set
-of parentheses. Because `another_function` is defined in the program, it can be
-called from inside the `main` function. Note that we defined `another_function`
-_after_ the `main` function in the source code; we could have defined it before
-as well. Rust doesn’t care where you define your functions, only that they’re
-defined somewhere in a scope that can be seen by the caller.
+Chúng ta có thể gọi bất kỳ hàm nào đã định nghĩa bằng cách nhập tên của nó theo sau
+là một cặp dấu ngoặc đơn. Vì `another_function` được định nghĩa trong chương trình,
+nó có thể được gọi từ bên trong hàm `main`. Lưu ý rằng chúng ta định nghĩa
+`another_function` _sau_ hàm `main` trong mã nguồn; chúng ta cũng có thể định nghĩa
+nó trước. Rust không quan tâm bạn định nghĩa hàm ở đâu, chỉ cần chúng được định nghĩa
+ở đâu đó trong một phạm vi mà bên gọi có thể thấy được.
 
-Let’s start a new binary project named _functions_ to explore functions
-further. Place the `another_function` example in _src/main.rs_ and run it. You
-should see the following output:
+Hãy bắt đầu một dự án binary mới tên _functions_ để khám phá thêm về hàm. Đặt ví dụ
+`another_function` vào _src/main.rs_ và chạy nó. Bạn sẽ thấy kết quả sau:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-16-functions/output.txt}}
 ```
 
-The lines execute in the order in which they appear in the `main` function.
-First the “Hello, world!” message prints, and then `another_function` is called
-and its message is printed.
+Các dòng được thực thi theo thứ tự chúng xuất hiện trong hàm `main`. Đầu tiên thông
+điệp “Hello, world!” được in ra, rồi `another_function` được gọi và thông điệp của nó
+được in ra.
 
-### Parameters
+### Tham số
 
-We can define functions to have _parameters_, which are special variables that
-are part of a function’s signature. When a function has parameters, you can
-provide it with concrete values for those parameters. Technically, the concrete
-values are called _arguments_, but in casual conversation, people tend to use
-the words _parameter_ and _argument_ interchangeably for either the variables
-in a function’s definition or the concrete values passed in when you call a
-function.
+Chúng ta có thể định nghĩa hàm có các _tham số (parameter)_, là các biến đặc biệt
+thuộc chữ ký (signature) của hàm. Khi một hàm có tham số, bạn có thể cung cấp cho nó
+các giá trị cụ thể cho những tham số đó. Về mặt kỹ thuật, các giá trị cụ thể được gọi
+là _đối số (argument)_, nhưng trong giao tiếp thường ngày, người ta có xu hướng dùng
+từ _parameter_ và _argument_ thay thế cho nhau, để chỉ cả các biến trong định nghĩa
+của hàm lẫn các giá trị cụ thể được truyền vào khi bạn gọi hàm.
 
-In this version of `another_function` we add a parameter:
+Trong phiên bản này của `another_function`, chúng ta thêm một tham số:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-17-functions-with-parameters/src/main.rs}}
 ```
 
-Try running this program; you should get the following output:
+Hãy thử chạy chương trình này; bạn sẽ nhận được kết quả sau:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-17-functions-with-parameters/output.txt}}
 ```
 
-The declaration of `another_function` has one parameter named `x`. The type of
-`x` is specified as `i32`. When we pass `5` in to `another_function`, the
-`println!` macro puts `5` where the pair of curly brackets containing `x` was
-in the format string.
+Phần khai báo của `another_function` có một tham số tên `x`. Kiểu của `x` được chỉ
+định là `i32`. Khi chúng ta truyền `5` vào `another_function`, macro `println!` đặt
+`5` vào chỗ cặp ngoặc nhọn chứa `x` trong chuỗi định dạng.
 
-In function signatures, you _must_ declare the type of each parameter. This is
-a deliberate decision in Rust’s design: Requiring type annotations in function
-definitions means the compiler almost never needs you to use them elsewhere in
-the code to figure out what type you mean. The compiler is also able to give
-more-helpful error messages if it knows what types the function expects.
+Trong chữ ký hàm, bạn _phải_ khai báo kiểu của từng tham số. Đây là một quyết định
+có chủ ý trong thiết kế của Rust: yêu cầu chú thích kiểu trong định nghĩa hàm nghĩa là
+trình biên dịch gần như không bao giờ cần bạn dùng chúng ở nơi khác trong mã để biết
+bạn muốn nói kiểu nào. Trình biên dịch cũng có thể đưa ra thông báo lỗi hữu ích hơn
+nếu nó biết hàm mong đợi những kiểu nào.
 
-When defining multiple parameters, separate the parameter declarations with
-commas, like this:
+Khi định nghĩa nhiều tham số, hãy ngăn cách các khai báo tham số bằng dấu phẩy, như
+sau:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-18-functions-with-multiple-parameters/src/main.rs}}
 ```
 
-This example creates a function named `print_labeled_measurement` with two
-parameters. The first parameter is named `value` and is an `i32`. The second is
-named `unit_label` and is type `char`. The function then prints text containing
-both the `value` and the `unit_label`.
+Ví dụ này tạo một hàm tên `print_labeled_measurement` với hai tham số. Tham số đầu
+tiên tên `value` và là `i32`. Tham số thứ hai tên `unit_label` và có kiểu `char`.
+Sau đó hàm in ra văn bản chứa cả `value` và `unit_label`.
 
-Let’s try running this code. Replace the program currently in your _functions_
-project’s _src/main.rs_ file with the preceding example and run it using `cargo
-run`:
+Hãy thử chạy mã này. Thay chương trình hiện có trong file _src/main.rs_ của dự án
+_functions_ bằng ví dụ trên và chạy nó bằng `cargo run`:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-18-functions-with-multiple-parameters/output.txt}}
 ```
 
-Because we called the function with `5` as the value for `value` and `'h'` as
-the value for `unit_label`, the program output contains those values.
+Vì chúng ta gọi hàm với `5` làm giá trị cho `value` và `'h'` làm giá trị cho
+`unit_label`, kết quả của chương trình chứa những giá trị đó.
 
-### Statements and Expressions
+### Câu lệnh và biểu thức
 
-Function bodies are made up of a series of statements optionally ending in an
-expression. So far, the functions we’ve covered haven’t included an ending
-expression, but you have seen an expression as part of a statement. Because
-Rust is an expression-based language, this is an important distinction to
-understand. Other languages don’t have the same distinctions, so let’s look at
-what statements and expressions are and how their differences affect the bodies
-of functions.
+Thân hàm gồm một chuỗi các câu lệnh (statement), có thể kết thúc bằng một biểu thức
+(expression). Cho đến giờ, các hàm chúng ta đề cập chưa có biểu thức kết thúc, nhưng
+bạn đã thấy một biểu thức là một phần của câu lệnh. Vì Rust là một ngôn ngữ dựa trên
+biểu thức, đây là một sự phân biệt quan trọng cần hiểu. Các ngôn ngữ khác không có
+những phân biệt tương tự, nên hãy xem câu lệnh và biểu thức là gì và sự khác biệt của
+chúng ảnh hưởng thế nào đến thân hàm.
 
-- _Statements_ are instructions that perform some action and do not return
-  a value.
-- _Expressions_ evaluate to a resultant value.
+- _Câu lệnh_ là các chỉ thị thực hiện một hành động nào đó và không trả về giá trị.
+- _Biểu thức_ được tính ra một giá trị kết quả.
 
-Let’s look at some examples.
+Hãy xem vài ví dụ.
 
-We’ve actually already used statements and expressions. Creating a variable and
-assigning a value to it with the `let` keyword is a statement. In Listing 3-1,
-`let y = 6;` is a statement.
+Thực ra chúng ta đã dùng câu lệnh và biểu thức. Tạo một biến và gán giá trị cho nó
+bằng từ khóa `let` là một câu lệnh. Trong Listing 3-1, `let y = 6;` là một câu lệnh.
 
-<Listing number="3-1" file-name="src/main.rs" caption="A `main` function declaration containing one statement">
+<Listing number="3-1" file-name="src/main.rs" caption="Khai báo hàm `main` chứa một câu lệnh">
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/listing-03-01/src/main.rs}}
@@ -126,46 +117,43 @@ assigning a value to it with the `let` keyword is a statement. In Listing 3-1,
 
 </Listing>
 
-Function definitions are also statements; the entire preceding example is a
-statement in itself. (As we’ll see shortly, calling a function is not a
-statement, though.)
+Định nghĩa hàm cũng là câu lệnh; toàn bộ ví dụ trên tự nó là một câu lệnh. (Tuy nhiên,
+như chúng ta sẽ thấy ngay sau đây, việc gọi hàm không phải là câu lệnh.)
 
-Statements do not return values. Therefore, you can’t assign a `let` statement
-to another variable, as the following code tries to do; you’ll get an error:
+Câu lệnh không trả về giá trị. Do đó, bạn không thể gán một câu lệnh `let` cho biến
+khác, như đoạn mã sau cố làm; bạn sẽ nhận lỗi:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-19-statements-vs-expressions/src/main.rs}}
 ```
 
-When you run this program, the error you’ll get looks like this:
+Khi chạy chương trình này, lỗi bạn nhận được trông như sau:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-19-statements-vs-expressions/output.txt}}
 ```
 
-The `let y = 6` statement does not return a value, so there isn’t anything for
-`x` to bind to. This is different from what happens in other languages, such as
-C and Ruby, where the assignment returns the value of the assignment. In those
-languages, you can write `x = y = 6` and have both `x` and `y` have the value
-`6`; that is not the case in Rust.
+Câu lệnh `let y = 6` không trả về giá trị, nên không có gì để `x` gắn vào. Điều này
+khác với những gì xảy ra ở các ngôn ngữ khác, như C và Ruby, nơi phép gán trả về giá
+trị của phép gán. Ở những ngôn ngữ đó, bạn có thể viết `x = y = 6` và cho cả `x` lẫn
+`y` đều có giá trị `6`; trong Rust thì không như vậy.
 
-Expressions evaluate to a value and make up most of the rest of the code that
-you’ll write in Rust. Consider a math operation, such as `5 + 6`, which is an
-expression that evaluates to the value `11`. Expressions can be part of
-statements: In Listing 3-1, the `6` in the statement `let y = 6;` is an
-expression that evaluates to the value `6`. Calling a function is an
-expression. Calling a macro is an expression. A new scope block created with
-curly brackets is an expression, for example:
+Biểu thức được tính ra một giá trị và chiếm phần lớn phần còn lại của mã bạn sẽ viết
+trong Rust. Hãy xét một phép toán, chẳng hạn `5 + 6`, là một biểu thức được tính ra
+giá trị `11`. Biểu thức có thể là một phần của câu lệnh: trong Listing 3-1, `6` trong
+câu lệnh `let y = 6;` là một biểu thức được tính ra giá trị `6`. Gọi một hàm là một
+biểu thức. Gọi một macro là một biểu thức. Một khối phạm vi mới được tạo bằng dấu
+ngoặc nhọn là một biểu thức, ví dụ:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-20-blocks-are-expressions/src/main.rs}}
 ```
 
-This expression:
+Biểu thức này:
 
 ```rust,ignore
 {
@@ -174,80 +162,75 @@ This expression:
 }
 ```
 
-is a block that, in this case, evaluates to `4`. That value gets bound to `y`
-as part of the `let` statement. Note the `x + 1` line without a semicolon at
-the end, which is unlike most of the lines you’ve seen so far. Expressions do
-not include ending semicolons. If you add a semicolon to the end of an
-expression, you turn it into a statement, and it will then not return a value.
-Keep this in mind as you explore function return values and expressions next.
+là một khối mà trong trường hợp này được tính ra `4`. Giá trị đó được gắn vào `y` như
+một phần của câu lệnh `let`. Hãy lưu ý dòng `x + 1` không có dấu chấm phẩy ở cuối,
+khác với hầu hết các dòng bạn đã thấy cho đến giờ. Biểu thức không bao gồm dấu chấm
+phẩy kết thúc. Nếu bạn thêm dấu chấm phẩy vào cuối một biểu thức, bạn biến nó thành
+câu lệnh, và khi đó nó sẽ không trả về giá trị. Hãy ghi nhớ điều này khi bạn khám phá
+giá trị trả về của hàm và biểu thức tiếp theo.
 
-### Functions with Return Values
+### Hàm có giá trị trả về
 
-Functions can return values to the code that calls them. We don’t name return
-values, but we must declare their type after an arrow (`->`). In Rust, the
-return value of the function is synonymous with the value of the final
-expression in the block of the body of a function. You can return early from a
-function by using the `return` keyword and specifying a value, but most
-functions return the last expression implicitly. Here’s an example of a
-function that returns a value:
+Hàm có thể trả giá trị về cho mã gọi chúng. Chúng ta không đặt tên cho các giá trị
+trả về, nhưng phải khai báo kiểu của chúng sau một mũi tên (`->`). Trong Rust, giá trị
+trả về của hàm đồng nghĩa với giá trị của biểu thức cuối cùng trong khối thân hàm. Bạn
+có thể trả về sớm từ một hàm bằng cách dùng từ khóa `return` và chỉ định một giá trị,
+nhưng hầu hết các hàm trả về biểu thức cuối cùng một cách ngầm định. Đây là một ví dụ
+về hàm trả về một giá trị:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-21-function-return-values/src/main.rs}}
 ```
 
-There are no function calls, macros, or even `let` statements in the `five`
-function—just the number `5` by itself. That’s a perfectly valid function in
-Rust. Note that the function’s return type is specified too, as `-> i32`. Try
-running this code; the output should look like this:
+Không có lời gọi hàm, macro, hay thậm chí câu lệnh `let` nào trong hàm `five`—chỉ có
+số `5` đứng một mình. Đó là một hàm hoàn toàn hợp lệ trong Rust. Lưu ý rằng kiểu trả
+về của hàm cũng được chỉ định, là `-> i32`. Hãy thử chạy mã này; kết quả sẽ trông như
+sau:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-21-function-return-values/output.txt}}
 ```
 
-The `5` in `five` is the function’s return value, which is why the return type
-is `i32`. Let’s examine this in more detail. There are two important bits:
-First, the line `let x = five();` shows that we’re using the return value of a
-function to initialize a variable. Because the function `five` returns a `5`,
-that line is the same as the following:
+Số `5` trong `five` là giá trị trả về của hàm, đó là lý do kiểu trả về là `i32`. Hãy
+xem xét điều này chi tiết hơn. Có hai điểm quan trọng: Thứ nhất, dòng `let x = five();`
+cho thấy chúng ta đang dùng giá trị trả về của một hàm để khởi tạo một biến. Vì hàm
+`five` trả về `5`, dòng đó giống như sau:
 
 ```rust
 let x = 5;
 ```
 
-Second, the `five` function has no parameters and defines the type of the
-return value, but the body of the function is a lonely `5` with no semicolon
-because it’s an expression whose value we want to return.
+Thứ hai, hàm `five` không có tham số và định nghĩa kiểu của giá trị trả về, nhưng thân
+hàm chỉ là một số `5` lẻ loi không có dấu chấm phẩy vì nó là một biểu thức mà chúng ta
+muốn trả về giá trị.
 
-Let’s look at another example:
+Hãy xem một ví dụ khác:
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-22-function-parameter-and-return/src/main.rs}}
 ```
 
-Running this code will print `The value of x is: 6`. But what happens if we
-place a semicolon at the end of the line containing `x + 1`, changing it from
-an expression to a statement?
+Chạy mã này sẽ in `The value of x is: 6`. Nhưng điều gì xảy ra nếu chúng ta đặt dấu
+chấm phẩy ở cuối dòng chứa `x + 1`, biến nó từ biểu thức thành câu lệnh?
 
-<span class="filename">Filename: src/main.rs</span>
+<span class="filename">Tên file: src/main.rs</span>
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch03-common-programming-concepts/no-listing-23-statements-dont-return-values/src/main.rs}}
 ```
 
-Compiling this code will produce an error, as follows:
+Biên dịch mã này sẽ tạo ra lỗi, như sau:
 
 ```console
 {{#include ../listings/ch03-common-programming-concepts/no-listing-23-statements-dont-return-values/output.txt}}
 ```
 
-The main error message, `mismatched types`, reveals the core issue with this
-code. The definition of the function `plus_one` says that it will return an
-`i32`, but statements don’t evaluate to a value, which is expressed by `()`,
-the unit type. Therefore, nothing is returned, which contradicts the function
-definition and results in an error. In this output, Rust provides a message to
-possibly help rectify this issue: It suggests removing the semicolon, which
-would fix the error.
+Thông báo lỗi chính, `mismatched types`, tiết lộ vấn đề cốt lõi của mã này. Định nghĩa
+của hàm `plus_one` nói rằng nó sẽ trả về một `i32`, nhưng câu lệnh không được tính ra
+giá trị, điều được biểu diễn bằng `()`, kiểu unit. Do đó, không có gì được trả về, mâu
+thuẫn với định nghĩa hàm và dẫn đến lỗi. Trong kết quả này, Rust đưa ra một thông điệp
+có thể giúp sửa vấn đề này: nó gợi ý xóa dấu chấm phẩy, điều sẽ khắc phục được lỗi.

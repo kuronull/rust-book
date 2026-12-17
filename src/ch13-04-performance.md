@@ -2,56 +2,27 @@
 
 <a id="comparing-performance-loops-vs-iterators"></a>
 
-## Performance in Loops vs. Iterators
+## Hiệu năng: vòng lặp so với Iterator
 
-To determine whether to use loops or iterators, you need to know which
-implementation is faster: the version of the `search` function with an explicit
-`for` loop or the version with iterators.
+Để xác định nên dùng vòng lặp hay iterator, bạn cần biết cài đặt nào nhanh hơn: phiên bản của hàm `search` với vòng lặp `for` tường minh hay phiên bản với iterator.
 
-We ran a benchmark by loading the entire contents of _The Adventures of
-Sherlock Holmes_ by Sir Arthur Conan Doyle into a `String` and looking for the
-word _the_ in the contents. Here are the results of the benchmark on the
-version of `search` using the `for` loop and the version using iterators:
+Chúng ta đã chạy một benchmark bằng cách nạp toàn bộ nội dung của _The Adventures of Sherlock Holmes_ của Sir Arthur Conan Doyle vào một `String` và tìm từ _the_ trong nội dung. Đây là kết quả của benchmark trên phiên bản `search` dùng vòng lặp `for` và phiên bản dùng iterator:
 
 ```text
 test bench_search_for  ... bench:  19,620,300 ns/iter (+/- 915,700)
 test bench_search_iter ... bench:  19,234,900 ns/iter (+/- 657,200)
 ```
 
-The two implementations have similar performance! We won’t explain the
-benchmark code here because the point is not to prove that the two versions
-are equivalent but to get a general sense of how these two implementations
-compare performance-wise.
+Hai cài đặt có hiệu năng tương tự nhau! Chúng ta sẽ không giải thích mã benchmark ở đây vì mục đích không phải là chứng minh hai phiên bản tương đương mà là có cảm nhận chung về cách hai cài đặt này so sánh về mặt hiệu năng.
 
-For a more comprehensive benchmark, you should check using various texts of
-various sizes as the `contents`, different words and words of different lengths
-as the `query`, and all kinds of other variations. The point is this:
-Iterators, although a high-level abstraction, get compiled down to roughly the
-same code as if you’d written the lower-level code yourself. Iterators are one
-of Rust’s _zero-cost abstractions_, by which we mean that using the abstraction
-imposes no additional runtime overhead. This is analogous to how Bjarne
-Stroustrup, the original designer and implementor of C++, defines
-zero-overhead in his 2012 ETAPS keynote presentation “Foundations of C++”:
+Để có một benchmark toàn diện hơn, bạn nên kiểm tra bằng nhiều văn bản có kích thước khác nhau làm `contents`, các từ khác nhau và các từ có độ dài khác nhau làm `query`, và đủ loại biến thể khác. Điểm mấu chốt là: iterator, dù là một abstraction cấp cao, được biên dịch xuống mã gần như giống mã bạn viết ở mức thấp hơn bằng tay. Iterator là một trong những _zero-cost abstraction_ của Rust, nghĩa là việc dùng abstraction không áp đặt thêm chi phí lúc chạy. Điều này tương tự cách Bjarne Stroustrup, nhà thiết kế và cài đặt gốc của C++, định nghĩa zero-overhead trong bài phát biểu chính ETAPS 2012 “Foundations of C++” của ông:
 
-> In general, C++ implementations obey the zero-overhead principle: What you
-> don’t use, you don’t pay for. And further: What you do use, you couldn’t hand
-> code any better.
+> Nhìn chung, các cài đặt C++ tuân theo nguyên tắc zero-overhead: những gì bạn không dùng, bạn không phải trả. Và hơn nữa: những gì bạn dùng, bạn không thể viết tay tốt hơn.
 
-In many cases, Rust code using iterators compiles to the same assembly you’d
-write by hand. Optimizations such as loop unrolling and eliminating bounds
-checking on array access apply and make the resultant code extremely efficient.
-Now that you know this, you can use iterators and closures without fear! They
-make code seem like it’s higher level but don’t impose a runtime performance
-penalty for doing so.
+Trong nhiều trường hợp, mã Rust dùng iterator được biên dịch thành cùng mã assembly mà bạn sẽ viết bằng tay. Các tối ưu hóa như loop unrolling và loại bỏ kiểm tra giới hạn khi truy cập array được áp dụng và làm mã kết quả cực kỳ hiệu quả. Giờ bạn đã biết điều này, bạn có thể dùng iterator và closure mà không sợ hãi! Chúng làm mã có vẻ ở mức cao hơn nhưng không áp đặt hình phạt hiệu năng lúc chạy khi làm vậy.
 
-## Summary
+## Tóm tắt
 
-Closures and iterators are Rust features inspired by functional programming
-language ideas. They contribute to Rust’s capability to clearly express
-high-level ideas at low-level performance. The implementations of closures and
-iterators are such that runtime performance is not affected. This is part of
-Rust’s goal to strive to provide zero-cost abstractions.
+Closure và iterator là các tính năng Rust lấy cảm hứng từ ý tưởng của các ngôn ngữ lập trình hàm. Chúng đóng góp vào khả năng của Rust trong việc biểu đạt rõ ràng các ý tưởng cấp cao với hiệu năng ở mức thấp. Các cài đặt của closure và iterator sao cho hiệu năng lúc chạy không bị ảnh hưởng. Đây là một phần mục tiêu của Rust là nỗ lực cung cấp các zero-cost abstraction.
 
-Now that we’ve improved the expressiveness of our I/O project, let’s look at
-some more features of `cargo` that will help us share the project with the
-world.
+Giờ chúng ta đã cải thiện khả năng biểu đạt của dự án I/O, hãy xem thêm một số tính năng của `cargo` sẽ giúp chúng ta chia sẻ dự án với thế giới.

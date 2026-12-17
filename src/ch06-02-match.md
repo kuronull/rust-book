@@ -2,7 +2,7 @@
 
 <a id="the-match-control-flow-operator"></a>
 
-## Cấu trúc luồng điều khiển `match`
+## Cấu trúc luồng điều khiển `match` {#the-match-control-flow-construct}
 
 Rust có một cấu trúc luồng điều khiển cực kỳ mạnh mẽ gọi là `match` cho phép bạn so sánh một giá trị với một loạt pattern rồi thực thi mã dựa trên pattern nào khớp. Pattern có thể được tạo
 thành từ các giá trị literal, tên biến, ký tự đại diện (wildcard), và nhiều thứ khác; [Chương 19][ch19-00-patterns]<!-- ignore --> đề cập tất cả các loại pattern khác nhau và chúng làm
@@ -42,7 +42,7 @@ ngoặc nhọn, và khi đó dấu phẩy theo sau nhánh là tùy chọn. Ví d
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-08-match-arm-multiple-lines/src/main.rs:here}}
 ```
 
-### Pattern gắn kết với giá trị
+### Pattern gắn kết với giá trị {#patterns-that-bind-to-values}
 
 Một tính năng hữu ích khác của các nhánh match là chúng có thể gắn kết (bind) với các phần của giá trị khớp pattern. Đây là cách chúng ta có thể trích xuất giá trị ra khỏi các variant enum.
 
@@ -76,7 +76,7 @@ khỏi variant `Quarter` của enum `Coin`.
 
 <a id="matching-with-optiont"></a>
 
-### Pattern `match` với `Option<T>`
+### Pattern `match` với `Option<T>` {#the-option-match-pattern}
 
 
 Ở mục trước, chúng ta muốn lấy giá trị `T` bên trong ra khỏi trường hợp `Some` khi dùng `Option<T>`; chúng ta cũng có thể xử lý `Option<T>` bằng `match`, như chúng ta đã làm với enum `Coin`! Thay vì so sánh
@@ -121,7 +121,7 @@ Nó khớp! Không có giá trị nào để cộng, nên chương trình dừng
 Kết hợp `match` và enum hữu ích trong nhiều tình huống. Bạn sẽ thấy mẫu này rất nhiều trong mã Rust: `match` với một enum, gắn một biến với dữ liệu bên trong, rồi thực thi mã dựa trên nó. Lúc đầu hơi khó, nhưng
 một khi đã quen, bạn sẽ ước gì có nó ở mọi ngôn ngữ. Nó luôn là món được người dùng yêu thích.
 
-### Match phải đầy đủ
+### Match phải đầy đủ {#matches-are-exhaustive}
 
 Có một khía cạnh khác của `match` mà chúng ta cần thảo luận: pattern của các nhánh phải bao phủ mọi khả năng. Hãy xét phiên bản này của hàm `plus_one`, có một lỗi và sẽ không biên dịch được:
 
@@ -139,7 +139,7 @@ Rust biết rằng chúng ta chưa bao phủ mọi trường hợp khả dĩ và
 lệ. Đặc biệt trong trường hợp `Option<T>`, khi Rust ngăn chúng ta quên xử lý tường minh trường hợp `None`, nó bảo vệ chúng ta khỏi việc giả định rằng chúng ta có một giá trị trong khi có thể là null, nhờ vậy làm
 cho sai lầm tỷ đô đã thảo luận trước đó trở nên bất khả thi.
 
-### Pattern bắt tất cả và placeholder `_`
+### Pattern bắt tất cả và placeholder `_` {#catch-all-patterns-and-the-_-placeholder}
 
 Dùng enum, chúng ta cũng có thể thực hiện các hành động đặc biệt cho một vài giá trị cụ thể, nhưng với mọi giá trị khác thì thực hiện một hành động mặc định. Hãy tưởng tượng chúng ta đang cài đặt một trò chơi
 trong đó, nếu bạn tung được 3 trên xúc xắc, người chơi của bạn không di chuyển mà thay vào đó nhận được một chiếc mũ mới lộng lẫy. Nếu bạn tung được 7, người chơi của bạn mất một chiếc mũ lộng lẫy. Với mọi giá

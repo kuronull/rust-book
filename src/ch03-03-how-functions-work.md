@@ -1,4 +1,4 @@
-## Hàm
+## Hàm {#functions}
 
 Hàm xuất hiện phổ biến trong mã Rust. Bạn đã thấy một trong những hàm quan trọng
 nhất của ngôn ngữ: hàm `main`, là điểm vào của nhiều chương trình. Bạn cũng đã thấy
@@ -36,7 +36,7 @@ Các dòng được thực thi theo thứ tự chúng xuất hiện trong hàm `
 điệp “Hello, world!” được in ra, rồi `another_function` được gọi và thông điệp của nó
 được in ra.
 
-### Tham số
+### Tham số {#parameters}
 
 Chúng ta có thể định nghĩa hàm có các _tham số (parameter)_, là các biến đặc biệt
 thuộc chữ ký (signature) của hàm. Khi một hàm có tham số, bạn có thể cung cấp cho nó
@@ -92,7 +92,7 @@ _functions_ bằng ví dụ trên và chạy nó bằng `cargo run`:
 Vì chúng ta gọi hàm với `5` làm giá trị cho `value` và `'h'` làm giá trị cho
 `unit_label`, kết quả của chương trình chứa những giá trị đó.
 
-### Câu lệnh và biểu thức
+### Câu lệnh và biểu thức {#statements-and-expressions}
 
 Thân hàm gồm một chuỗi các câu lệnh (statement), có thể kết thúc bằng một biểu thức
 (expression). Cho đến giờ, các hàm chúng ta đề cập chưa có biểu thức kết thúc, nhưng
@@ -169,7 +169,7 @@ phẩy kết thúc. Nếu bạn thêm dấu chấm phẩy vào cuối một bi�
 câu lệnh, và khi đó nó sẽ không trả về giá trị. Hãy ghi nhớ điều này khi bạn khám phá
 giá trị trả về của hàm và biểu thức tiếp theo.
 
-### Hàm có giá trị trả về
+### Hàm có giá trị trả về {#functions-with-return-values}
 
 Hàm có thể trả giá trị về cho mã gọi chúng. Chúng ta không đặt tên cho các giá trị
 trả về, nhưng phải khai báo kiểu của chúng sau một mũi tên (`->`). Trong Rust, giá trị

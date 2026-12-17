@@ -1,4 +1,4 @@
-## Tắt máy êm và dọn dẹp
+## Tắt máy êm và dọn dẹp {#graceful-shutdown-and-cleanup}
 
 Mã trong Listing 21-20 đang phản hồi các yêu cầu bất đồng bộ thông qua việc dùng một thread pool, như chúng ta dự định. Chúng ta nhận một số cảnh báo về các trường `workers`, `id` và `thread` mà chúng ta không dùng trực tiếp, nhắc chúng ta rằng chúng ta chưa dọn dẹp gì cả. Khi chúng ta dùng cách kém tao nhã hơn là <kbd>ctrl</kbd>-<kbd>C</kbd> để dừng thread chính, tất cả các thread khác cũng bị dừng ngay lập tức, dù chúng đang ở giữa việc phục vụ một yêu cầu.
 
@@ -6,7 +6,7 @@ Do đó, tiếp theo chúng ta sẽ cài đặt trait `Drop` để gọi `join` 
 
 Một điều cần lưu ý khi chúng ta tiến hành: không điều nào trong số này ảnh hưởng đến các phần mã xử lý việc thực thi các closure, nên mọi thứ ở đây sẽ giống nhau nếu chúng ta dùng một thread pool cho một async runtime.
 
-### Cài đặt trait `Drop` trên `ThreadPool`
+### Cài đặt trait `Drop` trên `ThreadPool` {#implementing-the-drop-trait-on-threadpool}
 
 Hãy bắt đầu với việc cài đặt `Drop` trên thread pool của chúng ta. Khi pool bị drop, tất cả các thread của chúng ta nên join để đảm bảo chúng hoàn thành công việc. Listing 21-22 cho thấy nỗ lực đầu tiên cài đặt `Drop`; mã này chưa hoàn toàn hoạt động.
 
@@ -44,7 +44,7 @@ Vậy, chúng ta cần cập nhật cài đặt `drop` của `ThreadPool` như t
 
 Điều này giải quyết lỗi trình biên dịch và không đòi hỏi bất kỳ thay đổi nào khác với mã của chúng ta. Lưu ý rằng, vì drop có thể được gọi khi đang panic, `unwrap` cũng có thể panic và gây ra một double panic, làm chương trình crash ngay lập tức và kết thúc bất kỳ việc dọn dẹp nào đang diễn ra. Điều này ổn cho một chương trình ví dụ, nhưng không được khuyến nghị cho mã production.
 
-### Báo hiệu cho các Thread ngừng lắng nghe job
+### Báo hiệu cho các Thread ngừng lắng nghe job {#signaling-to-the-threads-to-stop-listening-for-jobs}
 
 Với tất cả các thay đổi chúng ta đã thực hiện, mã của chúng ta biên dịch mà không có cảnh báo nào. Tuy nhiên, tin xấu là mã này chưa hoạt động theo cách chúng ta muốn. Chìa khóa là logic trong các closure được chạy bởi các thread của các instance `Worker`: hiện giờ, chúng ta gọi `join`, nhưng điều đó sẽ không tắt các thread, vì chúng `loop` mãi mãi để tìm job. Nếu chúng ta cố drop `ThreadPool` với cài đặt `drop` hiện tại, thread chính sẽ bị chặn mãi mãi, đợi thread đầu tiên kết thúc.
 
@@ -147,6 +147,6 @@ Chúng ta có thể làm nhiều hơn ở đây! Nếu bạn muốn tiếp tục
 - Dùng `ThreadPool` để thực hiện một tác vụ nào đó ngoài việc phục vụ các yêu cầu web.
 - Tìm một crate thread pool trên [crates.io](https://crates.io/) và cài đặt một máy chủ web tương tự dùng crate đó. Sau đó, so sánh API và độ vững chắc của nó với thread pool chúng ta đã cài đặt.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Làm tốt lắm! Bạn đã đi đến cuối cuốn sách! Chúng tôi muốn cảm ơn bạn đã cùng chúng tôi tham gia chuyến tham quan Rust này. Giờ bạn đã sẵn sàng cài đặt các dự án Rust của riêng mình và giúp đỡ các dự án của người khác. Hãy nhớ rằng có một cộng đồng thân thiện gồm các Rustacean khác sẵn lòng giúp bạn với bất kỳ thách thức nào bạn gặp trên hành trình Rust của mình.

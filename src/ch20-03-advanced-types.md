@@ -1,4 +1,4 @@
-## Kiểu nâng cao
+## Kiểu nâng cao {#advanced-types}
 
 Hệ thống kiểu của Rust có một số tính năng mà chúng ta đã đề cập nhưng chưa thảo luận. Chúng ta sẽ bắt đầu bằng việc thảo luận newtype nói chung khi xem xét vì sao chúng hữu ích như các kiểu. Sau đó, chúng ta sẽ chuyển sang bí danh kiểu (type alias), một tính năng tương tự newtype nhưng với ngữ nghĩa hơi khác. Chúng ta cũng sẽ thảo luận kiểu `!` và các kiểu có kích thước động.
 
@@ -6,7 +6,7 @@ Hệ thống kiểu của Rust có một số tính năng mà chúng ta đã đ�
 
 <a id="using-the-newtype-pattern-for-type-safety-and-abstraction"></a>
 
-### An toàn kiểu và Abstraction với mẫu Newtype
+### An toàn kiểu và Abstraction với mẫu Newtype {#type-safety-and-abstraction-with-the-newtype-pattern}
 
 Mục này giả định bạn đã đọc mục trước [“Cài đặt Trait bên ngoài với mẫu Newtype”][newtype]<!-- ignore -->. Mẫu newtype cũng hữu ích cho các tác vụ ngoài những gì chúng ta đã thảo luận cho đến giờ, bao gồm việc thực thi tĩnh rằng các giá trị không bao giờ bị nhầm lẫn và chỉ ra đơn vị của một giá trị. Bạn đã thấy một ví dụ dùng newtype để chỉ ra đơn vị trong Listing 20-16: hãy nhớ rằng các struct `Millimeters` và `Meters` bọc các giá trị `u32` trong một newtype. Nếu chúng ta viết một hàm có tham số kiểu `Millimeters`, chúng ta sẽ không thể biên dịch một chương trình vô tình cố gọi hàm đó với một giá trị kiểu `Meters` hoặc một `u32` thường.
 
@@ -18,7 +18,7 @@ Newtype cũng có thể ẩn cài đặt bên trong. Ví dụ, chúng ta có th�
 
 <a id="creating-type-synonyms-with-type-aliases"></a>
 
-### Từ đồng nghĩa kiểu và Type Alias
+### Từ đồng nghĩa kiểu và Type Alias {#type-synonyms-and-type-aliases}
 
 Rust cung cấp khả năng khai báo một _type alias_ (bí danh kiểu) để đặt cho một kiểu hiện có một tên khác. Cho việc này chúng ta dùng từ khóa `type`. Ví dụ, chúng ta có thể tạo bí danh `Kilometers` cho `i32` như sau:
 
@@ -82,7 +82,7 @@ Vì khai báo này nằm trong module `std::io`, chúng ta có thể dùng bí d
 
 Type alias giúp theo hai cách: nó làm mã dễ viết hơn _và_ nó cho chúng ta một giao diện nhất quán trên toàn bộ `std::io`. Vì nó là một bí danh, nó chỉ là một `Result<T, E>` khác, nghĩa là chúng ta có thể dùng bất kỳ phương thức nào hoạt động trên `Result<T, E>` với nó, cũng như cú pháp đặc biệt như toán tử `?`.
 
-### Kiểu Never không bao giờ trả về
+### Kiểu Never không bao giờ trả về {#the-never-type-that-never-returns}
 
 Rust có một kiểu đặc biệt tên `!` được biết trong thuật ngữ lý thuyết kiểu là _kiểu rỗng (empty type)_ vì nó không có giá trị. Chúng ta thích gọi nó là _kiểu never_ vì nó thế chỗ kiểu trả về khi một hàm sẽ không bao giờ trả về. Đây là một ví dụ:
 
@@ -130,7 +130,7 @@ Một biểu thức cuối cùng có kiểu `!` là một vòng lặp:
 
 Ở đây, vòng lặp không bao giờ kết thúc, nên `!` là kiểu của biểu thức. Tuy nhiên, điều này sẽ không đúng nếu chúng ta bao gồm một `break`, vì vòng lặp sẽ kết thúc khi nó tới `break`.
 
-### Kiểu có kích thước động và trait `Sized`
+### Kiểu có kích thước động và trait `Sized` {#dynamically-sized-types-and-the-sized-trait}
 
 Rust cần biết một số chi tiết nhất định về các kiểu của nó, chẳng hạn cần cấp phát bao nhiêu không gian cho một giá trị của một kiểu cụ thể. Điều này để lại một góc của hệ thống kiểu hơi khó hiểu lúc đầu: khái niệm _kiểu có kích thước động (dynamically sized types)_. Đôi khi được gọi là _DST_ hoặc _kiểu không có kích thước (unsized types)_, các kiểu này cho phép chúng ta viết mã dùng các giá trị mà kích thước chỉ có thể biết lúc chạy.
 

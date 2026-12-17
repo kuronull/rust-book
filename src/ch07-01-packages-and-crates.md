@@ -1,4 +1,4 @@
-## Package và Crate
+## Package và Crate {#packages-and-crates}
 
 Những phần đầu tiên của hệ thống module mà chúng ta sẽ đề cập là package và crate.
 

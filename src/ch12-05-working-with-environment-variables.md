@@ -1,11 +1,11 @@
-## Làm việc với biến môi trường
+## Làm việc với biến môi trường {#working-with-environment-variables}
 
 Chúng ta sẽ cải thiện file nhị phân `minigrep` bằng cách thêm một tính năng bổ sung: một tùy chọn tìm kiếm không phân biệt hoa thường mà người dùng có thể bật thông qua một biến môi trường. Chúng ta có thể làm tính năng này thành một tùy chọn dòng lệnh và yêu cầu người dùng nhập nó mỗi lần họ muốn nó áp dụng, nhưng bằng cách thay vào đó làm nó thành biến môi trường, chúng ta cho phép người dùng đặt biến môi trường một lần và có tất cả các tìm kiếm của họ không phân biệt hoa thường trong phiên terminal đó.
 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="writing-a-failing-test-for-the-case-insensitive-search-function"></a>
 
-### Viết kiểm thử thất bại cho tìm kiếm không phân biệt hoa thường
+### Viết kiểm thử thất bại cho tìm kiếm không phân biệt hoa thường {#writing-a-failing-test-for-case-insensitive-search}
 
 Trước tiên chúng ta thêm một hàm `search_case_insensitive` mới vào thư viện `minigrep` sẽ được gọi khi biến môi trường có giá trị. Chúng ta sẽ tiếp tục theo quy trình TDD, nên bước đầu tiên lại là viết một kiểm thử thất bại. Chúng ta sẽ thêm một kiểm thử mới cho hàm `search_case_insensitive` mới và đổi tên kiểm thử cũ từ `one_result` thành `case_sensitive` để làm rõ sự khác biệt giữa hai kiểm thử, như trong Listing 12-20.
 
@@ -21,7 +21,7 @@ Lưu ý rằng chúng ta cũng đã sửa `contents` của kiểm thử cũ. Ch�
 
 Kiểm thử mới cho tìm kiếm _không_ phân biệt hoa thường dùng `"rUsT"` làm truy vấn. Trong hàm `search_case_insensitive` mà chúng ta sắp thêm, truy vấn `"rUsT"` nên khớp với dòng chứa `"Rust:"` với chữ _R_ hoa và khớp với dòng `"Trust me."` dù cả hai có kiểu hoa thường khác với truy vấn. Đây là kiểm thử thất bại của chúng ta, và nó sẽ không biên dịch được vì chúng ta chưa định nghĩa hàm `search_case_insensitive`. Hãy thoải mái thêm một cài đặt khung luôn trả về vector rỗng, tương tự cách chúng ta đã làm với hàm `search` trong Listing 12-16 để thấy kiểm thử biên dịch và thất bại.
 
-### Cài đặt hàm `search_case_insensitive`
+### Cài đặt hàm `search_case_insensitive` {#implementing-the-search_case_insensitive-function}
 
 Hàm `search_case_insensitive`, trình bày trong Listing 12-21, sẽ gần như giống hàm `search`. Điểm khác biệt duy nhất là chúng ta sẽ chuyển `query` và từng `line` thành chữ thường để bất kể kiểu hoa thường của các đối số đầu vào, chúng sẽ cùng kiểu khi chúng ta kiểm tra xem dòng có chứa truy vấn không.
 

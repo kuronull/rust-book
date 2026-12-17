@@ -1,4 +1,4 @@
-# Các collection phổ biến
+# Các collection phổ biến {#common-collections}
 
 Thư viện chuẩn của Rust bao gồm một số cấu trúc dữ liệu rất hữu ích gọi là _collection_. Hầu hết các kiểu dữ liệu khác đại diện cho một giá trị cụ thể, nhưng collection có thể chứa nhiều giá trị. Không giống các kiểu
 array và tuple tích hợp sẵn, dữ liệu mà các collection này trỏ tới được lưu trên heap, nghĩa là lượng dữ liệu không cần biết tại thời điểm biên dịch và có thể tăng hoặc giảm khi chương trình chạy. Mỗi loại collection có

@@ -1,4 +1,4 @@
-## Tái cấu trúc để cải thiện tính module hóa và xử lý lỗi
+## Tái cấu trúc để cải thiện tính module hóa và xử lý lỗi {#refactoring-to-improve-modularity-and-error-handling}
 
 Để cải thiện chương trình của chúng ta, chúng ta sẽ sửa bốn vấn đề liên quan đến cấu trúc của chương trình và cách nó xử lý các lỗi tiềm ẩn. Thứ nhất, hàm `main` của chúng ta hiện thực hiện hai tác vụ: nó phân tích đối số và đọc file. Khi chương trình lớn lên, số lượng tác vụ riêng biệt mà hàm `main` xử lý sẽ tăng. Khi một hàm có thêm trách nhiệm, nó trở nên khó suy luận hơn, khó kiểm thử hơn, và khó thay đổi hơn mà không làm hỏng một trong các phần của nó. Tốt nhất là tách chức năng để mỗi hàm chịu trách nhiệm cho một tác vụ.
 
@@ -14,7 +14,7 @@ Hãy giải quyết bốn vấn đề này bằng cách tái cấu trúc dự á
 
 <a id="separation-of-concerns-for-binary-projects"></a>
 
-### Tách các mối quan tâm trong dự án Binary
+### Tách các mối quan tâm trong dự án Binary {#separating-concerns-in-binary-projects}
 
 Vấn đề tổ chức về việc giao trách nhiệm cho nhiều tác vụ cho hàm `main` là phổ biến với nhiều dự án binary. Do đó, nhiều lập trình viên Rust thấy hữu ích khi tách các mối quan tâm riêng biệt của một chương trình binary khi hàm `main` bắt đầu lớn. Quá trình này có các bước sau:
 
@@ -31,7 +31,7 @@ Các trách nhiệm còn lại trong hàm `main` sau quá trình này nên giớ
 
 Mẫu này là về việc tách các mối quan tâm: _main.rs_ xử lý việc chạy chương trình và _lib.rs_ xử lý toàn bộ logic của tác vụ đang làm. Vì bạn không thể kiểm thử trực tiếp hàm `main`, cấu trúc này cho phép bạn kiểm thử toàn bộ logic của chương trình bằng cách chuyển nó ra khỏi hàm `main`. Mã còn lại trong hàm `main` sẽ đủ nhỏ để xác minh tính đúng đắn của nó bằng cách đọc nó. Hãy làm lại chương trình của chúng ta theo quy trình này.
 
-#### Tách bộ phân tích đối số
+#### Tách bộ phân tích đối số {#extracting-the-argument-parser}
 
 Chúng ta sẽ tách chức năng phân tích đối số thành một hàm mà `main` sẽ gọi. Listing 12-5 cho thấy phần đầu mới của hàm `main` gọi một hàm mới `parse_config`, mà chúng ta sẽ định nghĩa trong _src/main.rs_.
 
@@ -47,7 +47,7 @@ Chúng ta vẫn đang thu thập các đối số dòng lệnh vào một vector
 
 Việc làm lại này có thể có vẻ quá mức cần thiết cho chương trình nhỏ của chúng ta, nhưng chúng ta đang tái cấu trúc theo các bước nhỏ, tăng dần. Sau khi thực hiện thay đổi này, hãy chạy lại chương trình để xác minh việc phân tích đối số vẫn hoạt động. Việc kiểm tra tiến độ thường xuyên là tốt, để giúp xác định nguyên nhân của các vấn đề khi chúng xảy ra.
 
-#### Nhóm các giá trị cấu hình
+#### Nhóm các giá trị cấu hình {#grouping-configuration-values}
 
 Chúng ta có thể thực hiện một bước nhỏ khác để cải thiện hàm `parse_config` hơn nữa. Hiện giờ, chúng ta đang trả về một tuple, nhưng sau đó chúng ta lại ngay lập tức tách tuple đó thành các phần riêng lẻ. Đây là dấu hiệu có lẽ chúng ta chưa có abstraction đúng.
 
@@ -75,7 +75,7 @@ Chúng ta đã cập nhật `main` để nó đặt instance của `Config` do `
 
 Giờ mã của chúng ta truyền đạt rõ ràng hơn rằng `query` và `file_path` có liên quan và mục đích của chúng là cấu hình cách chương trình hoạt động. Bất kỳ mã nào dùng các giá trị này đều biết tìm chúng trong instance `config` ở các trường được đặt tên theo mục đích của chúng.
 
-#### Tạo hàm khởi tạo cho `Config`
+#### Tạo hàm khởi tạo cho `Config` {#creating-a-constructor-for-config}
 
 Cho đến giờ, chúng ta đã tách logic chịu trách nhiệm phân tích các đối số dòng lệnh khỏi `main` và đặt nó vào hàm `parse_config`. Làm vậy giúp chúng ta thấy rằng các giá trị `query` và `file_path` có liên quan, và mối quan hệ đó nên được truyền đạt trong mã của chúng ta. Sau đó chúng ta thêm một struct `Config` để đặt tên cho mục đích liên quan của `query` và `file_path` và để có thể trả về tên của các giá trị dưới dạng tên trường struct từ hàm `parse_config`.
 
@@ -91,7 +91,7 @@ Vậy, giờ mục đích của hàm `parse_config` là tạo một instance `Co
 
 Chúng ta đã cập nhật `main` nơi chúng ta gọi `parse_config` để thay vào đó gọi `Config::new`. Chúng ta đã đổi tên `parse_config` thành `new` và chuyển nó vào trong một khối `impl`, gắn hàm `new` với `Config`. Hãy thử biên dịch lại mã này để đảm bảo nó hoạt động.
 
-### Sửa việc xử lý lỗi
+### Sửa việc xử lý lỗi {#fixing-the-error-handling}
 
 Giờ chúng ta sẽ làm việc sửa xử lý lỗi. Hãy nhớ rằng cố truy cập các giá trị trong vector `args` ở chỉ số 1 hoặc chỉ số 2 sẽ khiến chương trình panic nếu vector chứa ít hơn ba mục. Hãy thử chạy chương trình mà không có đối số nào; nó sẽ trông như sau:
 
@@ -101,7 +101,7 @@ Giờ chúng ta sẽ làm việc sửa xử lý lỗi. Hãy nhớ rằng cố tr
 
 Dòng `index out of bounds: the len is 1 but the index is 1` là một thông báo lỗi dành cho lập trình viên. Nó sẽ không giúp người dùng cuối hiểu họ nên làm gì thay thế. Hãy sửa điều đó ngay bây giờ.
 
-#### Cải thiện thông báo lỗi
+#### Cải thiện thông báo lỗi {#improving-the-error-message}
 
 Trong Listing 12-8, chúng ta thêm một bước kiểm tra trong hàm `new` sẽ xác minh rằng slice đủ dài trước khi truy cập chỉ số 1 và chỉ số 2. Nếu slice không đủ dài, chương trình panic và hiển thị thông báo lỗi tốt hơn.
 
@@ -127,7 +127,7 @@ Kết quả này tốt hơn: chúng ta giờ có một thông báo lỗi hợp l
 
 <a id="returning-a-result-from-new-instead-of-calling-panic"></a>
 
-#### Trả về `Result` thay vì gọi `panic!`
+#### Trả về `Result` thay vì gọi `panic!` {#returning-a-result-instead-of-calling-panic}
 
 Thay vào đó, chúng ta có thể trả về một giá trị `Result` sẽ chứa một instance `Config` trong trường hợp thành công và sẽ mô tả vấn đề trong trường hợp lỗi. Chúng ta cũng sẽ đổi tên hàm từ `new` thành `build` vì nhiều lập trình viên mong đợi các hàm `new` không bao giờ thất bại. Khi `Config::build` giao tiếp với `main`, chúng ta có thể dùng kiểu `Result` để báo hiệu có vấn đề. Sau đó, chúng ta có thể đổi `main` để chuyển một variant `Err` thành một lỗi thực tế hơn cho người dùng của chúng ta mà không có phần văn bản xung quanh về `thread 'main'` và `RUST_BACKTRACE` mà một lời gọi `panic!` gây ra.
 
@@ -151,7 +151,7 @@ Trả về một giá trị `Err` từ `Config::build` cho phép hàm `main` x�
 
 <a id="calling-confignew-and-handling-errors"></a>
 
-#### Gọi `Config::build` và xử lý lỗi
+#### Gọi `Config::build` và xử lý lỗi {#calling-configbuild-and-handling-errors}
 
 Để xử lý trường hợp lỗi và in một thông báo thân thiện với người dùng, chúng ta cần cập nhật `main` để xử lý `Result` được trả về bởi `Config::build`, như trong Listing 12-10. Chúng ta cũng sẽ lấy trách nhiệm thoát công cụ dòng lệnh với một mã lỗi khác không khỏi `panic!` và thay vào đó tự cài đặt nó. Trạng thái thoát khác không là một quy ước để báo hiệu cho tiến trình đã gọi chương trình của chúng ta rằng chương trình đã thoát với trạng thái lỗi.
 
@@ -177,7 +177,7 @@ Tuyệt! Kết quả này thân thiện hơn nhiều với người dùng của 
 
 <a id="extracting-logic-from-the-main-function"></a>
 
-### Tách logic khỏi `main`
+### Tách logic khỏi `main` {#extracting-logic-from-main}
 
 Giờ chúng ta đã hoàn thành việc tái cấu trúc phần phân tích cấu hình, hãy chuyển sang logic của chương trình. Như chúng ta đã nói trong [“Tách các mối quan tâm trong dự án Binary”](#separation-of-concerns-for-binary-projects)<!-- ignore -->, chúng ta sẽ tách một hàm tên `run` sẽ chứa tất cả logic hiện có trong hàm `main` không liên quan đến việc thiết lập cấu hình hoặc xử lý lỗi. Khi xong, hàm `main` sẽ ngắn gọn và dễ xác minh bằng cách kiểm tra, và chúng ta sẽ có thể viết kiểm thử cho tất cả logic còn lại.
 
@@ -197,7 +197,7 @@ Hàm `run` giờ chứa tất cả logic còn lại từ `main`, bắt đầu t�
 
 <a id="returning-errors-from-the-run-function"></a>
 
-#### Trả về lỗi từ `run`
+#### Trả về lỗi từ `run` {#returning-errors-from-run}
 
 Với logic chương trình còn lại được tách vào hàm `run`, chúng ta có thể cải thiện việc xử lý lỗi, như chúng ta đã làm với `Config::build` trong Listing 12-9. Thay vì cho phép chương trình panic bằng cách gọi `expect`, hàm `run` sẽ trả về một `Result<T, E>` khi có gì đó sai. Điều này sẽ cho phép chúng ta củng cố thêm logic xung quanh việc xử lý lỗi vào `main` theo cách thân thiện với người dùng. Listing 12-12 cho thấy các thay đổi chúng ta cần thực hiện với chữ ký và thân của `run`.
 
@@ -225,7 +225,7 @@ Khi chạy mã này, nó sẽ biên dịch được nhưng sẽ hiển thị m�
 
 Rust cho chúng ta biết mã của chúng ta đã bỏ qua giá trị `Result` và giá trị `Result` có thể cho biết một lỗi đã xảy ra. Nhưng chúng ta không kiểm tra xem có lỗi hay không, và trình biên dịch nhắc chúng ta rằng có lẽ chúng ta định có mã xử lý lỗi ở đây! Hãy sửa vấn đề đó ngay bây giờ.
 
-#### Xử lý lỗi do `run` trả về trong `main`
+#### Xử lý lỗi do `run` trả về trong `main` {#handling-errors-returned-from-run-in-main}
 
 Chúng ta sẽ kiểm tra lỗi và xử lý chúng bằng một kỹ thuật tương tự kỹ thuật chúng ta đã dùng với `Config::build` trong Listing 12-10, nhưng có một chút khác biệt:
 
@@ -239,7 +239,7 @@ Chúng ta dùng `if let` thay vì `unwrap_or_else` để kiểm tra xem `run` c�
 
 Thân của `if let` và các hàm `unwrap_or_else` giống nhau trong cả hai trường hợp: chúng ta in lỗi và thoát.
 
-### Tách mã thành một Library Crate
+### Tách mã thành một Library Crate {#splitting-code-into-a-library-crate}
 
 Dự án `minigrep` của chúng ta đang trông ổn cho đến giờ! Giờ chúng ta sẽ tách file _src/main.rs_ và đặt một số mã vào file _src/lib.rs_. Nhờ vậy, chúng ta có thể kiểm thử mã và có một file _src/main.rs_ với ít trách nhiệm hơn.
 

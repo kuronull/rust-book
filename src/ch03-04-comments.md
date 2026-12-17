@@ -1,4 +1,4 @@
-## Chú thích
+## Chú thích {#comments}
 
 Mọi lập trình viên đều cố gắng làm cho mã của mình dễ hiểu, nhưng đôi khi cần giải
 thích thêm. Trong những trường hợp này, lập trình viên để lại các _chú thích_

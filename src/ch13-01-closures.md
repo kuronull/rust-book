@@ -3,7 +3,7 @@
 <a id="closures-anonymous-functions-that-can-capture-their-environment"></a>
 <a id="closures-anonymous-functions-that-capture-their-environment"></a>
 
-## Closure
+## Closure {#closures}
 
 Closure của Rust là các hàm ẩn danh mà bạn có thể lưu trong một biến hoặc truyền làm đối số cho các hàm khác. Bạn có thể tạo closure ở một nơi rồi gọi closure ở nơi khác để đánh giá nó trong một ngữ cảnh khác. Không giống hàm, closure có thể nắm bắt (capture) giá trị từ phạm vi mà chúng được định nghĩa. Chúng ta sẽ minh họa cách các tính năng closure này cho phép tái sử dụng mã và tùy chỉnh hành vi.
 
@@ -14,7 +14,7 @@ Closure của Rust là các hàm ẩn danh mà bạn có thể lưu trong một 
 <a id="refactoring-with-closures-to-store-code"></a>
 <a id="capturing-the-environment-with-closures"></a>
 
-### Nắm bắt môi trường
+### Nắm bắt môi trường {#capturing-the-environment}
 
 Trước tiên chúng ta sẽ xem xét cách dùng closure để nắm bắt các giá trị từ môi trường chúng được định nghĩa để dùng sau. Đây là kịch bản: thỉnh thoảng, công ty áo thun của chúng ta tặng một chiếc áo độc quyền, phiên bản giới hạn cho ai đó trong danh sách gửi thư của chúng ta như một chương trình khuyến mãi. Những người trong danh sách gửi thư có thể tùy chọn thêm màu yêu thích của họ vào hồ sơ. Nếu người được chọn nhận áo miễn phí có đặt màu yêu thích, họ nhận áo màu đó. Nếu người đó chưa chỉ định màu yêu thích, họ nhận màu mà công ty hiện có nhiều nhất.
 
@@ -46,7 +46,7 @@ Một khía cạnh thú vị ở đây là chúng ta đã truyền một closure
 
 <a id="closure-type-inference-and-annotation"></a>
 
-### Suy luận và chú thích kiểu của Closure
+### Suy luận và chú thích kiểu của Closure {#inferring-and-annotating-closure-types}
 
 Có thêm những khác biệt giữa hàm và closure. Closure thường không yêu cầu bạn chú thích kiểu của các tham số hoặc giá trị trả về như các hàm `fn`. Chú thích kiểu là bắt buộc trên hàm vì các kiểu là một phần của giao diện tường minh được phơi bày cho người dùng của bạn. Định nghĩa giao diện này một cách cứng nhắc là quan trọng để đảm bảo mọi người đồng ý về loại giá trị mà một hàm dùng và trả về. Ngược lại, closure không được dùng trong một giao diện được phơi bày như thế này: chúng được lưu trong biến, và được dùng mà không đặt tên và phơi bày chúng cho người dùng thư viện của chúng ta.
 
@@ -91,7 +91,7 @@ Trình biên dịch cho chúng ta lỗi này:
 
 Lần đầu tiên chúng ta gọi `example_closure` với giá trị `String`, trình biên dịch suy ra kiểu của `x` và kiểu trả về của closure là `String`. Các kiểu đó sau đó bị khóa vào closure trong `example_closure`, và chúng ta nhận lỗi kiểu khi lần tiếp theo cố dùng một kiểu khác với cùng closure.
 
-### Nắm bắt tham chiếu hoặc chuyển Ownership
+### Nắm bắt tham chiếu hoặc chuyển Ownership {#capturing-references-or-moving-ownership}
 
 Closure có thể nắm bắt giá trị từ môi trường của chúng theo ba cách, ánh xạ trực tiếp đến ba cách một hàm có thể nhận một tham số: mượn bất biến, mượn khả biến, và nhận ownership. Closure sẽ quyết định dùng cách nào trong số này dựa trên điều thân hàm làm với các giá trị được nắm bắt.
 
@@ -152,7 +152,7 @@ Chúng ta tạo một thread mới, đưa cho thread một closure để chạy 
 <a id="moving-captured-values-out-of-the-closure-and-the-fn-traits"></a>
 <a id="moving-captured-values-out-of-closures-and-the-fn-traits"></a>
 
-### Chuyển giá trị đã nắm bắt ra khỏi Closure
+### Chuyển giá trị đã nắm bắt ra khỏi Closure {#moving-captured-values-out-of-closures}
 
 Một khi closure đã nắm bắt một tham chiếu hoặc nắm bắt ownership của một giá trị từ môi trường nơi closure được định nghĩa (do đó ảnh hưởng đến thứ gì, nếu có, được move _vào_ closure), mã trong thân closure xác định điều gì xảy ra với các tham chiếu hoặc giá trị khi closure được đánh giá sau đó (do đó ảnh hưởng đến thứ gì, nếu có, được move _ra khỏi_ closure).
 

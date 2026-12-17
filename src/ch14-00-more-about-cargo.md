@@ -1,4 +1,4 @@
-# Tìm hiểu thêm về Cargo và Crates.io
+# Tìm hiểu thêm về Cargo và Crates.io {#more-about-cargo-and-cratesio}
 
 Cho đến giờ, chúng ta mới chỉ dùng các tính năng cơ bản nhất của Cargo để build, chạy và kiểm thử mã của mình, nhưng nó có thể làm nhiều hơn thế rất nhiều. Trong chương này, chúng ta sẽ thảo luận một số tính năng khác, nâng cao hơn của nó để cho bạn thấy cách làm những việc sau:
 

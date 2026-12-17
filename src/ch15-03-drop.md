@@ -1,4 +1,4 @@
-## Chạy mã khi dọn dẹp với Trait `Drop`
+## Chạy mã khi dọn dẹp với Trait `Drop` {#running-code-on-cleanup-with-the-drop-trait}
 
 Trait thứ hai quan trọng với mẫu con trỏ thông minh là `Drop`, cho phép bạn tùy chỉnh điều xảy ra khi một giá trị sắp đi ra khỏi phạm vi. Bạn có thể cung cấp một cài đặt cho trait `Drop` trên bất kỳ kiểu nào, và mã đó có thể được dùng để giải phóng tài nguyên như file hoặc kết nối mạng.
 

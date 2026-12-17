@@ -1,11 +1,11 @@
-## Luồng điều khiển
+## Luồng điều khiển {#control-flow}
 
 Khả năng chạy một đoạn mã tùy thuộc vào việc một điều kiện có `true` hay không và
 khả năng chạy lặp đi lặp lại một đoạn mã khi một điều kiện là `true` là những khối
 xây dựng cơ bản trong hầu hết các ngôn ngữ lập trình. Các cấu trúc phổ biến nhất cho
 phép bạn điều khiển luồng thực thi của mã Rust là biểu thức `if` và vòng lặp.
 
-### Biểu thức `if`
+### Biểu thức `if` {#if-expressions}
 
 Biểu thức `if` cho phép bạn rẽ nhánh mã tùy theo các điều kiện. Bạn đưa ra một điều
 kiện rồi nói, “Nếu điều kiện này được thỏa mãn, hãy chạy khối mã này. Nếu điều kiện
@@ -81,7 +81,7 @@ chúng ta có thể đổi biểu thức `if` thành như sau:
 
 Chạy mã này sẽ in `number was something other than zero`.
 
-#### Xử lý nhiều điều kiện với `else if`
+#### Xử lý nhiều điều kiện với `else if` {#handling-multiple-conditions-with-else-if}
 
 Bạn có thể dùng nhiều điều kiện bằng cách kết hợp `if` và `else` trong một biểu thức
 `else if`. Ví dụ:
@@ -109,7 +109,7 @@ Dùng quá nhiều biểu thức `else if` có thể làm mã rối, nên nếu 
 bạn có thể muốn tái cấu trúc mã. Chương 6 mô tả một cấu trúc rẽ nhánh mạnh mẽ của Rust
 tên là `match` cho các trường hợp này.
 
-#### Dùng `if` trong câu lệnh `let`
+#### Dùng `if` trong câu lệnh `let` {#using-if-in-a-let-statement}
 
 Vì `if` là một biểu thức, chúng ta có thể dùng nó ở vế phải của câu lệnh `let` để gán
 kết quả cho một biến, như trong Listing 3-2.
@@ -157,7 +157,7 @@ Rust cần biết chắc chắn tại thời điểm biên dịch biến `number
 trình biên dịch sẽ phức tạp hơn và đưa ra ít đảm bảo hơn về mã nếu nó phải theo dõi
 nhiều kiểu giả định cho bất kỳ biến nào.
 
-### Lặp lại với vòng lặp
+### Lặp lại với vòng lặp {#repetition-with-loops}
 
 Việc thực thi một khối mã nhiều lần thường rất hữu ích. Cho tác vụ này, Rust cung cấp
 một số _vòng lặp (loop)_, sẽ chạy qua đoạn mã bên trong thân vòng lặp đến hết rồi bắt
@@ -165,7 +165,7 @@ một số _vòng lặp (loop)_, sẽ chạy qua đoạn mã bên trong thân v�
 
 Rust có ba loại vòng lặp: `loop`, `while` và `for`. Hãy thử từng loại.
 
-#### Lặp mã với `loop`
+#### Lặp mã với `loop` {#repeating-code-with-loop}
 
 Từ khóa `loop` bảo Rust thực thi một khối mã lặp đi lặp lại mãi mãi hoặc cho đến khi
 bạn nói rõ cho nó dừng.
@@ -216,7 +216,7 @@ Chúng ta cũng đã dùng `continue` trong trò chơi đoán số, trong một 
 trình bỏ qua mọi mã còn lại trong lần lặp hiện tại của vòng lặp và chuyển sang lần lặp
 tiếp theo.
 
-#### Trả về giá trị từ vòng lặp
+#### Trả về giá trị từ vòng lặp {#returning-values-from-loops}
 
 Một trong những công dụng của `loop` là thử lại một thao tác mà bạn biết có thể thất bại,
 chẳng hạn kiểm tra xem một thread đã hoàn thành công việc chưa. Bạn cũng có thể cần
@@ -241,7 +241,7 @@ hiện tại, `return` luôn thoát hàm hiện tại.
 <!-- Old headings. Do not remove or links may break. -->
 <a id="loop-labels-to-disambiguate-between-multiple-loops"></a>
 
-#### Phân biệt bằng nhãn vòng lặp
+#### Phân biệt bằng nhãn vòng lặp {#disambiguating-with-loop-labels}
 
 Nếu bạn có các vòng lặp lồng nhau, `break` và `continue` áp dụng cho vòng lặp trong cùng
 tại điểm đó. Bạn có thể tùy chọn chỉ định một _nhãn vòng lặp (loop label)_ trên một vòng
@@ -264,7 +264,7 @@ trong. Câu lệnh `break 'counting_up;` sẽ thoát vòng lặp ngoài. Đoạn
 <!-- Old headings. Do not remove or links may break. -->
 <a id="conditional-loops-with-while"></a>
 
-#### Đơn giản hóa vòng lặp có điều kiện với while
+#### Đơn giản hóa vòng lặp có điều kiện với while {#streamlining-conditional-loops-with-while}
 
 Một chương trình thường cần đánh giá một điều kiện trong vòng lặp. Trong khi điều kiện là
 `true`, vòng lặp chạy. Khi điều kiện không còn là `true`, chương trình gọi `break`, dừng
@@ -286,7 +286,7 @@ Cấu trúc này loại bỏ rất nhiều tầng lồng nhau vốn cần thiế
 `else` và `break`, và nó rõ ràng hơn. Trong khi một điều kiện được tính ra `true`, mã
 chạy; ngược lại, nó thoát vòng lặp.
 
-#### Duyệt qua một collection với `for`
+#### Duyệt qua một collection với `for` {#looping-through-a-collection-with-for}
 
 Bạn có thể chọn dùng cấu trúc `while` để lặp qua các phần tử của một collection, chẳng
 hạn một array. Ví dụ, vòng lặp trong Listing 3-4 in từng phần tử trong array `a`.
@@ -353,7 +353,7 @@ chúng ta chưa nói đến, `rev`, để đảo ngược range:
 
 Đoạn mã này đẹp hơn một chút, phải không?
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Bạn đã làm được! Đây là một chương khá dài: bạn đã học về biến, kiểu dữ liệu vô hướng và
 phức hợp, hàm, chú thích, biểu thức `if` và vòng lặp! Để thực hành các khái niệm đã thảo

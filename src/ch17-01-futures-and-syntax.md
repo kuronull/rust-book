@@ -1,4 +1,4 @@
-## Future và cú pháp Async
+## Future và cú pháp Async {#futures-and-the-async-syntax}
 
 Các yếu tố chính của lập trình bất đồng bộ trong Rust là _future_ và các từ khóa `async` và `await` của Rust.
 
@@ -12,7 +12,7 @@ Khi viết Rust async, chúng ta dùng các từ khóa `async` và `await` hầu
 
 Tất cả điều này có thể hơi trừu tượng, nên hãy viết chương trình async đầu tiên của chúng ta: một web scraper nhỏ. Chúng ta sẽ truyền hai URL từ dòng lệnh, lấy cả hai đồng thời, và trả về kết quả của URL nào hoàn thành trước. Ví dụ này sẽ có khá nhiều cú pháp mới, nhưng đừng lo—chúng ta sẽ giải thích mọi thứ bạn cần biết khi đi.
 
-## Chương trình Async đầu tiên của chúng ta
+## Chương trình Async đầu tiên của chúng ta {#our-first-async-program}
 
 Để giữ trọng tâm của chương này vào việc học async thay vì xoay xở các phần của hệ sinh thái, chúng tôi đã tạo crate `trpl` (`trpl` là viết tắt của “The Rust Programming Language”). Nó tái xuất tất cả các kiểu, trait và hàm bạn sẽ cần, chủ yếu từ các crate [`futures`][futures-crate]<!-- ignore --> và [`tokio`][tokio]<!-- ignore -->. Crate `futures` là ngôi nhà chính thức cho việc thử nghiệm của Rust với mã async, và thực ra là nơi trait `Future` ban đầu được thiết kế. Tokio là runtime async được dùng rộng rãi nhất trong Rust hiện nay, đặc biệt cho ứng dụng web. Có những runtime tuyệt vời khác, và chúng có thể phù hợp hơn với mục đích của bạn. Chúng tôi dùng crate `tokio` bên dưới cho `trpl` vì nó được kiểm thử tốt và được dùng rộng rãi.
 
@@ -28,7 +28,7 @@ $ cargo add trpl
 
 Giờ chúng ta có thể dùng các phần khác nhau do `trpl` cung cấp để viết chương trình async đầu tiên của chúng ta. Chúng ta sẽ xây dựng một công cụ dòng lệnh nhỏ lấy hai trang web, lấy phần tử `<title>` từ mỗi trang, và in ra tiêu đề của trang nào hoàn thành toàn bộ quá trình đó trước.
 
-### Định nghĩa hàm page_title
+### Định nghĩa hàm page_title {#defining-the-page_title-function}
 
 Hãy bắt đầu bằng việc viết một hàm nhận URL của một trang làm tham số, thực hiện một yêu cầu tới nó, và trả về văn bản của phần tử `<title>` (xem Listing 17-1).
 
@@ -93,7 +93,7 @@ Giờ chúng ta có thể gọi `page_title` trong `main`.
 
 <a id ="determining-a-single-pages-title"></a>
 
-### Thực thi một hàm Async với Runtime
+### Thực thi một hàm Async với Runtime {#executing-an-async-function-with-a-runtime}
 
 Để bắt đầu, chúng ta sẽ lấy tiêu đề của một trang đơn, như trong Listing 17-3. Đáng tiếc là mã này chưa biên dịch được.
 
@@ -147,7 +147,7 @@ Khi chạy mã này, chúng ta nhận hành vi mà chúng ta ban đầu mong đ�
 cd listings/ch17-async-await/listing-17-04
 cargo build # skip all the build noise
 cargo run -- "https://www.rust-lang.org"
-# copy the output here
+# copy the output here {#copy-the-output-here}
 -->
 
 ```console
@@ -180,7 +180,7 @@ Giờ hãy ghép các phần này lại với nhau và xem cách chúng ta có t
 
 <a id="racing-our-two-urls-against-each-other"></a>
 
-### Cho hai URL đua nhau một cách đồng thời
+### Cho hai URL đua nhau một cách đồng thời {#racing-two-urls-against-each-other-concurrently}
 
 Trong Listing 17-5, chúng ta gọi `page_title` với hai URL khác nhau được truyền từ dòng lệnh và cho chúng đua nhau bằng cách chọn future nào hoàn thành trước.
 

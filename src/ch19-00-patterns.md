@@ -1,4 +1,4 @@
-# Pattern và việc khớp mẫu
+# Pattern và việc khớp mẫu {#patterns-and-matching}
 
 Pattern là một cú pháp đặc biệt trong Rust để khớp với cấu trúc của các kiểu, cả phức tạp lẫn đơn giản. Dùng pattern kết hợp với biểu thức `match` và các cấu trúc khác cho bạn nhiều quyền kiểm soát hơn đối với luồng điều khiển của chương trình. Một pattern bao gồm một số kết hợp của những thứ sau:
 

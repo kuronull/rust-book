@@ -1,4 +1,4 @@
-## Nên `panic!` hay không nên `panic!`
+## Nên `panic!` hay không nên `panic!` {#to-panic-or-not-to-panic}
 
 Vậy, làm thế nào để bạn quyết định khi nào nên gọi `panic!` và khi nào nên trả về `Result`? Khi mã panic, không có cách nào để phục hồi. Bạn có thể gọi `panic!` cho bất kỳ tình huống lỗi nào, dù có cách khả dĩ để phục hồi hay không, nhưng khi đó bạn đang
 đưa ra quyết định rằng một tình huống là không thể phục hồi thay cho mã gọi. Khi bạn chọn trả về một giá trị `Result`, bạn cho mã gọi các lựa chọn. Mã gọi có thể chọn cố phục hồi theo cách phù hợp với tình huống của nó, hoặc nó có thể quyết định rằng một giá
@@ -7,7 +7,7 @@ trị `Err` trong trường hợp này là không thể phục hồi, nên nó c
 Trong các tình huống như ví dụ, mã nguyên mẫu (prototype) và kiểm thử, viết mã panic thay vì trả về `Result` là phù hợp hơn. Hãy khám phá lý do, rồi thảo luận các tình huống mà trình biên dịch không thể biết rằng thất bại là bất khả thi, nhưng bạn với tư cách con người
 thì biết. Chương sẽ kết thúc với một số hướng dẫn chung về cách quyết định có nên panic trong mã thư viện hay không.
 
-### Ví dụ, mã nguyên mẫu và kiểm thử
+### Ví dụ, mã nguyên mẫu và kiểm thử {#examples-prototype-code-and-tests}
 
 Khi bạn viết một ví dụ để minh họa một khái niệm nào đó, việc bao gồm cả mã xử lý lỗi vững chắc có thể làm ví dụ kém rõ ràng. Trong các ví dụ, người ta hiểu rằng một lời gọi đến phương thức như `unwrap` có thể panic chỉ là chỗ giữ chỗ cho cách bạn muốn ứng dụng của mình
 xử lý lỗi, vốn có thể khác nhau tùy theo phần còn lại của mã đang làm gì.
@@ -20,7 +20,7 @@ Nếu một lời gọi phương thức thất bại trong một bài kiểm th�
 
 <a id="cases-in-which-you-have-more-information-than-the-compiler"></a>
 
-### Khi bạn có nhiều thông tin hơn trình biên dịch
+### Khi bạn có nhiều thông tin hơn trình biên dịch {#when-you-have-more-information-than-the-compiler}
 
 Gọi `expect` cũng là phù hợp khi bạn có một logic khác đảm bảo rằng `Result` sẽ có giá trị `Ok`, nhưng logic đó không phải thứ trình biên dịch hiểu được. Bạn vẫn sẽ có một giá trị `Result` cần xử lý: thao tác bạn đang gọi nhìn chung vẫn có khả năng thất bại, dù nó bất khả thi
 về mặt logic trong tình huống cụ thể của bạn. Nếu bạn có thể đảm bảo bằng cách kiểm tra mã thủ công rằng bạn sẽ không bao giờ có variant `Err`, hoàn toàn chấp nhận được khi gọi `expect` và ghi lại lý do bạn nghĩ mình sẽ không bao giờ có variant `Err` trong văn bản đối số. Đây là
@@ -35,7 +35,7 @@ Chúng ta đang tạo một instance `IpAddr` bằng cách phân tích một chu
 vào chương trình và do đó _có_ khả năng thất bại, chúng ta chắc chắn sẽ muốn xử lý `Result` theo cách vững chắc hơn. Việc nhắc đến giả định rằng địa chỉ IP này được viết cứng sẽ nhắc chúng ta đổi `expect` thành mã xử lý lỗi tốt hơn nếu, trong tương lai, chúng ta cần lấy địa chỉ
 IP từ nguồn khác.
 
-### Hướng dẫn xử lý lỗi
+### Hướng dẫn xử lý lỗi {#guidelines-for-error-handling}
 
 Nên cho mã của bạn panic khi có khả năng mã của bạn rơi vào trạng thái xấu. Trong ngữ cảnh này, _trạng thái xấu (bad state)_ là khi một giả định, đảm bảo, hợp đồng hoặc bất biến nào đó đã bị phá vỡ, chẳng hạn khi các giá trị không hợp lệ, các giá trị mâu thuẫn, hoặc các giá trị bị
 thiếu được truyền cho mã của bạn—cộng với một hoặc nhiều điều sau:
@@ -63,7 +63,7 @@ thể tiếp tục logic mã của mình khi biết rằng trình biên dịch �
 
 <a id="creating-custom-types-for-validation"></a>
 
-### Kiểu tùy chỉnh để kiểm tra tính hợp lệ
+### Kiểu tùy chỉnh để kiểm tra tính hợp lệ {#custom-types-for-validation}
 
 Hãy đưa ý tưởng dùng hệ thống kiểu của Rust để đảm bảo chúng ta có một giá trị hợp lệ đi thêm một bước và xem xét việc tạo một kiểu tùy chỉnh để kiểm tra tính hợp lệ. Hãy nhớ trò chơi đoán số ở Chương 2 trong đó mã của chúng ta yêu cầu người dùng đoán một số từ 1 đến 100. Chúng ta chưa bao giờ
 kiểm tra rằng dự đoán của người dùng nằm giữa các số đó trước khi so sánh nó với số bí mật; chúng ta chỉ kiểm tra rằng dự đoán là số dương. Trong trường hợp này, hậu quả không quá nghiêm trọng: kết quả “Too high” hoặc “Too low” của chúng ta vẫn đúng. Nhưng sẽ là một cải tiến hữu ích nếu
@@ -109,7 +109,7 @@ Tiếp theo, chúng ta cài đặt một phương thức tên `value` mượn `s
 
 Một hàm có tham số hoặc chỉ trả về các số từ 1 đến 100 khi đó có thể khai báo trong chữ ký của nó rằng nó nhận hoặc trả về một `Guess` thay vì một `i32` và sẽ không cần thực hiện bất kỳ bước kiểm tra bổ sung nào trong thân hàm.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Các tính năng xử lý lỗi của Rust được thiết kế để giúp bạn viết mã vững chắc hơn. Macro `panic!` báo hiệu rằng chương trình của bạn đang ở trạng thái nó không thể xử lý và cho phép bạn bảo tiến trình dừng lại thay vì cố tiếp tục với các giá trị không hợp lệ hoặc không chính xác. Enum
 `Result` dùng hệ thống kiểu của Rust để cho biết các thao tác có thể thất bại theo cách mà mã của bạn có thể phục hồi. Bạn có thể dùng `Result` để cho mã gọi mã của bạn biết rằng nó cũng cần xử lý khả năng thành công hoặc thất bại. Dùng `panic!` và `Result` trong các tình huống phù

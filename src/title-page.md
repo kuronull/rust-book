@@ -1,4 +1,4 @@
-# Ngôn ngữ lập trình Rust
+# Ngôn ngữ lập trình Rust {#the-rust-programming-language}
 
 _của Steve Klabnik, Carol Nichols và Chris Krycho, cùng với sự đóng góp của
 cộng đồng Rust_

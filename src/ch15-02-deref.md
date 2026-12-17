@@ -3,7 +3,7 @@
 <a id="treating-smart-pointers-like-regular-references-with-the-deref-trait"></a>
 <a id="treating-smart-pointers-like-regular-references-with-deref"></a>
 
-## Xem con trỏ thông minh như tham chiếu thông thường
+## Xem con trỏ thông minh như tham chiếu thông thường {#treating-smart-pointers-like-regular-references}
 
 Cài đặt trait `Deref` cho phép bạn tùy chỉnh hành vi của _toán tử giải tham chiếu (dereference operator)_ `*` (đừng nhầm với toán tử nhân hay toán tử glob). Bằng cách cài đặt `Deref` sao cho một con trỏ thông minh có thể được đối xử như một tham chiếu thông thường, bạn có thể viết mã hoạt động trên tham chiếu và dùng mã đó với cả con trỏ thông minh.
 
@@ -14,7 +14,7 @@ Trước tiên hãy xem toán tử giải tham chiếu hoạt động thế nào
 <a id="following-the-pointer-to-the-value-with-the-dereference-operator"></a>
 <a id="following-the-pointer-to-the-value"></a>
 
-### Lần theo tham chiếu đến giá trị
+### Lần theo tham chiếu đến giá trị {#following-the-reference-to-the-value}
 
 Một tham chiếu thông thường là một loại con trỏ, và một cách để nghĩ về con trỏ là như một mũi tên đến một giá trị được lưu ở nơi khác. Trong Listing 15-6, chúng ta tạo một tham chiếu đến một giá trị `i32` rồi dùng toán tử giải tham chiếu để lần theo tham chiếu đến giá trị.
 
@@ -36,7 +36,7 @@ Nếu chúng ta cố viết `assert_eq!(5, y);` thay thế, chúng ta sẽ nhậ
 
 So sánh một số và một tham chiếu đến một số không được phép vì chúng là các kiểu khác nhau. Chúng ta phải dùng toán tử giải tham chiếu để lần theo tham chiếu đến giá trị mà nó đang trỏ tới.
 
-### Dùng `Box<T>` như một tham chiếu
+### Dùng `Box<T>` như một tham chiếu {#using-box-like-a-reference}
 
 Chúng ta có thể viết lại mã trong Listing 15-6 để dùng `Box<T>` thay vì tham chiếu; toán tử giải tham chiếu dùng trên `Box<T>` trong Listing 15-7 hoạt động theo cùng cách như toán tử giải tham chiếu dùng trên tham chiếu trong Listing 15-6.
 
@@ -50,7 +50,7 @@ Chúng ta có thể viết lại mã trong Listing 15-6 để dùng `Box<T>` tha
 
 Điểm khác biệt chính giữa Listing 15-7 và Listing 15-6 là ở đây chúng ta đặt `y` là một instance của một box trỏ đến một giá trị đã sao chép của `x` thay vì một tham chiếu trỏ đến giá trị của `x`. Trong khẳng định cuối, chúng ta có thể dùng toán tử giải tham chiếu để lần theo con trỏ của box theo cùng cách như khi `y` là một tham chiếu. Tiếp theo, chúng ta sẽ khám phá điều gì đặc biệt về `Box<T>` cho phép chúng ta dùng toán tử giải tham chiếu bằng cách định nghĩa kiểu box của riêng chúng ta.
 
-### Định nghĩa con trỏ thông minh của riêng chúng ta
+### Định nghĩa con trỏ thông minh của riêng chúng ta {#defining-our-own-smart-pointer}
 
 Hãy xây dựng một kiểu bọc tương tự kiểu `Box<T>` do thư viện chuẩn cung cấp để trải nghiệm các kiểu con trỏ thông minh hoạt động khác tham chiếu thế nào theo mặc định. Sau đó, chúng ta sẽ xem cách thêm khả năng dùng toán tử giải tham chiếu.
 
@@ -90,7 +90,7 @@ Kiểu `MyBox<T>` của chúng ta không thể được giải tham chiếu vì 
 
 <a id="treating-a-type-like-a-reference-by-implementing-the-deref-trait"></a>
 
-### Cài đặt trait `Deref`
+### Cài đặt trait `Deref` {#implementing-the-deref-trait}
 
 Như đã thảo luận trong [“Cài đặt một Trait trên một kiểu”][impl-trait]<!-- ignore --> ở Chương 10, để cài đặt một trait chúng ta cần cung cấp các cài đặt cho các phương thức bắt buộc của trait. Trait `Deref`, do thư viện chuẩn cung cấp, yêu cầu chúng ta cài đặt một phương thức tên `deref` mượn `self` và trả về một tham chiếu đến dữ liệu bên trong. Listing 15-10 chứa một cài đặt của `Deref` để thêm vào định nghĩa của `MyBox<T>`.
 
@@ -125,7 +125,7 @@ Lưu ý rằng toán tử `*` được thay thế bằng một lời gọi phư�
 <a id="implicit-deref-coercions-with-functions-and-methods"></a>
 <a id="using-deref-coercions-in-functions-and-methods"></a>
 
-### Dùng Deref Coercion trong hàm và phương thức
+### Dùng Deref Coercion trong hàm và phương thức {#using-deref-coercion-in-functions-and-methods}
 
 _Deref coercion_ chuyển một tham chiếu đến một kiểu cài đặt trait `Deref` thành một tham chiếu đến một kiểu khác. Ví dụ, deref coercion có thể chuyển `&String` thành `&str` vì `String` cài đặt trait `Deref` sao cho nó trả về `&str`. Deref coercion là một tiện ích Rust thực hiện trên các đối số của hàm và phương thức, và nó chỉ hoạt động trên các kiểu cài đặt trait `Deref`. Nó xảy ra tự động khi chúng ta truyền một tham chiếu đến giá trị của một kiểu cụ thể làm đối số cho một hàm hoặc phương thức không khớp với kiểu tham số trong định nghĩa hàm hoặc phương thức. Một chuỗi các lời gọi phương thức `deref` chuyển kiểu chúng ta cung cấp thành kiểu mà tham số cần.
 
@@ -171,7 +171,7 @@ Khi trait `Deref` được định nghĩa cho các kiểu liên quan, Rust sẽ 
 
 <a id="how-deref-coercion-interacts-with-mutability"></a>
 
-### Xử lý Deref Coercion với tham chiếu khả biến
+### Xử lý Deref Coercion với tham chiếu khả biến {#handling-deref-coercion-with-mutable-references}
 
 Tương tự cách bạn dùng trait `Deref` để ghi đè toán tử `*` trên các tham chiếu bất biến, bạn có thể dùng trait `DerefMut` để ghi đè toán tử `*` trên các tham chiếu khả biến.
 

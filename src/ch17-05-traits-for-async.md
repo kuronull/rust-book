@@ -2,7 +2,7 @@
 
 <a id="digging-into-the-traits-for-async"></a>
 
-## Tìm hiểu kỹ hơn về các Trait dành cho Async
+## Tìm hiểu kỹ hơn về các Trait dành cho Async {#a-closer-look-at-the-traits-for-async}
 
 Xuyên suốt chương này, chúng ta đã dùng các trait `Future`, `Stream` và `StreamExt` theo nhiều cách khác nhau. Tuy nhiên, cho đến giờ, chúng ta đã tránh đi quá sâu vào chi tiết cách chúng hoạt động hoặc cách chúng khớp với nhau, điều này ổn hầu hết thời gian cho công việc Rust hằng ngày của bạn. Tuy nhiên, đôi khi bạn sẽ gặp những tình huống cần hiểu thêm một số chi tiết của các trait này, cùng với kiểu `Pin` và trait `Unpin`. Trong mục này, chúng ta sẽ đào sâu vừa đủ để giúp trong những kịch bản đó, vẫn để phần đào sâu _thực sự_ cho các tài liệu khác.
 
@@ -10,7 +10,7 @@ Xuyên suốt chương này, chúng ta đã dùng các trait `Future`, `Stream` 
 
 <a id="future"></a>
 
-### Trait `Future`
+### Trait `Future` {#the-future-trait}
 
 Hãy bắt đầu bằng việc xem kỹ hơn cách trait `Future` hoạt động. Đây là cách Rust định nghĩa nó:
 
@@ -82,7 +82,7 @@ Các chi tiết chính xác về cách một runtime làm điều đó nằm ngo
 <a id="pinning-and-the-pin-and-unpin-traits"></a>
 <a id="the-pin-and-unpin-traits"></a>
 
-### Kiểu `Pin` và trait `Unpin`
+### Kiểu `Pin` và trait `Unpin` {#the-pin-type-and-the-unpin-trait}
 
 Quay lại Listing 17-13, chúng ta đã dùng macro `trpl::join!` để chờ ba future. Tuy nhiên, thường có một collection như vector chứa một số lượng future nào đó mà sẽ không biết cho đến lúc chạy. Hãy đổi Listing 17-13 thành mã trong Listing 17-23 đặt ba future vào một vector và gọi hàm `trpl::join_all` thay thế, chưa biên dịch được.
 
@@ -257,7 +257,7 @@ Ví dụ này giờ biên dịch và chạy, và chúng ta có thể thêm hoặ
 >
 > Nếu bạn muốn hiểu mọi thứ hoạt động ở bên dưới chi tiết hơn nữa, hãy xem Chương [2][under-the-hood]<!-- ignore --> và [4][pinning]<!-- ignore --> của [_Asynchronous Programming in Rust_][async-book].
 
-### Trait `Stream`
+### Trait `Stream` {#the-stream-trait}
 
 Giờ bạn đã nắm sâu hơn về các trait `Future`, `Pin` và `Unpin`, chúng ta có thể chuyển sự chú ý sang trait `Stream`. Như bạn đã học trước đó trong chương, stream tương tự iterator bất đồng bộ. Tuy nhiên, không giống `Iterator` và `Future`, `Stream` không có định nghĩa trong thư viện chuẩn tại thời điểm viết, nhưng _có_ một định nghĩa rất phổ biến từ crate `futures` được dùng khắp hệ sinh thái.
 

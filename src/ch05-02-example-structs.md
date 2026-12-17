@@ -1,4 +1,4 @@
-## Một chương trình ví dụ dùng struct
+## Một chương trình ví dụ dùng struct {#an-example-program-using-structs}
 
 Để hiểu khi nào chúng ta có thể muốn dùng struct, hãy viết một chương trình tính diện tích của một hình chữ nhật. Chúng ta
 sẽ bắt đầu bằng cách dùng các biến đơn lẻ rồi tái cấu trúc chương trình cho đến khi chúng ta dùng struct thay thế.
@@ -35,7 +35,7 @@ chương trình cho thấy rõ các tham số này có liên quan với nhau. Nh
 hơn. Chúng ta đã thảo luận một cách có thể làm điều đó ở mục [“Kiểu Tuple”][the-tuple-type]<!-- ignore --> của Chương 3: bằng
 cách dùng tuple.
 
-### Tái cấu trúc bằng Tuple
+### Tái cấu trúc bằng Tuple {#refactoring-with-tuples}
 
 Listing 5-9 cho thấy một phiên bản khác của chương trình dùng tuple.
 
@@ -59,7 +59,7 @@ tìm hiểu và ghi nhớ nếu họ dùng mã của chúng ta. Vì chúng ta ch
 
 <a id="refactoring-with-structs-adding-more-meaning"></a>
 
-### Tái cấu trúc bằng Struct
+### Tái cấu trúc bằng Struct {#refactoring-with-structs}
 
 Chúng ta dùng struct để thêm ý nghĩa bằng cách gắn nhãn cho dữ liệu. Chúng ta có thể biến tuple đang dùng thành một struct có tên cho toàn
 bộ cũng như tên cho từng phần, như trong Listing 5-10.
@@ -89,7 +89,7 @@ muốn: Tính diện tích của `Rectangle`, dùng các trường `width` và `
 
 <a id="adding-useful-functionality-with-derived-traits"></a>
 
-### Thêm chức năng bằng các Trait được derive
+### Thêm chức năng bằng các Trait được derive {#adding-functionality-with-derived-traits}
 
 Sẽ rất hữu ích nếu có thể in một instance của `Rectangle` khi chúng ta đang gỡ lỗi chương trình và xem giá trị của tất cả các trường. Listing
 5-11 thử dùng [macro `println!`][println]<!-- ignore --> như chúng ta đã dùng ở các chương trước. Tuy nhiên, cách này sẽ không chạy được.

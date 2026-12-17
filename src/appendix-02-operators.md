@@ -1,8 +1,8 @@
-## Phụ lục B: Toán tử và ký hiệu
+## Phụ lục B: Toán tử và ký hiệu {#appendix-b-operators-and-symbols}
 
 Phụ lục này chứa một bảng thuật ngữ về cú pháp của Rust, bao gồm các toán tử và những ký hiệu khác xuất hiện riêng lẻ hoặc trong ngữ cảnh của đường dẫn, generic, trait bound, macro, thuộc tính, chú thích, tuple và dấu ngoặc.
 
-### Toán tử
+### Toán tử {#operators}
 
 Bảng B-1 chứa các toán tử trong Rust, một ví dụ về cách toán tử xuất hiện trong ngữ cảnh, một giải thích ngắn, và liệu toán tử đó có thể nạp chồng được hay không. Nếu một toán tử có thể nạp chồng, trait liên quan để nạp chồng toán tử đó được liệt kê.
 
@@ -67,7 +67,7 @@ Bảng B-1 chứa các toán tử trong Rust, một ví dụ về cách toán t�
 | <code>&vert;&vert;</code> | <code>expr &vert;&vert; expr</code>                     | OR logic ngắn mạch                                                    |                |
 | `?`                       | `expr?`                                                 | Lan truyền lỗi                                                        |                |
 
-### Ký hiệu không phải toán tử
+### Ký hiệu không phải toán tử {#non-operator-symbols}
 
 Các bảng sau chứa tất cả các ký hiệu không hoạt động như toán tử; tức là, chúng không hoạt động như một lời gọi hàm hay phương thức.
 

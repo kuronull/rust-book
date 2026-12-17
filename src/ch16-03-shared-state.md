@@ -1,4 +1,4 @@
-## Đồng thời với trạng thái chia sẻ
+## Đồng thời với trạng thái chia sẻ {#shared-state-concurrency}
 
 Truyền thông điệp là một cách tốt để xử lý đồng thời, nhưng không phải cách duy nhất. Một phương pháp khác là để nhiều thread truy cập cùng dữ liệu chia sẻ. Hãy xem lại phần này của khẩu hiệu từ tài liệu ngôn ngữ Go: “Đừng giao tiếp bằng cách chia sẻ bộ nhớ.”
 
@@ -10,7 +10,7 @@ Theo một cách nào đó, channel trong bất kỳ ngôn ngữ lập trình n�
 
 <a id="using-mutexes-to-allow-access-to-data-from-one-thread-at-a-time"></a>
 
-### Kiểm soát truy cập bằng Mutex
+### Kiểm soát truy cập bằng Mutex {#controlling-access-with-mutexes}
 
 _Mutex_ là viết tắt của _mutual exclusion_ (loại trừ lẫn nhau), nghĩa là một mutex chỉ cho phép một thread truy cập một số dữ liệu tại bất kỳ thời điểm nào. Để truy cập dữ liệu trong một mutex, một thread trước tiên phải báo hiệu rằng nó muốn truy cập bằng cách xin lấy lock của mutex. _Lock_ là một cấu trúc dữ liệu là một phần của mutex theo dõi ai hiện có quyền truy cập độc quyền vào dữ liệu. Do đó, mutex được mô tả là _bảo vệ (guarding)_ dữ liệu nó giữ thông qua hệ thống khóa.
 
@@ -23,7 +23,7 @@ Với một phép ẩn dụ thực tế cho mutex, hãy tưởng tượng một 
 
 Quản lý mutex có thể cực kỳ khó để làm đúng, đó là lý do nhiều người nhiệt tình với channel. Tuy nhiên, nhờ hệ thống kiểu và các quy tắc ownership của Rust, bạn không thể khóa và mở khóa sai.
 
-#### API của `Mutex<T>`
+#### API của `Mutex<T>` {#the-api-of-mutex}
 
 Là ví dụ về cách dùng mutex, hãy bắt đầu bằng việc dùng một mutex trong ngữ cảnh đơn luồng, như trong Listing 16-12.
 
@@ -49,7 +49,7 @@ Sau khi drop lock, chúng ta có thể in giá trị mutex và thấy rằng ch�
 
 <a id="sharing-a-mutext-between-multiple-threads"></a>
 
-#### Truy cập chia sẻ vào `Mutex<T>`
+#### Truy cập chia sẻ vào `Mutex<T>` {#shared-access-to-mutex}
 
 Giờ hãy thử chia sẻ một giá trị giữa nhiều thread bằng `Mutex<T>`. Chúng ta sẽ khởi động 10 thread và cho mỗi thread tăng một giá trị đếm lên 1, để bộ đếm đi từ 0 đến 10. Ví dụ trong Listing 16-13 sẽ có một lỗi trình biên dịch, và chúng ta sẽ dùng lỗi đó để tìm hiểu thêm về cách dùng `Mutex<T>` và cách Rust giúp chúng ta dùng nó đúng.
 
@@ -73,7 +73,7 @@ Chúng ta đã gợi ý rằng ví dụ này sẽ không biên dịch được. 
 
 Thông báo lỗi nói rằng giá trị `counter` đã bị move trong lần lặp trước của vòng lặp. Rust đang cho chúng ta biết rằng chúng ta không thể move ownership của lock `counter` vào nhiều thread. Hãy sửa lỗi trình biên dịch bằng phương pháp nhiều ownership mà chúng ta đã thảo luận ở Chương 15.
 
-#### Nhiều Ownership với nhiều Thread
+#### Nhiều Ownership với nhiều Thread {#multiple-ownership-with-multiple-threads}
 
 Ở Chương 15, chúng ta đã đưa một giá trị cho nhiều owner bằng cách dùng con trỏ thông minh `Rc<T>` để tạo một giá trị đếm tham chiếu. Hãy làm tương tự ở đây và xem điều gì xảy ra. Chúng ta sẽ bọc `Mutex<T>` trong `Rc<T>` trong Listing 16-14 và clone `Rc<T>` trước khi move ownership sang thread.
 
@@ -95,7 +95,7 @@ Chà, thông báo lỗi đó rất dài dòng! Đây là phần quan trọng c�
 
 Đáng tiếc là `Rc<T>` không an toàn để chia sẻ giữa các thread. Khi `Rc<T>` quản lý số đếm tham chiếu, nó cộng vào số đếm cho mỗi lời gọi `clone` và trừ khỏi số đếm khi mỗi bản clone bị drop. Nhưng nó không dùng bất kỳ nguyên thủy đồng thời nào để đảm bảo rằng các thay đổi đối với số đếm không thể bị một thread khác ngắt quãng. Điều này có thể dẫn đến số đếm sai—các lỗi tinh vi có thể dẫn đến rò rỉ bộ nhớ hoặc một giá trị bị drop trước khi chúng ta dùng xong. Thứ chúng ta cần là một kiểu giống hệt `Rc<T>`, nhưng thực hiện các thay đổi đối với số đếm tham chiếu theo cách an toàn luồng.
 
-#### Đếm tham chiếu nguyên tử với `Arc<T>`
+#### Đếm tham chiếu nguyên tử với `Arc<T>` {#atomic-reference-counting-with-arc}
 
 May mắn là `Arc<T>` _là_ một kiểu giống `Rc<T>` an toàn để dùng trong các tình huống đồng thời. Chữ _a_ là viết tắt của _atomic_ (nguyên tử), nghĩa là nó là một kiểu _đếm tham chiếu nguyên tử_. Atomic là một loại nguyên thủy đồng thời bổ sung mà chúng ta sẽ không đề cập chi tiết ở đây: xem tài liệu thư viện chuẩn cho [`std::sync::atomic`][atomic]<!-- ignore --> để biết thêm chi tiết. Hiện giờ, bạn chỉ cần biết rằng atomic hoạt động như các kiểu nguyên thủy nhưng an toàn để chia sẻ giữa các thread.
 
@@ -129,7 +129,7 @@ Lưu ý rằng nếu bạn đang thực hiện các thao tác số học đơn g
 
 <a id="similarities-between-refcelltrct-and-mutextarct"></a>
 
-### So sánh `RefCell<T>`/`Rc<T>` và `Mutex<T>`/`Arc<T>`
+### So sánh `RefCell<T>`/`Rc<T>` và `Mutex<T>`/`Arc<T>` {#comparing-refcellrc-and-mutexarc}
 
 Bạn có thể đã nhận thấy rằng `counter` là bất biến nhưng chúng ta có thể lấy một tham chiếu khả biến đến giá trị bên trong nó; điều này nghĩa là `Mutex<T>` cung cấp interior mutability, như họ `Cell`. Cũng như chúng ta đã dùng `RefCell<T>` ở Chương 15 để cho phép chúng ta thay đổi nội dung bên trong một `Rc<T>`, chúng ta dùng `Mutex<T>` để thay đổi nội dung bên trong một `Arc<T>`.
 

@@ -2,7 +2,7 @@
 
 <a id="concurrency-with-async"></a>
 
-## Áp dụng đồng thời với Async
+## Áp dụng đồng thời với Async {#applying-concurrency-with-async}
 
 Trong mục này, chúng ta sẽ áp dụng async cho một số thách thức đồng thời giống những gì chúng ta đã giải quyết bằng thread ở Chương 16. Vì chúng ta đã nói về nhiều ý tưởng chính ở đó, trong mục này chúng ta sẽ tập trung vào những gì khác nhau giữa thread và future.
 
@@ -12,7 +12,7 @@ Trong nhiều trường hợp, các API để làm việc với đồng thời b
 
 <a id="counting"></a>
 
-### Tạo một Task mới với `spawn_task`
+### Tạo một Task mới với `spawn_task` {#creating-a-new-task-with-spawn_task}
 
 Thao tác đầu tiên chúng ta đã giải quyết trong mục [“Tạo một Thread mới với `spawn`”][thread-spawn]<!-- ignore --> ở Chương 16 là đếm lên trên hai thread riêng biệt. Hãy làm tương tự bằng async. Crate `trpl` cung cấp một hàm `spawn_task` trông rất giống API `thread::spawn`, và một hàm `sleep` là phiên bản async của API `thread::sleep`. Chúng ta có thể dùng chúng cùng nhau để cài đặt ví dụ đếm, như trong Listing 17-6.
 
@@ -131,7 +131,7 @@ Hãy thử một số biến thể sau về việc chờ các future và xem ch�
 <a id="message-passing"></a>
 <a id="counting-up-on-two-tasks-using-message-passing"></a>
 
-### Gửi dữ liệu giữa hai Task bằng truyền thông điệp
+### Gửi dữ liệu giữa hai Task bằng truyền thông điệp {#sending-data-between-two-tasks-using-message-passing}
 
 Chia sẻ dữ liệu giữa các future cũng sẽ quen thuộc: chúng ta sẽ lại dùng truyền thông điệp, nhưng lần này với các phiên bản async của các kiểu và hàm. Chúng ta sẽ đi một con đường hơi khác so với mục [“Truyền dữ liệu giữa các Thread bằng truyền thông điệp”][message-passing-threads]<!-- ignore --> ở Chương 16 để minh họa một số khác biệt chính giữa đồng thời dựa trên thread và dựa trên future. Trong Listing 17-9, chúng ta sẽ bắt đầu chỉ với một khối async—_không_ tạo task riêng như chúng ta đã tạo thread riêng.
 
@@ -173,7 +173,7 @@ Vòng lặp `while let` gộp tất cả điều này lại. Nếu kết quả c
 
 Mã giờ gửi và nhận thành công tất cả các thông điệp. Đáng tiếc là vẫn còn một vài vấn đề. Một là, các thông điệp không đến theo khoảng cách nửa giây. Chúng đến cùng lúc, 2 giây (2.000 mili giây) sau khi chúng ta bắt đầu chương trình. Hai là, chương trình này cũng không bao giờ thoát! Thay vào đó, nó chờ mãi các thông điệp mới. Bạn sẽ cần tắt nó bằng <kbd>ctrl</kbd>-<kbd>C</kbd>.
 
-#### Mã trong một khối Async thực thi tuyến tính
+#### Mã trong một khối Async thực thi tuyến tính {#code-within-one-async-block-executes-linearly}
 
 Hãy bắt đầu bằng việc xem xét vì sao các thông điệp đến cùng lúc sau toàn bộ độ trễ, thay vì đến với độ trễ giữa mỗi cái. Trong một khối async cho trước, thứ tự các từ khóa `await` xuất hiện trong mã cũng là thứ tự chúng được thực thi khi chương trình chạy.
 
@@ -193,7 +193,7 @@ Chỉ có một khối async trong Listing 17-10, nên mọi thứ trong nó ch�
 
 Với mã cập nhật trong Listing 17-11, các thông điệp được in theo khoảng cách 500 mili giây, thay vì tất cả ào ạt sau 2 giây.
 
-#### Chuyển Ownership vào một khối Async
+#### Chuyển Ownership vào một khối Async {#moving-ownership-into-an-async-block}
 
 Tuy nhiên chương trình vẫn không bao giờ thoát, vì cách vòng lặp `while let` tương tác với `trpl::join`:
 
@@ -220,7 +220,7 @@ Trong Listing 17-12, chúng ta đổi khối dùng để gửi thông điệp t�
 
 Khi chạy phiên bản _này_ của mã, nó tắt êm sau khi thông điệp cuối cùng được gửi và nhận. Tiếp theo, hãy xem cần đổi gì để gửi dữ liệu từ nhiều hơn một future.
 
-#### Join nhiều Future với macro `join!`
+#### Join nhiều Future với macro `join!` {#joining-a-number-of-futures-with-the-join-macro}
 
 Channel async này cũng là một channel nhiều bên sản xuất, nên chúng ta có thể gọi `clone` trên `tx` nếu muốn gửi thông điệp từ nhiều future, như trong Listing 17-13.
 

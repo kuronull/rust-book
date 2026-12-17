@@ -1,10 +1,10 @@
-## Xuất bản Crate lên Crates.io
+## Xuất bản Crate lên Crates.io {#publishing-a-crate-to-cratesio}
 
 Chúng ta đã dùng các package từ [crates.io](https://crates.io/)<!-- ignore --> làm dependency của dự án, nhưng bạn cũng có thể chia sẻ mã của mình với người khác bằng cách xuất bản các package của riêng bạn. Registry crate tại [crates.io](https://crates.io/)<!-- ignore --> phân phối mã nguồn của các package của bạn, nên nó chủ yếu lưu trữ mã mã nguồn mở.
 
 Rust và Cargo có các tính năng giúp package đã xuất bản của bạn dễ được mọi người tìm thấy và dùng hơn. Chúng ta sẽ nói về một số tính năng này tiếp theo rồi giải thích cách xuất bản một package.
 
-### Tạo các chú thích tài liệu hữu ích
+### Tạo các chú thích tài liệu hữu ích {#making-useful-documentation-comments}
 
 Tài liệu hóa chính xác các package của bạn sẽ giúp người dùng khác biết cách và khi nào dùng chúng, nên đáng đầu tư thời gian để viết tài liệu. Ở Chương 3, chúng ta đã thảo luận cách chú thích mã Rust bằng hai dấu gạch chéo, `//`. Rust cũng có một loại chú thích đặc biệt cho tài liệu, được gọi tiện lợi là _chú thích tài liệu (documentation comment)_, sẽ tạo tài liệu HTML. HTML hiển thị nội dung của các chú thích tài liệu cho các mục API công khai nhằm dành cho các lập trình viên quan tâm đến việc biết cách _dùng_ crate của bạn thay vì crate của bạn được _cài đặt_ như thế nào.
 
@@ -26,7 +26,7 @@ Chú thích tài liệu dùng ba dấu gạch chéo, `///`, thay vì hai và h�
 
 <span class="caption">Hình 14-1: Tài liệu HTML cho hàm `add_one`</span>
 
-#### Các section thường dùng
+#### Các section thường dùng {#commonly-used-sections}
 
 Chúng ta đã dùng tiêu đề Markdown `# Examples` trong Listing 14-1 để tạo một section trong HTML với tiêu đề “Examples.” Đây là một số section khác mà các tác giả crate thường dùng trong tài liệu của họ:
 
@@ -36,7 +36,7 @@ Chúng ta đã dùng tiêu đề Markdown `# Examples` trong Listing 14-1 để 
 
 Hầu hết các chú thích tài liệu không cần tất cả các section này, nhưng đây là một danh sách kiểm tra tốt để nhắc bạn về các khía cạnh của mã mà người dùng sẽ quan tâm muốn biết.
 
-#### Chú thích tài liệu làm kiểm thử
+#### Chú thích tài liệu làm kiểm thử {#documentation-comments-as-tests}
 
 Thêm các khối mã ví dụ trong chú thích tài liệu của bạn có thể giúp minh họa cách dùng thư viện của bạn và có thêm một lợi ích: chạy `cargo test` sẽ chạy các ví dụ mã trong tài liệu của bạn như các kiểm thử! Không gì tốt hơn tài liệu có ví dụ. Nhưng không gì tệ hơn các ví dụ không hoạt động vì mã đã thay đổi kể từ khi tài liệu được viết. Nếu chúng ta chạy `cargo test` với tài liệu cho hàm `add_one` từ Listing 14-1, chúng ta sẽ thấy một section trong kết quả kiểm thử trông như sau:
 
@@ -61,7 +61,7 @@ Giờ, nếu chúng ta thay đổi hàm hoặc ví dụ sao cho `assert_eq!` tro
 
 <a id="commenting-contained-items"></a>
 
-#### Chú thích mục được chứa
+#### Chú thích mục được chứa {#contained-item-comments}
 
 Kiểu chú thích tài liệu `//!` thêm tài liệu cho mục *chứa* các chú thích thay vì cho các mục *theo sau* các chú thích. Chúng ta thường dùng các chú thích tài liệu này bên trong file crate root (theo quy ước là _src/lib.rs_) hoặc bên trong một module để ghi tài liệu cho crate hoặc module nói chung.
 
@@ -89,7 +89,7 @@ Chú thích tài liệu trong các mục đặc biệt hữu ích để mô tả
 
 <a id="exporting-a-convenient-public-api-with-pub-use"></a>
 
-### Xuất một API công khai thuận tiện
+### Xuất một API công khai thuận tiện {#exporting-a-convenient-public-api}
 
 Cấu trúc của API công khai của bạn là một cân nhắc lớn khi xuất bản một crate. Những người dùng crate của bạn ít quen thuộc với cấu trúc hơn bạn và có thể gặp khó khăn tìm các phần họ muốn dùng nếu crate của bạn có một hệ thống phân cấp module lớn.
 
@@ -157,7 +157,7 @@ Trong các trường hợp có nhiều module lồng nhau, tái xuất các ki�
 
 Tạo một cấu trúc API công khai hữu ích là nghệ thuật nhiều hơn khoa học, và bạn có thể lặp lại để tìm API hoạt động tốt nhất cho người dùng của bạn. Chọn `pub use` cho bạn sự linh hoạt trong cách bạn cấu trúc crate của mình bên trong và tách rời cấu trúc nội bộ đó khỏi những gì bạn trình bày cho người dùng. Hãy xem một số mã của các crate bạn đã cài đặt để xem cấu trúc nội bộ của chúng có khác API công khai của chúng không.
 
-### Thiết lập tài khoản Crates.io
+### Thiết lập tài khoản Crates.io {#setting-up-a-cratesio-account}
 
 Trước khi bạn có thể xuất bản bất kỳ crate nào, bạn cần tạo một tài khoản trên [crates.io](https://crates.io/)<!-- ignore --> và lấy một API token. Để làm vậy, hãy truy cập trang chủ tại [crates.io](https://crates.io/)<!-- ignore --> và đăng nhập qua một tài khoản GitHub. (Tài khoản GitHub hiện là một yêu cầu, nhưng trang web có thể hỗ trợ các cách khác để tạo tài khoản trong tương lai.) Sau khi đăng nhập, hãy truy cập cài đặt tài khoản của bạn tại [https://crates.io/me/](https://crates.io/me/)<!-- ignore --> và lấy API key của bạn. Sau đó, chạy lệnh `cargo login` và dán API key của bạn khi được nhắc, như sau:
 
@@ -168,7 +168,7 @@ abcdefghijklmnopqrstuvwxyz012345
 
 Lệnh này sẽ thông báo cho Cargo về API token của bạn và lưu nó cục bộ trong _~/.cargo/credentials.toml_. Lưu ý rằng token này là bí mật: đừng chia sẻ nó với bất kỳ ai khác. Nếu bạn chia sẻ nó với bất kỳ ai vì bất kỳ lý do gì, bạn nên thu hồi nó và tạo một token mới trên [crates.io](https://crates.io/)<!-- ignore -->.
 
-### Thêm metadata cho một Crate mới
+### Thêm metadata cho một Crate mới {#adding-metadata-to-a-new-crate}
 
 Giả sử bạn có một crate muốn xuất bản. Trước khi xuất bản, bạn sẽ cần thêm một số metadata vào section `[package]` của file _Cargo.toml_ của crate.
 
@@ -233,7 +233,7 @@ license = "MIT OR Apache-2.0"
 
 [Tài liệu của Cargo](https://doc.rust-lang.org/cargo/) mô tả các metadata khác bạn có thể chỉ định để đảm bảo người khác có thể khám phá và dùng crate của bạn dễ dàng hơn.
 
-### Xuất bản lên Crates.io
+### Xuất bản lên Crates.io {#publishing-to-cratesio}
 
 Giờ bạn đã tạo một tài khoản, lưu API token, chọn tên cho crate của bạn, và chỉ định metadata bắt buộc, bạn đã sẵn sàng xuất bản! Xuất bản một crate tải một phiên bản cụ thể lên [crates.io](https://crates.io/)<!-- ignore --> để người khác dùng.
 
@@ -266,7 +266,7 @@ You may press ctrl-c to skip waiting; the crate should be available shortly.
 
 Chúc mừng! Giờ bạn đã chia sẻ mã của mình với cộng đồng Rust, và bất kỳ ai cũng có thể dễ dàng thêm crate của bạn làm dependency của dự án của họ.
 
-### Xuất bản phiên bản mới của một Crate đã có
+### Xuất bản phiên bản mới của một Crate đã có {#publishing-a-new-version-of-an-existing-crate}
 
 Khi bạn đã thực hiện các thay đổi cho crate của mình và sẵn sàng phát hành một phiên bản mới, bạn đổi giá trị `version` được chỉ định trong file _Cargo.toml_ của bạn và xuất bản lại. Hãy dùng [các quy tắc Semantic Versioning][semver] để quyết định số phiên bản tiếp theo phù hợp là gì, dựa trên các loại thay đổi bạn đã thực hiện. Sau đó, chạy `cargo publish` để tải phiên bản mới lên.
 
@@ -275,7 +275,7 @@ Khi bạn đã thực hiện các thay đổi cho crate của mình và sẵn s�
 <a id="removing-versions-from-cratesio-with-cargo-yank"></a>
 <a id="deprecating-versions-from-cratesio-with-cargo-yank"></a>
 
-### Loại bỏ phiên bản khỏi Crates.io
+### Loại bỏ phiên bản khỏi Crates.io {#deprecating-versions-from-cratesio}
 
 Dù bạn không thể xóa các phiên bản trước của một crate, bạn có thể ngăn bất kỳ dự án nào trong tương lai thêm chúng làm dependency mới. Điều này hữu ích khi một phiên bản crate bị hỏng vì lý do này hay lý do khác. Trong những tình huống như vậy, Cargo hỗ trợ yank một phiên bản crate.
 

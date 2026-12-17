@@ -1,4 +1,4 @@
-## Lỗi không thể phục hồi với `panic!`
+## Lỗi không thể phục hồi với `panic!` {#unrecoverable-errors-with-panic}
 
 Đôi khi những điều tồi tệ xảy ra trong mã của bạn, và bạn không thể làm gì về điều đó. Trong những trường hợp này, Rust có macro `panic!`. Có hai cách để gây ra panic trong thực tế: bằng cách thực hiện một hành động khiến mã của chúng ta panic
 (chẳng hạn truy cập array vượt quá phần cuối) hoặc bằng cách gọi tường minh macro `panic!`. Trong cả hai trường hợp, chúng ta gây ra một panic trong chương trình. Theo mặc định, các panic này sẽ in một thông báo lỗi, unwind (tháo cuộn), dọn dẹp

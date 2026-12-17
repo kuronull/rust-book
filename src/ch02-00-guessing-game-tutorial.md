@@ -1,4 +1,4 @@
-# Lập trình trò chơi đoán số
+# Lập trình trò chơi đoán số {#programming-a-guessing-game}
 
 Hãy cùng nhảy vào Rust bằng cách thực hiện một dự án thực hành! Chương này giới
 thiệu với bạn một vài khái niệm phổ biến của Rust bằng cách cho bạn thấy cách
@@ -13,7 +13,7 @@ ngẫu nhiên từ 1 đến 100. Sau đó nó sẽ yêu cầu người chơi nh�
 Sau khi nhập dự đoán, chương trình sẽ cho biết dự đoán đó quá thấp hay quá cao.
 Nếu dự đoán đúng, trò chơi sẽ in ra lời chúc mừng và thoát.
 
-## Thiết lập một dự án mới
+## Thiết lập một dự án mới {#setting-up-a-new-project}
 
 Để thiết lập một dự án mới, hãy vào thư mục _projects_ mà bạn đã tạo ở Chương 1
 và tạo dự án mới bằng Cargo, như sau:
@@ -65,7 +65,7 @@ theo.
 
 Hãy mở lại file _src/main.rs_. Bạn sẽ viết toàn bộ mã trong file này.
 
-## Xử lý một dự đoán
+## Xử lý một dự đoán {#processing-a-guess}
 
 Phần đầu tiên của chương trình trò chơi đoán số sẽ yêu cầu đầu vào từ người
 dùng, xử lý đầu vào đó, và kiểm tra xem đầu vào có đúng dạng mong đợi không. Để
@@ -116,7 +116,7 @@ hình:
 Đoạn mã này in ra một lời nhắc nêu rõ trò chơi là gì và yêu cầu người dùng nhập
 dữ liệu.
 
-### Lưu giá trị bằng biến
+### Lưu giá trị bằng biến {#storing-values-with-variables}
 
 Tiếp theo, chúng ta sẽ tạo một _biến_ để lưu đầu vào của người dùng, như sau:
 
@@ -162,7 +162,7 @@ một giá trị mới thuộc loại nào đó.
 Tóm lại, dòng `let mut guess = String::new();` đã tạo một biến khả biến hiện
 đang được gắn với một thể hiện `String` mới và rỗng. Phù!
 
-### Nhận đầu vào từ người dùng
+### Nhận đầu vào từ người dùng {#receiving-user-input}
 
 Hãy nhớ rằng chúng ta đã đưa chức năng nhập/xuất từ thư viện chuẩn vào bằng
 `use std::io;` ở dòng đầu tiên của chương trình. Bây giờ chúng ta sẽ gọi hàm
@@ -199,7 +199,7 @@ giải thích tham chiếu kỹ hơn.)
 
 <a id="handling-potential-failure-with-the-result-type"></a>
 
-### Xử lý lỗi tiềm ẩn với `Result`
+### Xử lý lỗi tiềm ẩn với `Result` {#handling-potential-failure-with-result}
 
 Chúng ta vẫn đang làm việc với dòng mã này. Giờ chúng ta đang bàn đến dòng văn
 bản thứ ba, nhưng hãy lưu ý rằng nó vẫn là một phần của một dòng mã logic duy
@@ -257,7 +257,7 @@ của chúng ta, chúng ta chỉ muốn làm chương trình này crash khi có 
 nên có thể dùng `expect`. Bạn sẽ học về cách phục hồi sau lỗi ở [Chương
 9][recover]<!-- ignore -->.
 
-### In giá trị bằng placeholder của `println!`
+### In giá trị bằng placeholder của `println!` {#printing-values-with-println-placeholders}
 
 Ngoài dấu ngoặc nhọn đóng, chỉ còn một dòng nữa cần bàn trong đoạn mã cho đến
 giờ:
@@ -284,7 +284,7 @@ println!("x = {x} and y + 2 = {}", y + 2);
 
 Đoạn mã này sẽ in `x = 5 and y + 2 = 12`.
 
-### Kiểm thử phần đầu tiên
+### Kiểm thử phần đầu tiên {#testing-the-first-part}
 
 Hãy kiểm thử phần đầu tiên của trò chơi đoán số. Chạy nó bằng `cargo run`:
 
@@ -308,7 +308,7 @@ You guessed: 6
 Đến đây, phần đầu tiên của trò chơi đã xong: chúng ta nhận đầu vào từ bàn phím
 rồi in nó ra.
 
-## Sinh một số bí mật
+## Sinh một số bí mật {#generating-a-secret-number}
 
 Tiếp theo, chúng ta cần sinh một số bí mật để người dùng cố đoán. Số bí mật nên
 khác nhau mỗi lần để trò chơi vui khi chơi nhiều hơn một lần. Chúng ta sẽ dùng
@@ -319,7 +319,7 @@ năng sinh số ngẫu nhiên trong thư viện chuẩn. Tuy nhiên, nhóm Rust 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="using-a-crate-to-get-more-functionality"></a>
 
-### Tăng thêm chức năng bằng một crate
+### Tăng thêm chức năng bằng một crate {#increasing-functionality-with-a-crate}
 
 Hãy nhớ rằng crate là một tập hợp các file mã nguồn Rust. Dự án chúng ta đang
 xây dựng là một _binary crate_, tức là một file thực thi. Crate `rand` là một
@@ -433,7 +433,7 @@ nó có thể tái sử dụng những gì đã tải và biên dịch cho chún
 <!-- Old headings. Do not remove or links may break. -->
 <a id="ensuring-reproducible-builds-with-the-cargo-lock-file"></a>
 
-#### Đảm bảo các bản build có thể tái tạo
+#### Đảm bảo các bản build có thể tái tạo {#ensuring-reproducible-builds}
 
 Cargo có một cơ chế đảm bảo bạn có thể build lại cùng một artifact mỗi lần bạn
 hoặc bất kỳ ai build mã của bạn: Cargo sẽ chỉ dùng các phiên bản của dependency
@@ -453,7 +453,7 @@ nhờ file _Cargo.lock_. Vì file _Cargo.lock_ quan trọng cho các bản build
 tái tạo, nó thường được commit vào quản lý mã nguồn cùng với phần còn lại của mã
 trong dự án.
 
-#### Cập nhật một crate để có phiên bản mới
+#### Cập nhật một crate để có phiên bản mới {#updating-a-crate-to-get-a-new-version}
 
 Khi bạn _muốn_ cập nhật một crate, Cargo cung cấp lệnh `update`, lệnh này sẽ bỏ
 qua file _Cargo.lock_ và xác định tất cả phiên bản mới nhất phù hợp với đặc tả
@@ -495,7 +495,7 @@ hiện giờ, đó là tất cả những gì bạn cần biết. Cargo giúp vi
 viện rất dễ dàng, nên các Rustacean có thể viết những dự án nhỏ hơn được lắp ráp
 từ nhiều package.
 
-### Sinh một số ngẫu nhiên
+### Sinh một số ngẫu nhiên {#generating-a-random-number}
 
 Hãy bắt đầu dùng `rand` để sinh một số cần đoán. Bước tiếp theo là cập nhật
 _src/main.rs_, như trong Listing 2-3.
@@ -572,7 +572,7 @@ rằng bạn có `rand = "0.10.1"` trong *Cargo.toml*, vì các phiên bản tư
 `rand` có thể có API khác, nhưng bất kỳ phiên bản nào trong dòng `0.10` đều chạy
 được với mã trong chương này.
 
-## So sánh dự đoán với số bí mật
+## So sánh dự đoán với số bí mật {#comparing-the-guess-to-the-secret-number}
 
 Giờ chúng ta đã có đầu vào của người dùng và một số ngẫu nhiên, chúng ta có thể
 so sánh chúng. Bước đó được trình bày trong Listing 2-4. Lưu ý rằng đoạn mã này
@@ -730,7 +730,7 @@ thấp.
 Giờ phần lớn trò chơi đã chạy được, nhưng người dùng chỉ có thể đoán một lần.
 Hãy thay đổi điều đó bằng cách thêm một vòng lặp!
 
-## Cho phép đoán nhiều lần bằng vòng lặp
+## Cho phép đoán nhiều lần bằng vòng lặp {#allowing-multiple-guesses-with-looping}
 
 Từ khóa `loop` tạo ra một vòng lặp vô hạn. Chúng ta sẽ thêm một vòng lặp để cho
 người dùng nhiều cơ hội đoán số hơn:
@@ -794,7 +794,7 @@ Gõ `quit` sẽ thoát trò chơi, nhưng như bạn sẽ nhận thấy, bất k
 số nào khác cũng vậy. Điều này nói nhẹ là chưa tối ưu; chúng ta muốn trò chơi
 cũng dừng khi đoán đúng số.
 
-### Thoát sau khi đoán đúng
+### Thoát sau khi đoán đúng {#quitting-after-a-correct-guess}
 
 Hãy lập trình để trò chơi thoát khi người dùng thắng bằng cách thêm câu lệnh
 `break`:
@@ -809,7 +809,7 @@ Thêm dòng `break` sau `You win!` làm chương trình thoát khỏi vòng lặ
 dùng đoán đúng số bí mật. Thoát khỏi vòng lặp cũng có nghĩa là thoát chương
 trình, vì vòng lặp là phần cuối cùng của `main`.
 
-### Xử lý đầu vào không hợp lệ
+### Xử lý đầu vào không hợp lệ {#handling-invalid-input}
 
 Để tinh chỉnh thêm hành vi của trò chơi, thay vì làm chương trình crash khi người
 dùng nhập một giá trị không phải số, hãy làm trò chơi bỏ qua giá trị không phải
@@ -893,7 +893,7 @@ kiểm thử, nhưng nó phá hỏng trò chơi. Hãy xóa `println!` in ra số
 
 Đến đây, bạn đã xây dựng thành công trò chơi đoán số. Xin chúc mừng!
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Dự án này là một cách thực hành để giới thiệu cho bạn nhiều khái niệm mới của
 Rust: `let`, `match`, hàm, việc dùng crate bên ngoài, và nhiều thứ khác. Trong vài

@@ -1,4 +1,4 @@
-## Đưa đường dẫn vào phạm vi với từ khóa `use`
+## Đưa đường dẫn vào phạm vi với từ khóa `use` {#bringing-paths-into-scope-with-the-use-keyword}
 
 Việc phải viết ra các đường dẫn để gọi hàm có thể gây cảm giác bất tiện và lặp đi lặp lại. Trong Listing 7-7, dù chúng ta chọn đường dẫn tuyệt đối hay tương đối đến hàm `add_to_waitlist`, mỗi lần muốn gọi
 `add_to_waitlist` chúng ta đều phải chỉ định cả `front_of_house` và `hosting`. May mắn là có một cách để đơn giản hóa quá trình này: chúng ta có thể tạo một lối tắt đến một đường dẫn bằng từ khóa `use` một lần rồi dùng
@@ -38,7 +38,7 @@ Lỗi trình biên dịch cho thấy lối tắt không còn áp dụng trong mo
 Lưu ý rằng cũng có một cảnh báo là `use` không còn được dùng trong phạm vi của nó! Để sửa vấn đề này, hãy chuyển `use` vào bên trong module `customer` luôn, hoặc tham chiếu lối tắt trong module cha bằng
 `super::hosting` bên trong module con `customer`.
 
-### Tạo đường dẫn `use` theo thông lệ
+### Tạo đường dẫn `use` theo thông lệ {#creating-idiomatic-use-paths}
 
 Trong Listing 7-11, bạn có thể đã thắc mắc vì sao chúng ta chỉ định `use crate::front_of_house::hosting` rồi gọi `hosting::add_to_waitlist` trong `eat_at_restaurant`, thay vì chỉ định đường dẫn `use` đến tận hàm
 `add_to_waitlist` để đạt cùng kết quả, như trong Listing 7-13.
@@ -82,7 +82,7 @@ vào phạm vi, và cách tham chiếu đến chúng.
 Như bạn thấy, việc dùng các module cha phân biệt hai kiểu `Result`. Nếu thay vào đó chúng ta chỉ định `use std::fmt::Result` và `use std::io::Result`, chúng ta sẽ có hai kiểu `Result` trong cùng một phạm vi, và Rust
 sẽ không biết chúng ta muốn nói kiểu nào khi dùng `Result`.
 
-### Đặt tên mới với từ khóa `as`
+### Đặt tên mới với từ khóa `as` {#providing-new-names-with-the-as-keyword}
 
 Có một giải pháp khác cho vấn đề đưa hai kiểu cùng tên vào cùng một phạm vi bằng `use`: sau đường dẫn, chúng ta có thể chỉ định `as` và một tên cục bộ mới, hay _bí danh (alias)_, cho kiểu. Listing 7-16 cho thấy một
 cách khác để viết mã trong Listing 7-15 bằng cách đổi tên một trong hai kiểu `Result` bằng `as`.
@@ -98,7 +98,7 @@ cách khác để viết mã trong Listing 7-15 bằng cách đổi tên một t
 Trong câu lệnh `use` thứ hai, chúng ta chọn tên mới `IoResult` cho kiểu `std::io::Result`, tên này sẽ không xung đột với `Result` từ `std::fmt` mà chúng ta cũng đã đưa vào phạm vi. Listing 7-15 và Listing 7-16 đều
 được coi là theo thông lệ, nên lựa chọn là tùy bạn!
 
-### Tái xuất tên với `pub use`
+### Tái xuất tên với `pub use` {#re-exporting-names-with-pub-use}
 
 Khi chúng ta đưa một tên vào phạm vi bằng từ khóa `use`, tên đó là private đối với phạm vi mà chúng ta đã import nó vào. Để cho phép mã bên ngoài phạm vi đó tham chiếu đến tên đó như thể nó được định nghĩa trong phạm
 vi đó, chúng ta có thể kết hợp `pub` và `use`. Kỹ thuật này được gọi là _tái xuất (re-exporting)_ vì chúng ta đang đưa một mục vào phạm vi nhưng cũng làm mục đó có sẵn cho người khác đưa vào phạm vi của họ.
@@ -121,7 +121,7 @@ house”. Nhưng khách hàng đến nhà hàng có lẽ sẽ không nghĩ về 
 của chúng ta được tổ chức tốt cho cả lập trình viên làm việc trên thư viện và lập trình viên gọi thư viện. Chúng ta sẽ xem một ví dụ khác về `pub use` và cách nó ảnh hưởng đến tài liệu của crate của bạn trong [“Xuất
 một API công khai thuận tiện”][ch14-pub-use]<!-- ignore --> ở Chương 14.
 
-### Dùng package bên ngoài
+### Dùng package bên ngoài {#using-external-packages}
 
 Ở Chương 2, chúng ta đã lập trình dự án trò chơi đoán số dùng một package bên ngoài tên `rand` để lấy số ngẫu nhiên. Để dùng `rand` trong dự án, chúng ta đã thêm dòng này vào _Cargo.toml_:
 
@@ -166,7 +166,7 @@ use std::collections::HashMap;
 
 <a id="using-nested-paths-to-clean-up-large-use-lists"></a>
 
-### Dùng đường dẫn lồng nhau để dọn dẹp danh sách `use` lớn
+### Dùng đường dẫn lồng nhau để dọn dẹp danh sách `use` lớn {#using-nested-paths-to-clean-up-use-lists}
 
 Nếu chúng ta dùng nhiều mục được định nghĩa trong cùng một crate hoặc cùng một module, việc liệt kê mỗi mục trên một dòng riêng có thể chiếm nhiều không gian dọc trong file của chúng ta. Ví dụ, hai câu lệnh `use` mà
 chúng ta có trong trò chơi đoán số ở Listing 2-4 đưa các mục từ `std` vào phạm vi:
@@ -219,7 +219,7 @@ Dòng này đưa `std::io` và `std::io::Write` vào phạm vi.
 
 <a id="the-glob-operator"></a>
 
-### Import các mục bằng toán tử Glob
+### Import các mục bằng toán tử Glob {#importing-items-with-the-glob-operator}
 
 Nếu chúng ta muốn đưa _tất cả_ các mục public được định nghĩa trong một đường dẫn vào phạm vi, chúng ta có thể chỉ định đường dẫn đó theo sau là toán tử glob `*`:
 

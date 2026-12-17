@@ -1,10 +1,10 @@
-## Phụ lục A: Từ khóa
+## Phụ lục A: Từ khóa {#appendix-a-keywords}
 
 Các danh sách sau chứa các từ khóa được ngôn ngữ Rust dành riêng cho việc sử dụng hiện tại hoặc tương lai. Do đó, chúng không thể được dùng làm định danh (identifier) (trừ khi dùng dưới dạng định danh thô, như chúng ta thảo luận trong mục [“Định danh thô”][raw-identifiers]<!-- ignore -->). _Định danh_ là tên của hàm, biến, tham số, trường struct, module, crate, hằng số, macro, giá trị static, thuộc tính, kiểu, trait hoặc lifetime.
 
 [raw-identifiers]: #raw-identifiers
 
-### Từ khóa đang được sử dụng
+### Từ khóa đang được sử dụng {#keywords-currently-in-use}
 
 Sau đây là danh sách các từ khóa đang được sử dụng, kèm mô tả chức năng của chúng.
 
@@ -50,7 +50,7 @@ Sau đây là danh sách các từ khóa đang được sử dụng, kèm mô t�
 
 [union]: ../reference/items/unions.html
 
-### Từ khóa dành riêng cho tương lai
+### Từ khóa dành riêng cho tương lai {#keywords-reserved-for-future-use}
 
 Các từ khóa sau chưa có chức năng nào nhưng được Rust dành riêng cho việc sử dụng tiềm năng trong tương lai:
 
@@ -69,7 +69,7 @@ Các từ khóa sau chưa có chức năng nào nhưng được Rust dành riên
 - `virtual`
 - `yield`
 
-### Định danh thô
+### Định danh thô {#raw-identifiers}
 
 _Định danh thô (raw identifier)_ là cú pháp cho phép bạn dùng từ khóa ở nơi chúng thường không được phép. Bạn dùng một định danh thô bằng cách thêm tiền tố `r#` vào một từ khóa.
 

@@ -1,4 +1,4 @@
-## `RefCell<T>` và mẫu thiết kế Interior Mutability
+## `RefCell<T>` và mẫu thiết kế Interior Mutability {#refcell-and-the-interior-mutability-pattern}
 
 _Interior mutability_ (khả biến bên trong) là một mẫu thiết kế trong Rust cho phép bạn thay đổi dữ liệu ngay cả khi có các tham chiếu bất biến đến dữ liệu đó; thông thường, hành động này bị các quy tắc borrowing cấm. Để thay đổi dữ liệu, mẫu này dùng mã `unsafe` bên trong một cấu trúc dữ liệu để bẻ cong các quy tắc thông thường của Rust chi phối việc thay đổi và borrowing. Mã unsafe cho trình biên dịch biết rằng chúng ta đang tự kiểm tra các quy tắc thay vì dựa vào trình biên dịch kiểm tra chúng cho chúng ta; chúng ta sẽ thảo luận thêm về mã unsafe ở Chương 20.
 
@@ -10,7 +10,7 @@ Hãy khám phá khái niệm này bằng cách xem kiểu `RefCell<T>` tuân the
 
 <a id="enforcing-borrowing-rules-at-runtime-with-refcellt"></a>
 
-### Thực thi quy tắc Borrowing lúc chạy
+### Thực thi quy tắc Borrowing lúc chạy {#enforcing-borrowing-rules-at-runtime}
 
 Không giống `Rc<T>`, kiểu `RefCell<T>` biểu diễn ownership đơn trên dữ liệu nó chứa. Vậy, điều gì làm `RefCell<T>` khác một kiểu như `Box<T>`? Hãy nhớ các quy tắc borrowing bạn đã học ở Chương 4:
 
@@ -39,7 +39,7 @@ Thay đổi giá trị bên trong một giá trị bất biến là mẫu interi
 
 <a id="interior-mutability-a-mutable-borrow-to-an-immutable-value"></a>
 
-### Dùng Interior Mutability
+### Dùng Interior Mutability {#using-interior-mutability}
 
 Một hệ quả của các quy tắc borrowing là khi bạn có một giá trị bất biến, bạn không thể mượn nó dưới dạng khả biến. Ví dụ, mã này sẽ không biên dịch được:
 
@@ -61,7 +61,7 @@ Hãy làm qua một ví dụ thực tế nơi chúng ta có thể dùng `RefCell
 
 <a id="a-use-case-for-interior-mutability-mock-objects"></a>
 
-#### Kiểm thử với Mock Object
+#### Kiểm thử với Mock Object {#testing-with-mock-objects}
 
 Đôi khi trong quá trình kiểm thử, lập trình viên sẽ dùng một kiểu thay cho kiểu khác, để quan sát hành vi cụ thể và khẳng định rằng nó được cài đặt đúng. Kiểu thế chỗ này được gọi là _test double_. Hãy nghĩ về nó theo nghĩa người đóng thế (stunt double) trong làm phim, nơi một người bước vào và thay thế một diễn viên để thực hiện một cảnh đặc biệt khó. Test double thế chỗ cho các kiểu khác khi chúng ta chạy kiểm thử. _Mock object_ là các loại test double cụ thể ghi lại những gì xảy ra trong một kiểm thử để bạn có thể khẳng định rằng các hành động đúng đã diễn ra.
 
@@ -125,7 +125,7 @@ Giờ bạn đã thấy cách dùng `RefCell<T>`, hãy đào sâu xem nó hoạt
 
 <a id="keeping-track-of-borrows-at-runtime-with-refcellt"></a>
 
-#### Theo dõi Borrow lúc chạy
+#### Theo dõi Borrow lúc chạy {#tracking-borrows-at-runtime}
 
 Khi tạo các tham chiếu bất biến và khả biến, chúng ta lần lượt dùng cú pháp `&` và `&mut`. Với `RefCell<T>`, chúng ta dùng các phương thức `borrow` và `borrow_mut`, là một phần của API an toàn thuộc về `RefCell<T>`. Phương thức `borrow` trả về kiểu con trỏ thông minh `Ref<T>`, và `borrow_mut` trả về kiểu con trỏ thông minh `RefMut<T>`. Cả hai kiểu đều cài đặt `Deref`, nên chúng ta có thể đối xử với chúng như tham chiếu thông thường.
 
@@ -156,7 +156,7 @@ Chọn bắt lỗi borrowing lúc chạy thay vì lúc biên dịch, như chúng
 <a id="having-multiple-owners-of-mutable-data-by-combining-rc-t-and-ref-cell-t"></a>
 <a id="allowing-multiple-owners-of-mutable-data-with-rct-and-refcellt"></a>
 
-### Cho phép nhiều Owner của dữ liệu khả biến
+### Cho phép nhiều Owner của dữ liệu khả biến {#allowing-multiple-owners-of-mutable-data}
 
 Một cách phổ biến để dùng `RefCell<T>` là kết hợp với `Rc<T>`. Hãy nhớ rằng `Rc<T>` cho phép bạn có nhiều owner của một số dữ liệu, nhưng nó chỉ cho truy cập bất biến vào dữ liệu đó. Nếu bạn có một `Rc<T>` chứa một `RefCell<T>`, bạn có thể có một giá trị có thể có nhiều owner _và_ bạn có thể thay đổi!
 

@@ -1,9 +1,9 @@
-## Lưu danh sách giá trị với Vector
+## Lưu danh sách giá trị với Vector {#storing-lists-of-values-with-vectors}
 
 Kiểu collection đầu tiên chúng ta sẽ xem là `Vec<T>`, còn gọi là vector. Vector cho phép bạn lưu nhiều hơn một giá trị trong một cấu trúc dữ liệu đơn đặt tất cả các giá trị cạnh nhau trong bộ nhớ. Vector chỉ có thể lưu
 các giá trị cùng kiểu. Chúng hữu ích khi bạn có một danh sách các mục, chẳng hạn các dòng văn bản trong một file hoặc giá của các mặt hàng trong giỏ hàng.
 
-### Tạo một Vector mới
+### Tạo một Vector mới {#creating-a-new-vector}
 
 Để tạo một vector mới, rỗng, chúng ta gọi hàm `Vec::new`, như trong Listing 8-1.
 
@@ -33,7 +33,7 @@ của Chương 3.
 
 Vì chúng ta đã đưa các giá trị `i32` ban đầu, Rust có thể suy ra rằng kiểu của `v` là `Vec<i32>`, và chú thích kiểu là không cần thiết. Tiếp theo, chúng ta sẽ xem cách sửa đổi một vector.
 
-### Cập nhật một Vector
+### Cập nhật một Vector {#updating-a-vector}
 
 Để tạo một vector rồi thêm phần tử vào nó, chúng ta có thể dùng phương thức `push`, như trong Listing 8-3.
 
@@ -48,7 +48,7 @@ Vì chúng ta đã đưa các giá trị `i32` ban đầu, Rust có thể suy ra
 Như với mọi biến, nếu chúng ta muốn có thể thay đổi giá trị của nó, chúng ta cần làm nó khả biến bằng từ khóa `mut`, như đã thảo luận ở Chương 3. Các số chúng ta đặt vào bên trong đều có kiểu `i32`, và Rust suy ra điều này
 từ dữ liệu, nên chúng ta không cần chú thích `Vec<i32>`.
 
-### Đọc các phần tử của Vector
+### Đọc các phần tử của Vector {#reading-elements-of-vectors}
 
 Có hai cách để tham chiếu đến một giá trị được lưu trong vector: thông qua đánh chỉ mục hoặc dùng phương thức `get`. Trong các ví dụ sau, chúng ta đã chú thích kiểu của các giá trị được trả về từ các hàm này để rõ ràng hơn.
 
@@ -108,7 +108,7 @@ tham chiếu đến phần tử đầu tiên sẽ trỏ đến bộ nhớ đã b
 
 > Lưu ý: Để biết thêm về chi tiết cài đặt của kiểu `Vec<T>`, xem [“The Rustonomicon”][nomicon].
 
-### Duyệt qua các giá trị trong Vector
+### Duyệt qua các giá trị trong Vector {#iterating-over-the-values-in-a-vector}
 
 Để truy cập lần lượt từng phần tử trong vector, chúng ta sẽ lặp qua tất cả các phần tử thay vì dùng chỉ số để truy cập từng phần tử một. Listing 8-7 cho thấy cách dùng vòng lặp `for` để lấy tham chiếu bất biến đến từng phần
 tử trong một vector các giá trị `i32` và in chúng ra.
@@ -137,7 +137,7 @@ Chúng ta cũng có thể lặp qua các tham chiếu khả biến đến từng
 Việc lặp qua một vector, dù bất biến hay khả biến, là an toàn nhờ các quy tắc của borrow checker. Nếu chúng ta cố chèn hoặc xóa các mục trong thân vòng lặp `for` ở Listing 8-7 và Listing 8-8, chúng ta sẽ nhận một lỗi trình
 biên dịch tương tự lỗi nhận được với mã trong Listing 8-6. Tham chiếu đến vector mà vòng lặp `for` giữ ngăn việc sửa đổi đồng thời toàn bộ vector.
 
-### Dùng Enum để lưu nhiều kiểu
+### Dùng Enum để lưu nhiều kiểu {#using-an-enum-to-store-multiple-types}
 
 Vector chỉ có thể lưu các giá trị cùng kiểu. Điều này có thể bất tiện; chắc chắn có những trường hợp cần lưu một danh sách các mục thuộc các kiểu khác nhau. May mắn là các variant của một enum được định nghĩa dưới cùng một
 kiểu enum, nên khi chúng ta cần một kiểu đại diện cho các phần tử thuộc các kiểu khác nhau, chúng ta có thể định nghĩa và dùng một enum!
@@ -163,7 +163,7 @@ Nếu bạn không biết tập đầy đủ các kiểu mà một chương trì
 Giờ chúng ta đã thảo luận một số cách phổ biến nhất để dùng vector, hãy nhớ xem lại [tài liệu API][vec-api]<!-- ignore --> cho tất cả các phương thức hữu ích được thư viện chuẩn định nghĩa trên `Vec<T>`. Ví dụ, ngoài `push`,
 phương thức `pop` xóa và trả về phần tử cuối cùng.
 
-### Drop một Vector sẽ drop các phần tử của nó
+### Drop một Vector sẽ drop các phần tử của nó {#dropping-a-vector-drops-its-elements}
 
 Như mọi `struct` khác, một vector được giải phóng khi nó đi ra khỏi phạm vi, như được chú thích trong Listing 8-10.
 

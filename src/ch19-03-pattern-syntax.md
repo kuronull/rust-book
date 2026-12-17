@@ -1,8 +1,8 @@
-## Cú pháp Pattern
+## Cú pháp Pattern {#pattern-syntax}
 
 Trong mục này, chúng ta tập hợp tất cả cú pháp hợp lệ trong pattern và thảo luận vì sao và khi nào bạn có thể muốn dùng từng loại.
 
-### Khớp Literal
+### Khớp Literal {#matching-literals}
 
 Như bạn đã thấy ở Chương 6, bạn có thể khớp pattern trực tiếp với literal. Đoạn mã sau cho một số ví dụ:
 
@@ -12,7 +12,7 @@ Như bạn đã thấy ở Chương 6, bạn có thể khớp pattern trực ti�
 
 Mã này in `one` vì giá trị trong `x` là `1`. Cú pháp này hữu ích khi bạn muốn mã của mình thực hiện một hành động nếu nó nhận một giá trị cụ thể nhất định.
 
-### Khớp biến có tên
+### Khớp biến có tên {#matching-named-variables}
 
 Biến có tên là các pattern irrefutable khớp với bất kỳ giá trị nào, và chúng ta đã dùng chúng nhiều lần trong cuốn sách này. Tuy nhiên, có một điểm phức tạp khi bạn dùng biến có tên trong các biểu thức `match`, `if let` hoặc `while let`. Vì mỗi loại biểu thức này bắt đầu một phạm vi mới, các biến được khai báo như một phần của pattern bên trong các biểu thức này sẽ che khuất các biến cùng tên bên ngoài các cấu trúc, như trường hợp với mọi biến. Trong Listing 19-11, chúng ta khai báo một biến tên `x` với giá trị `Some(5)` và một biến `y` với giá trị `10`. Sau đó chúng ta tạo một biểu thức `match` trên giá trị `x`. Hãy nhìn các pattern trong các nhánh match và `println!` ở cuối, và thử đoán mã sẽ in ra gì trước khi chạy mã này hoặc đọc tiếp.
 
@@ -37,7 +37,7 @@ Khi biểu thức `match` xong, phạm vi của nó kết thúc, và phạm vi c
 <!-- Old headings. Do not remove or links may break. -->
 <a id="multiple-patterns"></a>
 
-### Khớp nhiều Pattern
+### Khớp nhiều Pattern {#matching-multiple-patterns}
 
 Trong các biểu thức `match`, bạn có thể khớp nhiều pattern bằng cú pháp `|`, là toán tử _hoặc_ của pattern. Ví dụ, trong đoạn mã sau, chúng ta khớp giá trị của `x` với các nhánh match, nhánh đầu tiên có một tùy chọn _hoặc_, nghĩa là nếu giá trị của `x` khớp với một trong hai giá trị trong nhánh đó, mã của nhánh đó sẽ chạy:
 
@@ -48,7 +48,7 @@ Trong các biểu thức `match`, bạn có thể khớp nhiều pattern bằng 
 
 Mã này in `one or two`.
 
-### Khớp khoảng giá trị với `..=`
+### Khớp khoảng giá trị với `..=` {#matching-ranges-of-values-with-}
 
 Cú pháp `..=` cho phép chúng ta khớp với một khoảng giá trị bao gồm cả hai đầu. Trong đoạn mã sau, khi một pattern khớp với bất kỳ giá trị nào trong khoảng đã cho, nhánh đó sẽ thực thi:
 
@@ -68,7 +68,7 @@ Trình biên dịch kiểm tra khoảng không rỗng tại thời điểm biên
 
 Rust có thể biết `'c'` nằm trong khoảng của pattern đầu tiên và in `early ASCII letter`.
 
-### Destructure để tách các giá trị
+### Destructure để tách các giá trị {#destructuring-to-break-apart-values}
 
 Chúng ta cũng có thể dùng pattern để destructure struct, enum và tuple để dùng các phần khác nhau của các giá trị này. Hãy đi qua từng giá trị.
 
@@ -76,7 +76,7 @@ Chúng ta cũng có thể dùng pattern để destructure struct, enum và tuple
 
 <a id="destructuring-structs"></a>
 
-#### Struct
+#### Struct {#structs}
 
 Listing 19-12 cho thấy một struct `Point` với hai trường, `x` và `y`, mà chúng ta có thể tách ra bằng một pattern với câu lệnh `let`.
 
@@ -124,7 +124,7 @@ Hãy nhớ rằng biểu thức `match` ngừng kiểm tra các nhánh khi nó t
 
 <a id="destructuring-enums"></a>
 
-#### Enum
+#### Enum {#enums}
 
 Chúng ta đã destructure enum trong cuốn sách này (ví dụ, Listing 6-5 ở Chương 6), nhưng chúng ta chưa thảo luận tường minh rằng pattern để destructure một enum tương ứng với cách dữ liệu được lưu trong enum được định nghĩa. Ví dụ, trong Listing 19-15, chúng ta dùng enum `Message` từ Listing 6-2 và viết một `match` với các pattern sẽ destructure từng giá trị bên trong.
 
@@ -148,7 +148,7 @@ Với các variant enum giống tuple, như `Message::Write` chứa một tuple 
 
 <a id="destructuring-nested-structs-and-enums"></a>
 
-#### Struct và Enum lồng nhau
+#### Struct và Enum lồng nhau {#nested-structs-and-enums}
 
 Cho đến giờ, các ví dụ của chúng ta đều khớp struct hoặc enum sâu một cấp, nhưng việc khớp cũng có thể hoạt động trên các phần tử lồng nhau! Ví dụ, chúng ta có thể tái cấu trúc mã trong Listing 19-15 để hỗ trợ màu RGB và HSV trong thông điệp `ChangeColor`, như trong Listing 19-16.
 
@@ -166,7 +166,7 @@ Pattern của nhánh đầu tiên trong biểu thức `match` khớp với một
 
 <a id="destructuring-structs-and-tuples"></a>
 
-#### Struct và Tuple
+#### Struct và Tuple {#structs-and-tuples}
 
 Chúng ta có thể trộn, khớp và lồng các pattern destructure theo những cách còn phức tạp hơn. Ví dụ sau cho thấy một destructure phức tạp nơi chúng ta lồng struct và tuple bên trong một tuple và destructure tất cả các giá trị nguyên thủy ra:
 
@@ -178,7 +178,7 @@ Mã này cho phép chúng ta tách các kiểu phức tạp thành các phần t
 
 Destructure bằng pattern là một cách tiện lợi để dùng các mẩu giá trị, chẳng hạn giá trị từ mỗi trường trong một struct, riêng biệt với nhau.
 
-### Bỏ qua giá trị trong một Pattern
+### Bỏ qua giá trị trong một Pattern {#ignoring-values-in-a-pattern}
 
 Bạn đã thấy rằng đôi khi hữu ích khi bỏ qua giá trị trong một pattern, chẳng hạn ở nhánh cuối của một `match`, để có một nhánh bắt tất cả mà thực sự không làm gì nhưng tính đến tất cả các giá trị khả dĩ còn lại. Có một vài cách để bỏ qua toàn bộ giá trị hoặc các phần của giá trị trong một pattern: dùng pattern `_` (mà bạn đã thấy), dùng pattern `_` bên trong một pattern khác, dùng một tên bắt đầu bằng dấu gạch dưới, hoặc dùng `..` để bỏ qua các phần còn lại của một giá trị. Hãy khám phá cách thức và lý do dùng từng pattern này.
 
@@ -186,7 +186,7 @@ Bạn đã thấy rằng đôi khi hữu ích khi bỏ qua giá trị trong mộ
 
 <a id="ignoring-an-entire-value-with-_"></a>
 
-#### Toàn bộ giá trị với `_`
+#### Toàn bộ giá trị với `_` {#an-entire-value-with-_}
 
 Chúng ta đã dùng dấu gạch dưới như một pattern wildcard sẽ khớp với bất kỳ giá trị nào nhưng không gắn với giá trị. Điều này đặc biệt hữu ích làm nhánh cuối trong một biểu thức `match`, nhưng chúng ta cũng có thể dùng nó trong bất kỳ pattern nào, bao gồm tham số hàm, như trong Listing 19-17.
 
@@ -206,7 +206,7 @@ Trong hầu hết các trường hợp khi bạn không còn cần một tham s�
 
 <a id="ignoring-parts-of-a-value-with-a-nested-_"></a>
 
-#### Các phần của giá trị với `_` lồng nhau
+#### Các phần của giá trị với `_` lồng nhau {#parts-of-a-value-with-a-nested-_}
 
 Chúng ta cũng có thể dùng `_` bên trong một pattern khác để chỉ bỏ qua một phần của giá trị, ví dụ, khi chúng ta muốn kiểm tra chỉ một phần của giá trị nhưng không dùng các phần khác trong mã tương ứng chúng ta muốn chạy. Listing 19-18 cho thấy mã chịu trách nhiệm quản lý giá trị của một cài đặt. Các yêu cầu nghiệp vụ là người dùng không được phép ghi đè một tùy chỉnh hiện có của một cài đặt nhưng có thể bỏ đặt cài đặt và cho nó một giá trị nếu hiện nó chưa được đặt.
 
@@ -238,7 +238,7 @@ Mã này sẽ in `Some numbers: 2, 8, 32`, và các giá trị `4` và `16` sẽ
 
 <a id="ignoring-an-unused-variable-by-starting-its-name-with-_"></a>
 
-#### Biến không dùng bằng cách bắt đầu tên bằng `_`
+#### Biến không dùng bằng cách bắt đầu tên bằng `_` {#an-unused-variable-by-starting-its-name-with-_}
 
 Nếu bạn tạo một biến nhưng không dùng nó ở đâu, Rust thường sẽ đưa ra cảnh báo vì một biến không dùng có thể là một lỗi. Tuy nhiên, đôi khi hữu ích khi có thể tạo một biến bạn chưa dùng, chẳng hạn khi bạn đang làm prototype hoặc mới bắt đầu một dự án. Trong tình huống này, bạn có thể bảo Rust không cảnh báo về biến không dùng bằng cách bắt đầu tên biến bằng dấu gạch dưới. Trong Listing 19-20, chúng ta tạo hai biến không dùng, nhưng khi biên dịch mã này, chúng ta chỉ nhận một cảnh báo về một trong hai.
 
@@ -276,7 +276,7 @@ Mã này hoạt động tốt vì chúng ta không bao giờ gắn `s` với b�
 
 <a id="ignoring-remaining-parts-of-a-value-with-"></a>
 
-#### Các phần còn lại của giá trị với `..`
+#### Các phần còn lại của giá trị với `..` {#remaining-parts-of-a-value-with-}
 
 Với các giá trị có nhiều phần, chúng ta có thể dùng cú pháp `..` để dùng các phần cụ thể và bỏ qua phần còn lại, tránh việc phải liệt kê dấu gạch dưới cho mỗi giá trị bị bỏ qua. Pattern `..` bỏ qua bất kỳ phần nào của một giá trị mà chúng ta chưa khớp tường minh trong phần còn lại của pattern. Trong Listing 19-23, chúng ta có một struct `Point` chứa một tọa độ trong không gian ba chiều. Trong biểu thức `match`, chúng ta muốn chỉ thao tác trên tọa độ `x` và bỏ qua các giá trị trong các trường `y` và `z`.
 
@@ -324,7 +324,7 @@ Rust không thể xác định cần bỏ qua bao nhiêu giá trị trong tuple 
 
 <a id="extra-conditionals-with-match-guards"></a>
 
-### Thêm điều kiện bằng Match Guard
+### Thêm điều kiện bằng Match Guard {#adding-conditionals-with-match-guards}
 
 _Match guard_ là một điều kiện `if` bổ sung, được chỉ định sau pattern trong một nhánh `match`, cũng phải khớp để nhánh đó được chọn. Match guard hữu ích để biểu đạt các ý tưởng phức tạp hơn mức một mình pattern cho phép. Tuy nhiên, lưu ý rằng chúng chỉ có sẵn trong các biểu thức `match`, không phải biểu thức `if let` hay `while let`.
 
@@ -386,7 +386,7 @@ Sau khi chạy mã, hành vi về độ ưu tiên là hiển nhiên: nếu match
 
 <a id="-bindings"></a>
 
-### Dùng binding `@`
+### Dùng binding `@` {#using--bindings}
 
 Toán tử _at_ `@` cho phép chúng ta tạo một biến chứa một giá trị đồng thời với việc kiểm tra giá trị đó theo một pattern. Trong Listing 19-29, chúng ta muốn kiểm tra rằng trường `id` của một `Message::Hello` nằm trong khoảng `3..=7`. Chúng ta cũng muốn gắn giá trị với biến `id` để có thể dùng nó trong mã gắn với nhánh.
 
@@ -406,7 +406,7 @@ Trong nhánh cuối, nơi chúng ta đã chỉ định một biến không có k
 
 Dùng `@` cho phép chúng ta kiểm tra một giá trị và lưu nó vào một biến trong một pattern.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Pattern của Rust rất hữu ích trong việc phân biệt các loại dữ liệu khác nhau. Khi dùng trong các biểu thức `match`, Rust đảm bảo các pattern của bạn bao phủ mọi giá trị khả dĩ, nếu không chương trình của bạn sẽ không biên dịch được. Pattern trong các câu lệnh `let` và tham số hàm làm các cấu trúc đó hữu ích hơn, cho phép destructure các giá trị thành các phần nhỏ hơn và gán các phần đó cho biến. Chúng ta có thể tạo các pattern đơn giản hoặc phức tạp để phù hợp nhu cầu.
 

@@ -1,4 +1,4 @@
-## Lưu khóa cùng giá trị liên kết trong Hash Map
+## Lưu khóa cùng giá trị liên kết trong Hash Map {#storing-keys-with-associated-values-in-hash-maps}
 
 Collection phổ biến cuối cùng của chúng ta là hash map. Kiểu `HashMap<K, V>` lưu một ánh xạ từ các khóa kiểu `K` đến các giá trị kiểu `V` bằng một _hàm băm (hashing function)_, quyết định cách nó đặt các khóa và giá trị này vào
 bộ nhớ. Nhiều ngôn ngữ lập trình hỗ trợ loại cấu trúc dữ liệu này, nhưng chúng thường dùng tên khác, chẳng hạn _hash_, _map_, _object_, _hash table_, _dictionary_ hoặc _associative array_, chỉ kể một vài cái tên.
@@ -8,7 +8,7 @@ khóa là tên một đội và các giá trị là điểm của mỗi đội. 
 
 Chúng ta sẽ đi qua API cơ bản của hash map trong mục này, nhưng còn nhiều thứ hay ho khác ẩn trong các hàm được thư viện chuẩn định nghĩa trên `HashMap<K, V>`. Như mọi khi, hãy xem tài liệu thư viện chuẩn để biết thêm thông tin.
 
-### Tạo một Hash Map mới
+### Tạo một Hash Map mới {#creating-a-new-hash-map}
 
 Một cách để tạo hash map rỗng là dùng `new` và thêm phần tử bằng `insert`. Trong Listing 8-20, chúng ta theo dõi điểm của hai đội tên _Blue_ và _Yellow_. Đội Blue bắt đầu với 10 điểm, và đội Yellow bắt đầu với 50.
 
@@ -26,7 +26,7 @@ trong prelude. Hash map cũng có ít hỗ trợ hơn từ thư viện chuẩn; 
 Giống như vector, hash map lưu dữ liệu của chúng trên heap. `HashMap` này có các khóa kiểu `String` và các giá trị kiểu `i32`. Giống như vector, hash map là đồng nhất: tất cả các khóa phải cùng kiểu, và tất cả các giá trị phải cùng
 kiểu.
 
-### Truy cập giá trị trong Hash Map
+### Truy cập giá trị trong Hash Map {#accessing-values-in-a-hash-map}
 
 Chúng ta có thể lấy một giá trị ra khỏi hash map bằng cách đưa khóa của nó cho phương thức `get`, như trong Listing 8-21.
 
@@ -58,7 +58,7 @@ Blue: 10
 
 <a id="hash-maps-and-ownership"></a>
 
-### Quản lý ownership trong Hash Map
+### Quản lý ownership trong Hash Map {#managing-ownership-in-hash-maps}
 
 Với các kiểu cài đặt trait `Copy`, như `i32`, các giá trị được sao chép vào hash map. Với các giá trị có ownership như `String`, các giá trị sẽ bị move và hash map sẽ là chủ sở hữu của các giá trị đó, như được minh họa trong
 Listing 8-22.
@@ -76,7 +76,7 @@ Chúng ta không thể dùng các biến `field_name` và `field_value` sau khi 
 Nếu chúng ta chèn các tham chiếu đến giá trị vào hash map, các giá trị sẽ không bị move vào hash map. Các giá trị mà tham chiếu trỏ tới phải hợp lệ ít nhất chừng nào hash map còn hợp lệ. Chúng ta sẽ nói thêm về những vấn đề này trong
 [“Kiểm tra tính hợp lệ của tham chiếu với Lifetime”][validating-references-with-lifetimes]<!-- ignore --> ở Chương 10.
 
-### Cập nhật một Hash Map
+### Cập nhật một Hash Map {#updating-a-hash-map}
 
 Dù số cặp khóa và giá trị có thể tăng lên, mỗi khóa duy nhất chỉ có thể có một giá trị liên kết tại một thời điểm (nhưng không phải ngược lại: ví dụ, cả đội Blue và đội Yellow đều có thể có giá trị `10` được lưu trong hash map
 `scores`).
@@ -84,7 +84,7 @@ Dù số cặp khóa và giá trị có thể tăng lên, mỗi khóa duy nhất
 Khi bạn muốn thay đổi dữ liệu trong hash map, bạn phải quyết định cách xử lý trường hợp một khóa đã có giá trị được gán. Bạn có thể thay giá trị cũ bằng giá trị mới, hoàn toàn bỏ qua giá trị cũ. Bạn có thể giữ giá trị cũ và bỏ qua
 giá trị mới, chỉ thêm giá trị mới nếu khóa _chưa_ có giá trị. Hoặc bạn có thể kết hợp giá trị cũ và giá trị mới. Hãy xem cách thực hiện từng cách này!
 
-#### Ghi đè một giá trị
+#### Ghi đè một giá trị {#overwriting-a-value}
 
 Nếu chúng ta chèn một khóa và một giá trị vào hash map rồi chèn cùng khóa đó với một giá trị khác, giá trị liên kết với khóa đó sẽ bị thay thế. Dù mã trong Listing 8-23 gọi `insert` hai lần, hash map sẽ chỉ chứa một cặp khóa-giá
 trị vì chúng ta chèn giá trị cho khóa của đội Blue cả hai lần.
@@ -103,7 +103,7 @@ Mã này sẽ in `{"Blue": 25}`. Giá trị ban đầu `10` đã bị ghi đè.
 
 <a id="only-inserting-a-value-if-the-key-has-no-value"></a>
 
-#### Chỉ thêm khóa và giá trị nếu khóa chưa tồn tại
+#### Chỉ thêm khóa và giá trị nếu khóa chưa tồn tại {#adding-a-key-and-value-only-if-a-key-isnt-present}
 
 Việc kiểm tra xem một khóa cụ thể đã tồn tại trong hash map với một giá trị hay chưa rồi thực hiện các hành động sau là phổ biến: nếu khóa tồn tại trong hash map, giá trị hiện có nên giữ nguyên; nếu khóa không tồn tại, hãy chèn nó
 cùng một giá trị cho nó.
@@ -125,7 +125,7 @@ khả biến đến giá trị mới. Kỹ thuật này gọn gàng hơn nhiều
 Chạy mã trong Listing 8-24 sẽ in `{"Yellow": 50, "Blue": 10}`. Lời gọi `entry` đầu tiên sẽ chèn khóa của đội Yellow với giá trị `50` vì đội Yellow chưa có giá trị. Lời gọi `entry` thứ hai sẽ không thay đổi hash map, vì đội Blue đã
 có giá trị `10`.
 
-#### Cập nhật một giá trị dựa trên giá trị cũ
+#### Cập nhật một giá trị dựa trên giá trị cũ {#updating-a-value-based-on-the-old-value}
 
 Một trường hợp sử dụng phổ biến khác của hash map là tra cứu giá trị của một khóa rồi cập nhật nó dựa trên giá trị cũ. Ví dụ, Listing 8-25 cho thấy mã đếm số lần mỗi từ xuất hiện trong một đoạn văn bản. Chúng ta dùng một hash
 map với các từ làm khóa và tăng giá trị để theo dõi số lần chúng ta đã thấy từ đó. Nếu là lần đầu thấy một từ, chúng ta sẽ chèn giá trị `0` trước.
@@ -145,7 +145,7 @@ Phương thức `split_whitespace` trả về một iterator trên các subslice
 đây, chúng ta lưu tham chiếu khả biến đó vào biến `count`, nên để gán cho giá trị đó, trước hết chúng ta phải giải tham chiếu `count` bằng dấu hoa thị (`*`). Tham chiếu khả biến đi ra khỏi phạm vi ở cuối vòng lặp `for`, nên tất cả các
 thay đổi này đều an toàn và được các quy tắc borrowing cho phép.
 
-### Hàm băm
+### Hàm băm {#hashing-functions}
 
 Theo mặc định, `HashMap` dùng một hàm băm gọi là _SipHash_ có thể chống lại các cuộc tấn công từ chối dịch vụ (DoS) liên quan đến bảng băm[^siphash]<!-- ignore -->. Đây không phải thuật toán băm nhanh nhất hiện có, nhưng sự đánh đổi để có
 bảo mật tốt hơn đi kèm với sự giảm hiệu năng là xứng đáng. Nếu bạn profile mã của mình và thấy hàm băm mặc định quá chậm cho mục đích của bạn, bạn có thể chuyển sang hàm khác bằng cách chỉ định một hasher khác. _Hasher_ là một kiểu cài
@@ -154,7 +154,7 @@ dùng Rust khác chia sẻ cung cấp các hasher cài đặt nhiều thuật to
 
 [^siphash]: [https://en.wikipedia.org/wiki/SipHash](https://en.wikipedia.org/wiki/SipHash)
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Vector, string và hash map sẽ cung cấp một lượng lớn chức năng cần thiết trong các chương trình khi bạn cần lưu, truy cập và sửa đổi dữ liệu. Đây là một số bài tập mà giờ bạn đã đủ khả năng giải:
 

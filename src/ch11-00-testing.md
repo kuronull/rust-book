@@ -1,4 +1,4 @@
-# Viết kiểm thử tự động
+# Viết kiểm thử tự động {#writing-automated-tests}
 
 Trong bài luận năm 1972 “The Humble Programmer”, Edsger W. Dijkstra nói rằng “kiểm thử chương trình có thể là một cách rất hiệu quả để cho thấy sự hiện diện của lỗi, nhưng hoàn toàn không đủ để cho thấy sự vắng mặt của chúng.” Điều đó không có nghĩa là chúng ta không nên cố kiểm thử nhiều nhất có thể!
 

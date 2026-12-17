@@ -1,4 +1,4 @@
-# Nền tảng của lập trình bất đồng bộ: Async, Await, Future và Stream
+# Nền tảng của lập trình bất đồng bộ: Async, Await, Future và Stream {#fundamentals-of-asynchronous-programming-async-await-futures-and-streams}
 
 Nhiều thao tác chúng ta yêu cầu máy tính thực hiện có thể mất một lúc để hoàn thành. Sẽ thật tốt nếu chúng ta có thể làm việc khác trong khi chờ các tiến trình chạy lâu đó hoàn tất. Máy tính hiện đại cung cấp hai kỹ thuật để làm việc trên nhiều hơn một thao tác tại một thời điểm: song song (parallelism) và đồng thời (concurrency). Tuy nhiên, logic của chương trình chúng ta chủ yếu được viết theo kiểu tuyến tính. Chúng ta muốn có thể chỉ định các thao tác mà chương trình nên thực hiện và các điểm mà tại đó một hàm có thể tạm dừng và một phần khác của chương trình có thể chạy thay thế, mà không cần chỉ định trước chính xác thứ tự và cách thức mỗi đoạn mã nên chạy. _Lập trình bất đồng bộ (asynchronous programming)_ là một abstraction cho phép chúng ta biểu đạt mã của mình theo các điểm tạm dừng tiềm năng và các kết quả cuối cùng, và lo liệu các chi tiết phối hợp cho chúng ta.
 
@@ -26,7 +26,7 @@ Chúng ta có thể tránh chặn thread chính bằng cách tạo một thread 
 
 Tuy nhiên, trước khi chúng ta xem async hoạt động thế nào trong thực tế, chúng ta cần đi đường vòng ngắn để thảo luận về sự khác biệt giữa song song và đồng thời.
 
-## Song song và đồng thời
+## Song song và đồng thời {#parallelism-and-concurrency}
 
 Cho đến giờ chúng ta đã coi song song và đồng thời gần như có thể thay thế nhau. Giờ chúng ta cần phân biệt chúng chính xác hơn, vì sự khác biệt sẽ lộ ra khi chúng ta bắt đầu làm việc.
 

@@ -1,4 +1,4 @@
-## Trait nâng cao
+## Trait nâng cao {#advanced-traits}
 
 Chúng ta lần đầu đề cập trait trong mục [“Định nghĩa hành vi chung với Trait”][traits]<!-- ignore --> ở Chương 10, nhưng chúng ta chưa thảo luận các chi tiết nâng cao hơn. Giờ bạn đã biết nhiều hơn về Rust, chúng ta có thể đi vào chi tiết cụ thể.
 
@@ -7,7 +7,7 @@ Chúng ta lần đầu đề cập trait trong mục [“Định nghĩa hành vi
 <a id="specifying-placeholder-types-in-trait-definitions-with-associated-types"></a>
 <a id="associated-types"></a>
 
-### Định nghĩa Trait với Associated Type
+### Định nghĩa Trait với Associated Type {#defining-traits-with-associated-types}
 
 _Associated type_ (kiểu liên kết) kết nối một chỗ giữ chỗ kiểu với một trait để các định nghĩa phương thức của trait có thể dùng các kiểu giữ chỗ này trong chữ ký của chúng. Bên cài đặt một trait sẽ chỉ định kiểu cụ thể được dùng thay cho kiểu giữ chỗ cho cài đặt cụ thể đó. Nhờ vậy, chúng ta có thể định nghĩa một trait dùng một số kiểu mà không cần biết chính xác các kiểu đó là gì cho đến khi trait được cài đặt.
 
@@ -55,7 +55,7 @@ Associated type cũng trở thành một phần của hợp đồng của trait:
 
 <a id="default-generic-type-parameters-and-operator-overloading"></a>
 
-### Dùng tham số Generic mặc định và nạp chồng toán tử
+### Dùng tham số Generic mặc định và nạp chồng toán tử {#using-default-generic-parameters-and-operator-overloading}
 
 Khi chúng ta dùng tham số kiểu generic, chúng ta có thể chỉ định một kiểu cụ thể mặc định cho kiểu generic. Điều này loại bỏ nhu cầu bên cài đặt trait phải chỉ định một kiểu cụ thể nếu kiểu mặc định hoạt động tốt. Bạn chỉ định một kiểu mặc định khi khai báo một kiểu generic bằng cú pháp `<PlaceholderType=ConcreteType>`.
 
@@ -113,7 +113,7 @@ Mục đích đầu tiên tương tự mục đích thứ hai nhưng ngược l�
 <a id="fully-qualified-syntax-for-disambiguation-calling-methods-with-the-same-name"></a>
 <a id="disambiguating-between-methods-with-the-same-name"></a>
 
-### Phân biệt giữa các phương thức cùng tên
+### Phân biệt giữa các phương thức cùng tên {#disambiguating-between-identically-named-methods}
 
 Không có gì trong Rust ngăn một trait có một phương thức cùng tên với phương thức của trait khác, cũng không ngăn bạn cài đặt cả hai trait trên một kiểu. Cũng có thể cài đặt một phương thức trực tiếp trên kiểu cùng tên với các phương thức từ trait.
 
@@ -221,7 +221,7 @@ Với các hàm liên kết không phải phương thức, sẽ không có `rece
 
 <a id="using-supertraits-to-require-one-traits-functionality-within-another-trait"></a>
 
-### Dùng Supertrait
+### Dùng Supertrait {#using-supertraits}
 
 Đôi khi bạn có thể viết một định nghĩa trait phụ thuộc vào một trait khác: để một kiểu cài đặt trait đầu tiên, bạn muốn yêu cầu kiểu đó cũng cài đặt trait thứ hai. Bạn làm điều này để định nghĩa trait của bạn có thể dùng các mục liên kết của trait thứ hai. Trait mà định nghĩa trait của bạn đang dựa vào được gọi là _supertrait_ của trait của bạn.
 
@@ -280,7 +280,7 @@ Khi đó, cài đặt trait `OutlinePrint` trên `Point` sẽ biên dịch thàn
 <a id="using-the-newtype-pattern-to-implement-external-traits-on-external-types"></a>
 <a id="using-the-newtype-pattern-to-implement-external-traits"></a>
 
-### Cài đặt Trait bên ngoài với mẫu Newtype
+### Cài đặt Trait bên ngoài với mẫu Newtype {#implementing-external-traits-with-the-newtype-pattern}
 
 Trong mục [“Cài đặt một Trait trên một kiểu”][implementing-a-trait-on-a-type]<!-- ignore --> ở Chương 10, chúng ta đã đề cập orphan rule nói rằng chúng ta chỉ được phép cài đặt một trait trên một kiểu nếu trait hoặc kiểu, hoặc cả hai, là cục bộ của crate của chúng ta. Có thể lách hạn chế này bằng mẫu newtype, liên quan đến việc tạo một kiểu mới trong một tuple struct. (Chúng ta đã đề cập tuple struct trong mục [“Tạo các kiểu khác nhau bằng tuple struct”][tuple-structs]<!-- ignore --> ở Chương 5.) Tuple struct sẽ có một trường và là một lớp bọc mỏng quanh kiểu mà chúng ta muốn cài đặt một trait. Khi đó, kiểu bọc là cục bộ của crate của chúng ta, và chúng ta có thể cài đặt trait trên lớp bọc. _Newtype_ là một thuật ngữ bắt nguồn từ ngôn ngữ lập trình Haskell. Không có hình phạt hiệu năng lúc chạy khi dùng mẫu này, và kiểu bọc bị lược bỏ tại thời điểm biên dịch.
 

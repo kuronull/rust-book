@@ -3,7 +3,7 @@
 <a id="turning-our-single-threaded-server-into-a-multithreaded-server"></a>
 <a id="from-single-threaded-to-multithreaded-server"></a>
 
-## Từ máy chủ đơn luồng đến đa luồng
+## Từ máy chủ đơn luồng đến đa luồng {#from-a-single-threaded-to-a-multithreaded-server}
 
 Hiện giờ, máy chủ sẽ xử lý lần lượt từng yêu cầu, nghĩa là nó sẽ không xử lý kết nối thứ hai cho đến khi kết nối đầu tiên xử lý xong. Nếu máy chủ nhận ngày càng nhiều yêu cầu, việc thực thi tuần tự này sẽ ngày càng kém tối ưu. Nếu máy chủ nhận một yêu cầu mất nhiều thời gian để xử lý, các yêu cầu sau sẽ phải đợi cho đến khi yêu cầu dài đó xong, dù các yêu cầu mới có thể được xử lý nhanh. Chúng ta sẽ cần sửa điều này, nhưng trước tiên hãy xem vấn đề đang diễn ra.
 
@@ -11,7 +11,7 @@ Hiện giờ, máy chủ sẽ xử lý lần lượt từng yêu cầu, nghĩa l
 
 <a id="simulating-a-slow-request-in-the-current-server-implementation"></a>
 
-### Mô phỏng một yêu cầu chậm
+### Mô phỏng một yêu cầu chậm {#simulating-a-slow-request}
 
 Chúng ta sẽ xem một yêu cầu xử lý chậm có thể ảnh hưởng đến các yêu cầu khác gửi đến cài đặt máy chủ hiện tại của chúng ta thế nào. Listing 21-10 cài đặt việc xử lý một yêu cầu tới _/sleep_ với một phản hồi chậm được mô phỏng sẽ khiến máy chủ ngủ năm giây trước khi phản hồi.
 
@@ -33,7 +33,7 @@ Khởi động máy chủ bằng `cargo run`. Sau đó, mở hai cửa sổ trì
 
 Có nhiều kỹ thuật chúng ta có thể dùng để tránh các yêu cầu bị tồn đọng sau một yêu cầu chậm, bao gồm dùng async như chúng ta đã làm ở Chương 17; kỹ thuật chúng ta sẽ cài đặt là một thread pool.
 
-### Cải thiện thông lượng bằng Thread Pool
+### Cải thiện thông lượng bằng Thread Pool {#improving-throughput-with-a-thread-pool}
 
 Một _thread pool_ là một nhóm các thread đã được sinh ra, sẵn sàng và đang chờ để xử lý một tác vụ. Khi chương trình nhận một tác vụ mới, nó gán một trong các thread trong pool cho tác vụ, và thread đó sẽ xử lý tác vụ. Các thread còn lại trong pool sẵn sàng xử lý bất kỳ tác vụ nào khác đến trong khi thread đầu tiên đang xử lý. Khi thread đầu tiên xử lý xong tác vụ của nó, nó được trả về pool các thread nhàn rỗi, sẵn sàng xử lý một tác vụ mới. Một thread pool cho phép bạn xử lý các kết nối đồng thời, tăng thông lượng của máy chủ.
 
@@ -51,7 +51,7 @@ Tương tự cách chúng ta dùng phát triển hướng kiểm thử (test-dri
 
 <a id="code-structure-if-we-could-spawn-a-thread-for-each-request"></a>
 
-#### Sinh một thread cho mỗi yêu cầu
+#### Sinh một thread cho mỗi yêu cầu {#spawning-a-thread-for-each-request}
 
 Đầu tiên, hãy khám phá mã của chúng ta có thể trông như thế nào nếu nó tạo một thread mới cho mỗi kết nối. Như đã đề cập trước đó, đây không phải kế hoạch cuối cùng của chúng ta do các vấn đề của việc có thể sinh số lượng thread không giới hạn, nhưng đó là điểm khởi đầu để có một máy chủ đa luồng hoạt động trước. Sau đó, chúng ta sẽ thêm thread pool như một cải tiến, và việc đối chiếu hai giải pháp sẽ dễ hơn.
 
@@ -73,7 +73,7 @@ Bạn cũng có thể nhớ từ Chương 17 rằng đây chính xác là loại
 
 <a id="creating-a-similar-interface-for-a-finite-number-of-threads"></a>
 
-#### Tạo một số lượng thread hữu hạn
+#### Tạo một số lượng thread hữu hạn {#creating-a-finite-number-of-threads}
 
 Chúng ta muốn thread pool của mình hoạt động theo cách tương tự, quen thuộc để việc chuyển từ thread sang thread pool không đòi hỏi các thay đổi lớn đối với mã dùng API của chúng ta. Listing 21-12 cho thấy giao diện giả định của một struct `ThreadPool` chúng ta muốn dùng thay cho `thread::spawn`.
 
@@ -91,7 +91,7 @@ Chúng ta dùng `ThreadPool::new` để tạo một thread pool mới với số
 
 <a id="building-the-threadpool-struct-using-compiler-driven-development"></a>
 
-#### Xây dựng `ThreadPool` bằng phát triển hướng trình biên dịch
+#### Xây dựng `ThreadPool` bằng phát triển hướng trình biên dịch {#building-threadpool-using-compiler-driven-development}
 
 Thực hiện các thay đổi trong Listing 21-12 vào _src/main.rs_, rồi hãy dùng các lỗi trình biên dịch từ `cargo check` để dẫn dắt việc phát triển của chúng ta. Đây là lỗi đầu tiên chúng ta nhận được:
 
@@ -184,7 +184,7 @@ Nó biên dịch được! Nhưng lưu ý rằng nếu bạn thử `cargo run` v
 
 Hãy cân nhắc: điều gì sẽ khác ở đây nếu chúng ta thực thi một future thay vì một closure?
 
-#### Kiểm tra số lượng thread trong `new`
+#### Kiểm tra số lượng thread trong `new` {#validating-the-number-of-threads-in-new}
 
 Chúng ta chưa làm gì với các tham số của `new` và `execute`. Hãy cài đặt thân của các hàm này với hành vi chúng ta muốn. Để bắt đầu, hãy nghĩ về `new`. Trước đó chúng ta đã chọn một kiểu không dấu cho tham số `size` vì một pool với số thread âm là vô nghĩa. Tuy nhiên, một pool với không thread cũng vô nghĩa, nhưng không là một `usize` hoàn toàn hợp lệ. Chúng ta sẽ thêm mã kiểm tra `size` lớn hơn không trước khi trả về một instance `ThreadPool`, và chúng ta sẽ cho chương trình panic nếu nhận không bằng cách dùng macro `assert!`, như trong Listing 21-13.
 
@@ -204,7 +204,7 @@ Thay vì thêm macro `assert!` như chúng ta đã làm ở đây, chúng ta có
 pub fn build(size: usize) -> Result<ThreadPool, PoolCreationError> {
 ```
 
-#### Tạo không gian để lưu các thread
+#### Tạo không gian để lưu các thread {#creating-space-to-store-the-threads}
 
 Giờ chúng ta đã có cách để biết mình có số lượng thread hợp lệ để lưu trong pool, chúng ta có thể tạo các thread đó và lưu chúng trong struct `ThreadPool` trước khi trả về struct. Nhưng làm sao chúng ta “lưu” một thread? Hãy xem lại chữ ký `thread::spawn`:
 
@@ -237,7 +237,7 @@ Khi bạn chạy `cargo check` lần nữa, nó sẽ thành công.
 <!-- Old headings. Do not remove or links may break. -->
 <a id ="a-worker-struct-responsible-for-sending-code-from-the-threadpool-to-a-thread"></a>
 
-#### Gửi mã từ `ThreadPool` đến một Thread
+#### Gửi mã từ `ThreadPool` đến một Thread {#sending-code-from-the-threadpool-to-a-thread}
 
 Chúng ta đã để lại một chú thích trong vòng lặp `for` ở Listing 21-14 về việc tạo thread. Ở đây, chúng ta sẽ xem cách thực sự tạo thread. Thư viện chuẩn cung cấp `thread::spawn` như một cách tạo thread, và `thread::spawn` mong nhận một số mã mà thread nên chạy ngay khi thread được tạo. Tuy nhiên, trong trường hợp của chúng ta, chúng ta muốn tạo các thread và để chúng _chờ_ mã mà chúng ta sẽ gửi sau. Cài đặt thread của thư viện chuẩn không bao gồm cách nào để làm điều đó; chúng ta phải cài đặt thủ công.
 
@@ -274,7 +274,7 @@ Mã bên ngoài (như máy chủ của chúng ta trong _src/main.rs_) không c�
 
 Mã này sẽ biên dịch và sẽ lưu số lượng instance `Worker` mà chúng ta chỉ định làm đối số cho `ThreadPool::new`. Nhưng chúng ta _vẫn_ chưa xử lý closure mà chúng ta nhận trong `execute`. Hãy xem cách làm điều đó tiếp theo.
 
-#### Gửi yêu cầu đến Thread qua Channel
+#### Gửi yêu cầu đến Thread qua Channel {#sending-requests-to-threads-via-channels}
 
 Vấn đề tiếp theo chúng ta sẽ giải quyết là các closure được đưa cho `thread::spawn` hoàn toàn không làm gì. Hiện tại, chúng ta nhận closure muốn thực thi trong phương thức `execute`. Nhưng chúng ta cần đưa cho `thread::spawn` một closure để chạy khi chúng ta tạo mỗi `Worker` trong quá trình tạo `ThreadPool`.
 
@@ -336,7 +336,7 @@ Trong `ThreadPool::new`, chúng ta đặt receiver vào một `Arc` và một `M
 
 Với những thay đổi này, mã biên dịch được! Chúng ta sắp đến nơi rồi!
 
-#### Cài đặt phương thức `execute`
+#### Cài đặt phương thức `execute` {#implementing-the-execute-method}
 
 Hãy cuối cùng cài đặt phương thức `execute` trên `ThreadPool`. Chúng ta cũng sẽ đổi `Job` từ một struct thành một type alias cho một trait object chứa kiểu closure mà `execute` nhận. Như đã thảo luận trong mục [“Từ đồng nghĩa kiểu và Type Alias”][type-aliases]<!-- ignore --> ở Chương 20, type alias cho phép chúng ta làm các kiểu dài ngắn hơn để dễ dùng. Hãy xem Listing 21-19.
 

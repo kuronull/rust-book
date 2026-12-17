@@ -1,4 +1,4 @@
-## Đường dẫn để tham chiếu đến một mục trong cây Module
+## Đường dẫn để tham chiếu đến một mục trong cây Module {#paths-for-referring-to-an-item-in-the-module-tree}
 
 Để chỉ cho Rust biết nơi tìm một mục trong cây module, chúng ta dùng một đường dẫn theo cách giống như khi dùng đường dẫn để điều hướng hệ thống file. Để gọi một hàm, chúng ta cần biết đường dẫn của nó.
 
@@ -59,7 +59,7 @@ trong đó là riêng tư đối với khách hàng của nhà hàng, nhưng cá
 Rust chọn cho hệ thống module hoạt động theo cách này để việc ẩn chi tiết cài đặt bên trong là mặc định. Nhờ vậy, bạn biết phần nào của mã bên trong có thể thay đổi mà không làm hỏng mã bên ngoài. Tuy nhiên, Rust cho bạn
 tùy chọn phơi bày các phần bên trong của mã module con cho các module tổ tiên bên ngoài bằng cách dùng từ khóa `pub` để làm một mục trở nên public.
 
-### Phơi bày đường dẫn với từ khóa `pub`
+### Phơi bày đường dẫn với từ khóa `pub` {#exposing-paths-with-the-pub-keyword}
 
 Hãy quay lại lỗi trong Listing 7-4 cho chúng ta biết module `hosting` là private. Chúng ta muốn hàm `eat_at_restaurant` trong module cha có quyền truy cập vào hàm `add_to_waitlist` trong module con, nên chúng ta đánh dấu
 module `hosting` bằng từ khóa `pub`, như trong Listing 7-5.
@@ -124,7 +124,7 @@ Guidelines][api-guidelines].
 >
 > Trong [Chương 12][ch12]<!-- ignore -->, chúng ta sẽ minh họa cách thực hành tổ chức này với một chương trình dòng lệnh chứa cả binary crate và library crate.
 
-### Bắt đầu đường dẫn tương đối bằng `super`
+### Bắt đầu đường dẫn tương đối bằng `super` {#starting-relative-paths-with-super}
 
 Chúng ta có thể xây dựng các đường dẫn tương đối bắt đầu ở module cha, thay vì module hiện tại hay crate root, bằng cách dùng `super` ở đầu đường dẫn. Điều này giống như bắt đầu một đường dẫn hệ thống file bằng cú pháp `..`
 có nghĩa là đi đến thư mục cha. Dùng `super` cho phép chúng ta tham chiếu đến một mục mà chúng ta biết nằm trong module cha, điều này có thể giúp việc sắp xếp lại cây module dễ hơn khi module có liên hệ chặt chẽ với module cha
@@ -145,7 +145,7 @@ Hàm `fix_incorrect_order` nằm trong module `back_of_house`, nên chúng ta c�
 Thành công! Chúng ta nghĩ module `back_of_house` và hàm `deliver_order` nhiều khả năng sẽ giữ nguyên mối quan hệ với nhau và được di chuyển cùng nhau nếu chúng ta quyết định tổ chức lại cây module của crate. Do đó, chúng ta
 dùng `super` để sẽ có ít nơi cần cập nhật mã hơn trong tương lai nếu mã này được chuyển sang một module khác.
 
-### Làm struct và enum trở nên public
+### Làm struct và enum trở nên public {#making-structs-and-enums-public}
 
 Chúng ta cũng có thể dùng `pub` để chỉ định struct và enum là public, nhưng có một vài chi tiết bổ sung khi dùng `pub` với struct và enum. Nếu chúng ta dùng `pub` trước định nghĩa struct, chúng ta làm struct public, nhưng các
 trường của struct vẫn là private. Chúng ta có thể làm từng trường public hay không theo từng trường hợp. Trong Listing 7-9, chúng ta đã định nghĩa một struct public `back_of_house::Breakfast` với một trường public `toast` nhưng

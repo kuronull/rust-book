@@ -1,4 +1,4 @@
-## Kiểm tra tính hợp lệ của tham chiếu với Lifetime
+## Kiểm tra tính hợp lệ của tham chiếu với Lifetime {#validating-references-with-lifetimes}
 
 Lifetime là một loại generic khác mà chúng ta đã dùng. Thay vì đảm bảo một kiểu có hành vi chúng ta muốn, lifetime đảm bảo rằng các tham chiếu hợp lệ chừng nào chúng ta cần chúng như vậy.
 
@@ -11,7 +11,7 @@ Việc chú thích lifetime thậm chí không phải là một khái niệm mà
 
 <a id="preventing-dangling-references-with-lifetimes"></a>
 
-### Tham chiếu treo (Dangling Reference)
+### Tham chiếu treo (Dangling Reference) {#dangling-references}
 
 Mục đích chính của lifetime là ngăn chặn tham chiếu treo, mà nếu được phép tồn tại, sẽ khiến chương trình tham chiếu đến dữ liệu khác với dữ liệu nó định tham chiếu. Hãy xét chương trình trong Listing 10-16, có một phạm vi ngoài và một phạm vi trong.
 
@@ -36,7 +36,7 @@ tham chiếu đã đi ra khỏi phạm vi trước khi chúng ta cố dùng nó.
 Thông báo lỗi nói rằng biến `x` “does not live long enough” (không sống đủ lâu). Lý do là `x` sẽ ra khỏi phạm vi khi phạm vi trong kết thúc ở dòng 7. Nhưng `r` vẫn hợp lệ với phạm vi ngoài; vì phạm vi của nó lớn hơn, chúng ta nói rằng nó “sống lâu hơn”. Nếu Rust cho phép mã này hoạt động, `r` sẽ tham chiếu đến bộ nhớ đã bị giải phóng
 khi `x` đi ra khỏi phạm vi, và mọi thứ chúng ta cố làm với `r` sẽ không hoạt động đúng. Vậy, Rust xác định mã này không hợp lệ bằng cách nào? Nó dùng một borrow checker.
 
-### Borrow Checker
+### Borrow Checker {#the-borrow-checker}
 
 Trình biên dịch Rust có một _borrow checker_ so sánh các phạm vi để xác định liệu tất cả các borrow có hợp lệ hay không. Listing 10-17 cho thấy cùng mã như Listing 10-16 nhưng với các chú thích cho thấy lifetime của các biến.
 
@@ -65,7 +65,7 @@ Listing 10-18 sửa mã để nó không có tham chiếu treo và biên dịch 
 
 Giờ bạn đã biết lifetime của tham chiếu nằm ở đâu và cách Rust phân tích lifetime để đảm bảo tham chiếu luôn hợp lệ, hãy khám phá lifetime generic trong tham số hàm và giá trị trả về.
 
-### Lifetime Generic trong hàm
+### Lifetime Generic trong hàm {#generic-lifetimes-in-functions}
 
 Chúng ta sẽ viết một hàm trả về string slice dài hơn trong hai string slice. Hàm này sẽ nhận hai string slice và trả về một string slice duy nhất. Sau khi chúng ta cài đặt hàm `longest`, mã trong Listing 10-19 sẽ in `The longest string is abcd`.
 
@@ -101,7 +101,7 @@ Khi chúng ta định nghĩa hàm này, chúng ta không biết các giá trị 
 định liệu tham chiếu chúng ta trả về có luôn hợp lệ hay không. Borrow checker cũng không thể xác định điều này, vì nó không biết lifetime của `x` và `y` liên hệ thế nào với lifetime của giá trị trả về. Để sửa lỗi này, chúng ta sẽ thêm các tham số lifetime generic định nghĩa mối quan hệ giữa các tham chiếu để borrow checker có thể thực hiện
 phân tích của nó.
 
-### Cú pháp chú thích Lifetime
+### Cú pháp chú thích Lifetime {#lifetime-annotation-syntax}
 
 Chú thích lifetime không thay đổi việc bất kỳ tham chiếu nào sống bao lâu. Thay vào đó, chúng mô tả mối quan hệ giữa lifetime của nhiều tham chiếu với nhau mà không ảnh hưởng đến lifetime. Giống như hàm có thể chấp nhận bất kỳ kiểu nào khi chữ ký chỉ định một tham số kiểu generic, hàm có thể chấp nhận các tham chiếu với bất kỳ lifetime nào bằng
 cách chỉ định một tham số lifetime generic.
@@ -123,7 +123,7 @@ Một chú thích lifetime đứng riêng không có nhiều ý nghĩa, vì các
 
 <a id="lifetime-annotations-in-function-signatures"></a>
 
-### Trong chữ ký hàm
+### Trong chữ ký hàm {#in-function-signatures}
 
 Để dùng chú thích lifetime trong chữ ký hàm, chúng ta cần khai báo các tham số lifetime generic bên trong dấu ngoặc nhọn góc giữa tên hàm và danh sách tham số, giống như chúng ta đã làm với các tham số kiểu generic.
 
@@ -191,7 +191,7 @@ Hãy thử thiết kế thêm các thí nghiệm thay đổi giá trị và life
 
 <a id="thinking-in-terms-of-lifetimes"></a>
 
-### Các mối quan hệ
+### Các mối quan hệ {#relationships}
 
 Cách bạn cần chỉ định các tham số lifetime phụ thuộc vào việc hàm của bạn đang làm gì. Ví dụ, nếu chúng ta đổi cài đặt của hàm `longest` để luôn trả về tham số đầu tiên thay vì string slice dài nhất, chúng ta sẽ không cần chỉ định lifetime trên tham số `y`. Mã sau sẽ biên dịch được:
 
@@ -231,7 +231,7 @@ Cuối cùng, cú pháp lifetime là về việc kết nối lifetime của các
 
 <a id="lifetime-annotations-in-struct-definitions"></a>
 
-### Trong định nghĩa struct
+### Trong định nghĩa struct {#in-struct-definitions}
 
 Cho đến giờ, các struct chúng ta đã định nghĩa đều chứa các kiểu có ownership. Chúng ta có thể định nghĩa struct để chứa tham chiếu, nhưng trong trường hợp đó, chúng ta sẽ cần thêm một chú thích lifetime trên mọi tham chiếu trong định nghĩa của struct. Listing 10-24 có một struct tên `ImportantExcerpt` chứa một string slice.
 
@@ -249,7 +249,7 @@ lâu hơn tham chiếu mà nó chứa trong trường `part`.
 Hàm `main` ở đây tạo một instance của struct `ImportantExcerpt` chứa một tham chiếu đến câu đầu tiên của `String` do biến `novel` sở hữu. Dữ liệu trong `novel` tồn tại trước khi instance `ImportantExcerpt` được tạo. Ngoài ra, `novel` không đi ra khỏi phạm vi cho đến sau khi `ImportantExcerpt` đi ra khỏi phạm vi, nên tham chiếu trong instance
 `ImportantExcerpt` hợp lệ.
 
-### Lược bỏ Lifetime (Lifetime Elision)
+### Lược bỏ Lifetime (Lifetime Elision) {#lifetime-elision}
 
 Bạn đã học rằng mọi tham chiếu đều có lifetime và bạn cần chỉ định các tham số lifetime cho các hàm hoặc struct dùng tham chiếu. Tuy nhiên, chúng ta có một hàm trong Listing 4-9, được trình bày lại trong Listing 10-25, biên dịch được mà không có chú thích lifetime.
 
@@ -328,7 +328,7 @@ Vì quy tắc thứ ba thực sự chỉ áp dụng trong chữ ký phương th�
 
 <a id="lifetime-annotations-in-method-definitions"></a>
 
-### Trong định nghĩa phương thức
+### Trong định nghĩa phương thức {#in-method-definitions}
 
 Khi chúng ta cài đặt phương thức trên một struct có lifetime, chúng ta dùng cùng cú pháp như của các tham số kiểu generic, như trong Listing 10-11. Nơi chúng ta khai báo và dùng các tham số lifetime phụ thuộc vào việc chúng liên quan đến các trường struct hay các tham số phương thức và giá trị trả về.
 
@@ -353,7 +353,7 @@ Khai báo tham số lifetime sau `impl` và việc dùng nó sau tên kiểu là
 
 Có hai lifetime đầu vào, nên Rust áp dụng quy tắc lược bỏ lifetime thứ nhất và cho cả `&self` và `announcement` lifetime riêng của chúng. Sau đó, vì một trong các tham số là `&self`, kiểu trả về nhận lifetime của `&self`, và tất cả lifetime đã được tính đến.
 
-### Lifetime `'static`
+### Lifetime `'static` {#the-static-lifetime}
 
 Một lifetime đặc biệt chúng ta cần thảo luận là `'static`, cho biết tham chiếu bị ảnh hưởng _có thể_ sống trong toàn bộ thời gian chạy của chương trình. Mọi string literal đều có lifetime `'static`, mà chúng ta có thể chú thích như sau:
 
@@ -370,7 +370,7 @@ cố tạo một tham chiếu treo hoặc sự không khớp của các lifetime
 
 <a id="generic-type-parameters-trait-bounds-and-lifetimes-together"></a>
 
-## Tham số kiểu Generic, Trait Bound và Lifetime
+## Tham số kiểu Generic, Trait Bound và Lifetime {#generic-type-parameters-trait-bounds-and-lifetimes}
 
 Hãy xem nhanh cú pháp chỉ định tham số kiểu generic, trait bound và lifetime tất cả trong một hàm!
 
@@ -381,7 +381,7 @@ Hãy xem nhanh cú pháp chỉ định tham số kiểu generic, trait bound và
 Đây là hàm `longest` từ Listing 10-21 trả về string slice dài hơn trong hai string slice. Nhưng giờ nó có một tham số bổ sung tên `ann` thuộc kiểu generic `T`, có thể được điền bởi bất kỳ kiểu nào cài đặt trait `Display` như được chỉ định bởi mệnh đề `where`. Tham số bổ sung này sẽ được in bằng `{}`, đó là lý do trait bound `Display` là cần thiết. Vì lifetime là một
 loại generic, các khai báo của tham số lifetime `'a` và tham số kiểu generic `T` nằm trong cùng một danh sách bên trong dấu ngoặc nhọn góc sau tên hàm.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Chúng ta đã đề cập rất nhiều trong chương này! Giờ bạn đã biết về tham số kiểu generic, trait và trait bound, và tham số lifetime generic, bạn đã sẵn sàng viết mã không lặp lại hoạt động trong nhiều tình huống khác nhau. Tham số kiểu generic cho phép bạn áp dụng mã cho các kiểu khác nhau. Trait và trait bound đảm bảo rằng dù các kiểu là generic, chúng sẽ
 có hành vi mà mã cần. Bạn đã học cách dùng chú thích lifetime để đảm bảo mã linh hoạt này sẽ không có tham chiếu treo nào. Và toàn bộ phân tích này diễn ra tại thời điểm biên dịch, không ảnh hưởng đến hiệu năng lúc chạy!

@@ -1,4 +1,4 @@
-## Nhận đối số dòng lệnh
+## Nhận đối số dòng lệnh {#accepting-command-line-arguments}
 
 Hãy tạo một dự án mới bằng `cargo new`, như mọi khi. Chúng ta sẽ gọi dự án là `minigrep` để phân biệt nó với công cụ `grep` mà bạn có thể đã có sẵn trên hệ thống:
 
@@ -16,7 +16,7 @@ $ cargo run -- searchstring example-filename.txt
 
 Hiện giờ, chương trình do `cargo new` sinh ra không thể xử lý các đối số chúng ta đưa cho nó. Một số thư viện có sẵn trên [crates.io](https://crates.io/) có thể giúp viết chương trình nhận đối số dòng lệnh, nhưng vì bạn mới học khái niệm này, hãy tự cài đặt khả năng này.
 
-### Đọc giá trị đối số
+### Đọc giá trị đối số {#reading-the-argument-values}
 
 Để cho phép `minigrep` đọc giá trị của các đối số dòng lệnh chúng ta truyền cho nó, chúng ta sẽ cần hàm `std::env::args` do thư viện chuẩn của Rust cung cấp. Hàm này trả về một iterator của các đối số dòng lệnh được truyền cho `minigrep`. Chúng ta sẽ đề cập iterator đầy đủ ở [Chương 13][ch13]<!-- ignore -->. Hiện giờ, bạn chỉ cần biết hai chi tiết về iterator: iterator tạo ra một chuỗi các giá trị, và chúng ta có thể gọi phương thức `collect` trên một iterator để biến nó thành một collection, chẳng hạn một vector, chứa tất cả các phần tử mà iterator tạo ra.
 
@@ -50,7 +50,7 @@ Cuối cùng, chúng ta in vector bằng macro debug. Hãy thử chạy mã trư
 
 Lưu ý rằng giá trị đầu tiên trong vector là `"target/debug/minigrep"`, là tên của file nhị phân của chúng ta. Điều này khớp với hành vi của danh sách đối số trong C, cho phép các chương trình dùng tên mà chúng được gọi trong quá trình thực thi. Thường tiện khi có quyền truy cập tên chương trình trong trường hợp bạn muốn in nó trong các thông báo hoặc thay đổi hành vi của chương trình dựa trên bí danh dòng lệnh nào được dùng để gọi chương trình. Nhưng với mục đích của chương này, chúng ta sẽ bỏ qua nó và chỉ lưu hai đối số chúng ta cần.
 
-### Lưu giá trị đối số vào biến
+### Lưu giá trị đối số vào biến {#saving-the-argument-values-in-variables}
 
 Chương trình hiện có thể truy cập các giá trị được chỉ định làm đối số dòng lệnh. Giờ chúng ta cần lưu giá trị của hai đối số vào các biến để chúng ta có thể dùng các giá trị đó trong phần còn lại của chương trình. Chúng ta làm điều đó trong Listing 12-2.
 

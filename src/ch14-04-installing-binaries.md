@@ -2,7 +2,7 @@
 
 <a id="installing-binaries-from-cratesio-with-cargo-install"></a>
 
-## Cài đặt file thực thi với `cargo install`
+## Cài đặt file thực thi với `cargo install` {#installing-binaries-with-cargo-install}
 
 Lệnh `cargo install` cho phép bạn cài đặt và dùng các binary crate cục bộ. Điều này không nhằm thay thế các package hệ thống; nó nhằm là một cách thuận tiện để các lập trình viên Rust cài đặt các công cụ mà người khác đã chia sẻ trên [crates.io](https://crates.io/)<!-- ignore -->. Lưu ý rằng bạn chỉ có thể cài đặt các package có mục tiêu binary. _Mục tiêu binary_ là chương trình chạy được được tạo ra nếu crate có file _src/main.rs_ hoặc một file khác được chỉ định là binary, khác với mục tiêu thư viện không tự chạy được nhưng phù hợp để đưa vào các chương trình khác. Thường crate có thông tin trong file README về việc crate là một thư viện, có mục tiêu binary, hay cả hai.
 

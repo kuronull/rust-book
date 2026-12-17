@@ -1,4 +1,4 @@
-# Tính năng nâng cao
+# Tính năng nâng cao {#advanced-features}
 
 Đến giờ, bạn đã học những phần được dùng phổ biến nhất của ngôn ngữ lập trình Rust. Trước khi chúng ta làm thêm một dự án, ở Chương 21, chúng ta sẽ xem một vài khía cạnh của ngôn ngữ mà bạn có thể thỉnh thoảng gặp nhưng có thể không dùng hằng ngày. Bạn có thể dùng chương này làm tài liệu tham khảo khi gặp bất kỳ điều gì chưa biết. Các tính năng được đề cập ở đây hữu ích trong những tình huống rất cụ thể. Dù bạn có thể không thường xuyên dùng đến chúng, chúng tôi muốn đảm bảo bạn nắm được tất cả các tính năng mà Rust cung cấp.
 

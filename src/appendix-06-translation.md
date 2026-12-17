@@ -1,4 +1,4 @@
-## Phụ lục F: Các bản dịch của cuốn sách
+## Phụ lục F: Các bản dịch của cuốn sách {#appendix-f-translations-of-the-book}
 
 Các tài liệu bằng ngôn ngữ khác ngoài tiếng Anh. Hầu hết vẫn đang trong quá trình thực hiện; xem
 [nhãn Translations][label] để giúp đỡ hoặc cho chúng tôi biết về một bản dịch mới!

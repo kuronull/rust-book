@@ -1,4 +1,4 @@
-# Dự án I/O: Xây dựng chương trình dòng lệnh
+# Dự án I/O: Xây dựng chương trình dòng lệnh {#an-io-project-building-a-command-line-program}
 
 Chương này là phần ôn lại nhiều kỹ năng bạn đã học cho đến giờ và là phần khám phá thêm một vài tính năng của thư viện chuẩn. Chúng ta sẽ xây dựng một công cụ dòng lệnh tương tác với file và đầu vào/đầu ra dòng lệnh để thực hành một số khái niệm Rust mà bạn hiện đã nắm được.
 

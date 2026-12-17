@@ -1,4 +1,4 @@
-## Phương thức (Method)
+## Phương thức (Method) {#methods}
 
 Phương thức tương tự hàm: chúng ta khai báo chúng bằng từ khóa `fn` và một cái tên, chúng có thể có tham số và giá trị trả về, và chúng chứa một số mã được chạy khi phương
 thức được gọi từ nơi khác. Không giống hàm, phương thức được định nghĩa trong ngữ cảnh của một struct (hoặc một enum hoặc một trait object, mà chúng ta đề cập lần lượt
@@ -9,7 +9,7 @@ thức đang được gọi trên đó.
 
 <a id="defining-methods"></a>
 
-### Cú pháp phương thức
+### Cú pháp phương thức {#method-syntax}
 
 Hãy đổi hàm `area` có một instance `Rectangle` làm tham số và thay vào đó tạo một phương thức `area` được định nghĩa trên struct `Rectangle`, như trong Listing 5-13.
 
@@ -99,7 +99,7 @@ phương thức là public hay private ở [Chương 7][public]<!-- ignore -->.
 > phương thức, Rust có thể xác định chắc chắn phương thức đang đọc (`&self`), thay đổi (`&mut self`), hay tiêu thụ (`self`). Việc Rust làm cho borrowing ngầm định với receiver của
 > phương thức là một phần lớn giúp ownership thân thiện trong thực tế.
 
-### Phương thức với nhiều tham số hơn
+### Phương thức với nhiều tham số hơn {#methods-with-more-parameters}
 
 Hãy thực hành dùng phương thức bằng cách cài đặt phương thức thứ hai trên struct `Rectangle`. Lần này chúng ta muốn một instance của `Rectangle` nhận một instance khác của `Rectangle`
 và trả về `true` nếu `Rectangle` thứ hai có thể nằm hoàn toàn trong `self` (`Rectangle` đầu tiên); nếu không, nó sẽ trả về `false`. Tức là, một khi chúng ta đã định nghĩa phương thức
@@ -137,7 +137,7 @@ lần lượt lớn hơn chiều rộng và chiều cao của `Rectangle` kia ha
 Khi chạy mã này với hàm `main` trong Listing 5-14, chúng ta sẽ nhận được kết quả mong muốn. Phương thức có thể nhận nhiều tham số mà chúng ta thêm vào chữ ký sau tham số `self`, và các
 tham số đó hoạt động giống như tham số trong hàm.
 
-### Hàm liên kết (Associated Function)
+### Hàm liên kết (Associated Function) {#associated-functions}
 
 Mọi hàm được định nghĩa trong một khối `impl` được gọi là _hàm liên kết (associated function)_ vì chúng gắn với kiểu được đặt tên sau `impl`. Chúng ta có thể định nghĩa các hàm liên kết không
 có `self` làm tham số đầu tiên (và do đó không phải là phương thức) vì chúng không cần một instance của kiểu để làm việc. Chúng ta đã dùng một hàm như vậy: hàm `String::from` được định nghĩa
@@ -158,7 +158,7 @@ Các từ khóa `Self` trong kiểu trả về và trong thân hàm là bí danh
 Để gọi hàm liên kết này, chúng ta dùng cú pháp `::` với tên struct; `let sq = Rectangle::square(3);` là một ví dụ. Hàm này nằm trong không gian tên của struct: cú pháp `::` được dùng cho cả
 hàm liên kết và không gian tên được tạo bởi module. Chúng ta sẽ thảo luận module ở [Chương 7][modules]<!-- ignore -->.
 
-### Nhiều khối `impl`
+### Nhiều khối `impl` {#multiple-impl-blocks}
 
 Mỗi struct được phép có nhiều khối `impl`. Ví dụ, Listing 5-15 tương đương với mã trong Listing 5-16, trong đó mỗi phương thức nằm trong khối `impl` riêng của nó.
 
@@ -173,7 +173,7 @@ Mỗi struct được phép có nhiều khối `impl`. Ví dụ, Listing 5-15 t�
 Ở đây không có lý do gì để tách các phương thức này thành nhiều khối `impl`, nhưng đây là cú pháp hợp lệ. Chúng ta sẽ thấy một trường hợp mà nhiều khối `impl` hữu ích ở Chương 10, nơi chúng ta
 thảo luận kiểu generic và trait.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Struct cho phép bạn tạo các kiểu tùy chỉnh có ý nghĩa với miền của bạn. Bằng cách dùng struct, bạn có thể giữ các mẩu dữ liệu liên quan được kết nối với nhau và đặt tên cho từng mẩu để mã của bạn
 rõ ràng. Trong các khối `impl`, bạn có thể định nghĩa các hàm gắn với kiểu của mình, và phương thức là một loại hàm liên kết cho phép bạn chỉ định hành vi mà các instance của struct có.

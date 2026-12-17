@@ -1,8 +1,8 @@
-## Cargo Workspace
+## Cargo Workspace {#cargo-workspaces}
 
 Ở Chương 12, chúng ta đã xây dựng một package gồm một binary crate và một library crate. Khi dự án của bạn phát triển, bạn có thể thấy library crate tiếp tục lớn lên và bạn muốn tách package của mình thêm thành nhiều library crate. Cargo cung cấp một tính năng gọi là _workspace_ có thể giúp quản lý nhiều package liên quan được phát triển song song.
 
-### Tạo một Workspace
+### Tạo một Workspace {#creating-a-workspace}
 
 _Workspace_ là một tập các package dùng chung cùng _Cargo.lock_ và thư mục đầu ra. Hãy tạo một dự án dùng workspace—chúng ta sẽ dùng mã tầm thường để có thể tập trung vào cấu trúc của workspace. Có nhiều cách để cấu trúc một workspace, nên chúng ta sẽ chỉ trình bày một cách phổ biến. Chúng ta sẽ có một workspace chứa một binary và hai thư viện. Binary, sẽ cung cấp chức năng chính, sẽ phụ thuộc vào hai thư viện. Một thư viện sẽ cung cấp hàm `add_one` và thư viện kia cung cấp hàm `add_two`. Ba crate này sẽ là một phần của cùng một workspace. Chúng ta sẽ bắt đầu bằng cách tạo một thư mục mới cho workspace:
 
@@ -55,7 +55,7 @@ Chạy `cargo new` bên trong một workspace cũng tự động thêm package m
 
 Workspace có một thư mục _target_ ở cấp cao nhất nơi các artifact đã biên dịch sẽ được đặt vào; package `adder` không có thư mục _target_ riêng. Ngay cả khi chúng ta chạy `cargo build` từ bên trong thư mục _adder_, các artifact đã biên dịch vẫn sẽ nằm trong _add/target_ thay vì _add/adder/target_. Cargo cấu trúc thư mục _target_ trong một workspace như thế này vì các crate trong một workspace được dự định phụ thuộc vào nhau. Nếu mỗi crate có thư mục _target_ riêng, mỗi crate sẽ phải biên dịch lại từng crate khác trong workspace để đặt các artifact vào thư mục _target_ riêng của nó. Bằng cách chia sẻ một thư mục _target_, các crate có thể tránh việc build lại không cần thiết.
 
-### Tạo package thứ hai trong Workspace
+### Tạo package thứ hai trong Workspace {#creating-the-second-package-in-the-workspace}
 
 Tiếp theo, hãy tạo một package thành viên khác trong workspace và gọi nó là `add_one`. Hãy tạo một library crate mới tên `add_one`:
 
@@ -161,7 +161,7 @@ Lệnh này chạy mã trong _adder/src/main.rs_, phụ thuộc vào crate `add_
 
 <a id="depending-on-an-external-package-in-a-workspace"></a>
 
-### Phụ thuộc vào một Package bên ngoài
+### Phụ thuộc vào một Package bên ngoài {#depending-on-an-external-package}
 
 Lưu ý rằng workspace chỉ có một file _Cargo.lock_ ở cấp cao nhất, thay vì có một _Cargo.lock_ trong thư mục của mỗi crate. Điều này đảm bảo rằng tất cả các crate đang dùng cùng phiên bản của tất cả các dependency. Nếu chúng ta thêm package `rand` vào các file _adder/Cargo.toml_ và _add_one/Cargo.toml_, Cargo sẽ giải quyết cả hai thành một phiên bản `rand` và ghi lại điều đó trong một _Cargo.lock_ duy nhất. Làm cho tất cả các crate trong workspace dùng cùng các dependency nghĩa là các crate sẽ luôn tương thích với nhau. Hãy thêm crate `rand` vào section `[dependencies]` trong file _add_one/Cargo.toml_ để chúng ta có thể dùng crate `rand` trong crate `add_one`:
 
@@ -230,7 +230,7 @@ error[E0432]: unresolved import `rand`
 
 Nếu các crate trong workspace chỉ định các phiên bản không tương thích của cùng một dependency, Cargo sẽ giải quyết từng cái nhưng vẫn cố giải quyết ít phiên bản nhất có thể.
 
-### Thêm kiểm thử vào Workspace
+### Thêm kiểm thử vào Workspace {#adding-a-test-to-a-workspace}
 
 Để cải tiến thêm, hãy thêm một kiểm thử cho hàm `add_one::add_one` trong crate `add_one`:
 

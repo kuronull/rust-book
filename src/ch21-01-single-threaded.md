@@ -1,4 +1,4 @@
-## Xây dựng máy chủ web đơn luồng
+## Xây dựng máy chủ web đơn luồng {#building-a-single-threaded-web-server}
 
 Chúng ta sẽ bắt đầu bằng việc làm cho một máy chủ web đơn luồng hoạt động. Trước khi bắt đầu, hãy xem tổng quan nhanh về các giao thức liên quan đến việc xây dựng máy chủ web. Chi tiết của các giao thức này nằm ngoài phạm vi cuốn sách, nhưng một tổng quan ngắn gọn sẽ cung cấp cho bạn thông tin cần thiết.
 
@@ -6,7 +6,7 @@ Hai giao thức chính liên quan đến máy chủ web là _Hypertext Transfer 
 
 TCP là giao thức cấp thấp hơn mô tả chi tiết cách thông tin đi từ máy chủ này đến máy chủ khác nhưng không chỉ định thông tin đó là gì. HTTP xây dựng trên nền TCP bằng cách định nghĩa nội dung của các yêu cầu và phản hồi. Về mặt kỹ thuật có thể dùng HTTP với các giao thức khác, nhưng trong đại đa số trường hợp, HTTP gửi dữ liệu của nó qua TCP. Chúng ta sẽ làm việc với các byte thô của yêu cầu và phản hồi TCP và HTTP.
 
-### Lắng nghe kết nối TCP
+### Lắng nghe kết nối TCP {#listening-to-the-tcp-connection}
 
 Máy chủ web của chúng ta cần lắng nghe một kết nối TCP, nên đó là phần đầu tiên chúng ta sẽ làm. Thư viện chuẩn cung cấp một module `std::net` cho phép chúng ta làm việc này. Hãy tạo một dự án mới theo cách thông thường:
 
@@ -55,7 +55,7 @@ Yếu tố quan trọng là chúng ta đã lấy thành công một handle đế
 
 Nhớ dừng chương trình bằng cách nhấn <kbd>ctrl</kbd>-<kbd>C</kbd> khi bạn chạy xong một phiên bản mã cụ thể. Sau đó, khởi động lại chương trình bằng cách gọi lệnh `cargo run` sau khi bạn thực hiện mỗi tập thay đổi mã để đảm bảo bạn đang chạy mã mới nhất.
 
-### Đọc yêu cầu
+### Đọc yêu cầu {#reading-the-request}
 
 Hãy cài đặt chức năng đọc yêu cầu từ trình duyệt! Để tách biệt các mối quan tâm của việc đầu tiên là lấy một kết nối và sau đó thực hiện một hành động nào đó với kết nối, chúng ta sẽ bắt đầu một hàm mới để xử lý các kết nối. Trong hàm `handle_connection` mới này, chúng ta sẽ đọc dữ liệu từ stream TCP và in nó ra để có thể thấy dữ liệu được gửi từ trình duyệt. Đổi mã để trông như Listing 21-2.
 
@@ -118,7 +118,7 @@ Hãy phân tích dữ liệu yêu cầu này để hiểu trình duyệt đang y
 <a id="a-closer-look-at-an-http-request"></a>
 <a id="looking-closer-at-an-http-request"></a>
 
-### Xem xét kỹ hơn một yêu cầu HTTP
+### Xem xét kỹ hơn một yêu cầu HTTP {#looking-more-closely-at-an-http-request}
 
 HTTP là một giao thức dựa trên văn bản, và một yêu cầu có định dạng này:
 
@@ -142,7 +142,7 @@ Hãy thử thực hiện một yêu cầu từ một trình duyệt khác hoặc
 
 Giờ chúng ta đã biết trình duyệt đang yêu cầu gì, hãy gửi lại một số dữ liệu!
 
-### Ghi một phản hồi
+### Ghi một phản hồi {#writing-a-response}
 
 Chúng ta sẽ cài đặt việc gửi dữ liệu để phản hồi một yêu cầu của client. Các phản hồi có định dạng sau:
 
@@ -174,7 +174,7 @@ Dòng mới đầu tiên định nghĩa biến `response` chứa dữ liệu c�
 
 Với những thay đổi này, hãy chạy mã và thực hiện một yêu cầu. Chúng ta không còn in dữ liệu nào ra terminal, nên chúng ta sẽ không thấy đầu ra nào ngoài đầu ra của Cargo. Khi bạn tải _127.0.0.1:7878_ trong một trình duyệt web, bạn sẽ nhận một trang trống thay vì một lỗi. Bạn vừa tự tay viết mã nhận một yêu cầu HTTP và gửi một phản hồi!
 
-### Trả về HTML thật
+### Trả về HTML thật {#returning-real-html}
 
 Hãy cài đặt chức năng trả về nhiều hơn một trang trống. Tạo file mới _hello.html_ ở thư mục gốc của dự án, không phải trong thư mục _src_. Bạn có thể nhập bất kỳ HTML nào bạn muốn; Listing 21-4 cho thấy một khả năng.
 
@@ -204,7 +204,7 @@ Chạy mã này với `cargo run` và tải _127.0.0.1:7878_ trong trình duyệ
 
 Hiện tại, chúng ta đang bỏ qua dữ liệu yêu cầu trong `http_request` và chỉ gửi lại nội dung của file HTML vô điều kiện. Điều đó nghĩa là nếu bạn thử yêu cầu _127.0.0.1:7878/something-else_ trong trình duyệt, bạn vẫn sẽ nhận lại cùng phản hồi HTML này. Hiện giờ, máy chủ của chúng ta rất hạn chế và không làm những gì hầu hết máy chủ web làm. Chúng ta muốn tùy chỉnh các phản hồi tùy theo yêu cầu và chỉ gửi lại file HTML cho một yêu cầu đúng định dạng tới _/_.
 
-### Xác thực yêu cầu và phản hồi có chọn lọc
+### Xác thực yêu cầu và phản hồi có chọn lọc {#validating-the-request-and-selectively-responding}
 
 Ngay bây giờ, máy chủ web của chúng ta sẽ trả về HTML trong file bất kể client yêu cầu gì. Hãy thêm chức năng kiểm tra rằng trình duyệt đang yêu cầu _/_ trước khi trả về file HTML và trả về một lỗi nếu trình duyệt yêu cầu bất kỳ thứ gì khác. Cho việc này chúng ta cần sửa `handle_connection`, như trong Listing 21-6. Mã mới này kiểm tra nội dung của yêu cầu nhận được với những gì chúng ta biết một yêu cầu cho _/_ trông như thế nào và thêm các khối `if` và `else` để xử lý các yêu cầu khác nhau.
 
@@ -250,7 +250,7 @@ Với những thay đổi này, hãy chạy lại máy chủ của bạn. Yêu c
 
 <a id="a-touch-of-refactoring"></a>
 
-### Tái cấu trúc
+### Tái cấu trúc {#refactoring}
 
 Hiện tại, các khối `if` và `else` có nhiều sự lặp lại: cả hai đều đọc file và ghi nội dung file vào stream. Những khác biệt duy nhất là dòng trạng thái và tên file. Hãy làm mã súc tích hơn bằng cách tách những khác biệt đó ra thành các dòng `if` và `else` riêng gán giá trị của dòng trạng thái và tên file cho các biến; sau đó chúng ta có thể dùng các biến đó vô điều kiện trong mã để đọc file và ghi phản hồi. Listing 21-9 cho thấy mã kết quả sau khi thay thế các khối `if` và `else` lớn.
 

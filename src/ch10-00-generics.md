@@ -1,4 +1,4 @@
-# Kiểu Generic, Trait và Lifetime
+# Kiểu Generic, Trait và Lifetime {#generic-types-traits-and-lifetimes}
 
 Mọi ngôn ngữ lập trình đều có các công cụ để xử lý hiệu quả việc trùng lặp các khái niệm. Trong Rust, một công cụ như vậy là _generic_: các vật thay thế trừu tượng cho các kiểu cụ thể hoặc các thuộc tính khác. Chúng ta có thể biểu diễn hành vi của generic hoặc cách chúng liên hệ với các generic khác mà không cần
 biết thứ gì sẽ ở vị trí của chúng khi biên dịch và chạy mã.
@@ -13,7 +13,7 @@ Sau đó, bạn sẽ học cách dùng trait để định nghĩa hành vi theo 
 Cuối cùng, chúng ta sẽ thảo luận _lifetime_: một dạng generic cung cấp cho trình biên dịch thông tin về cách các tham chiếu liên hệ với nhau. Lifetime cho phép chúng ta cung cấp cho trình biên dịch đủ thông tin về các giá trị được mượn để nó có thể đảm bảo rằng các tham chiếu sẽ hợp lệ trong nhiều tình huống
 hơn so với khi không có sự giúp đỡ của chúng ta.
 
-## Loại bỏ trùng lặp bằng cách tách một hàm
+## Loại bỏ trùng lặp bằng cách tách một hàm {#removing-duplication-by-extracting-a-function}
 
 Generic cho phép chúng ta thay thế các kiểu cụ thể bằng một chỗ giữ chỗ đại diện cho nhiều kiểu để loại bỏ trùng lặp mã. Trước khi đi sâu vào cú pháp generic, trước hết hãy xem cách loại bỏ trùng lặp theo cách không liên quan đến kiểu generic bằng cách tách một hàm thay thế các giá trị cụ thể bằng một chỗ giữ chỗ
 đại diện cho nhiều giá trị. Sau đó, chúng ta sẽ áp dụng cùng kỹ thuật để tách một hàm generic! Bằng cách xem cách nhận ra mã trùng lặp mà bạn có thể tách thành một hàm, bạn sẽ bắt đầu nhận ra mã trùng lặp có thể dùng generic.

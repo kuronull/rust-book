@@ -1,4 +1,4 @@
-## Tổng hợp: Future, Task và Thread
+## Tổng hợp: Future, Task và Thread {#putting-it-all-together-futures-tasks-and-threads}
 
 Như chúng ta đã thấy ở [Chương 16][ch16]<!-- ignore -->, thread cung cấp một cách tiếp cận cho đồng thời. Chúng ta đã thấy một cách tiếp cận khác trong chương này: dùng async với future và stream. Nếu bạn đang thắc mắc khi nào chọn phương pháp này thay vì phương pháp kia, câu trả lời là: tùy! Và trong nhiều trường hợp, lựa chọn không phải thread _hoặc_ async mà là thread _và_ async.
 
@@ -31,7 +31,7 @@ Chúng ta bắt đầu bằng việc tạo một channel async, rồi tạo mộ
 
 Để quay lại kịch bản chúng ta đã mở đầu chương, hãy tưởng tượng chạy một tập các tác vụ mã hóa video bằng một thread chuyên dụng (vì mã hóa video là compute-bound) nhưng thông báo cho UI rằng các thao tác đó đã xong bằng một channel async. Có vô số ví dụ về những loại kết hợp này trong các trường hợp sử dụng thực tế.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Đây không phải lần cuối bạn thấy đồng thời trong cuốn sách này. Dự án ở [Chương 21][ch21]<!-- ignore --> sẽ áp dụng các khái niệm này trong một tình huống thực tế hơn các ví dụ đơn giản đã thảo luận ở đây và so sánh trực tiếp hơn việc giải quyết vấn đề bằng thread với bằng task và future.
 

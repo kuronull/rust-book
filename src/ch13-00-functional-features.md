@@ -1,4 +1,4 @@
-# Tính năng ngôn ngữ hàm: Iterator và Closure
+# Tính năng ngôn ngữ hàm: Iterator và Closure {#functional-language-features-iterators-and-closures}
 
 Thiết kế của Rust lấy cảm hứng từ nhiều ngôn ngữ và kỹ thuật hiện có, và một ảnh hưởng đáng kể là _lập trình hàm (functional programming)_. Lập trình theo phong cách hàm thường bao gồm việc dùng hàm như giá trị bằng cách truyền chúng làm đối số, trả về chúng từ các hàm khác, gán chúng cho biến để thực thi sau, và cứ thế.
 

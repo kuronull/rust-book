@@ -1,4 +1,4 @@
-## Tùy chỉnh bản build bằng Release Profile
+## Tùy chỉnh bản build bằng Release Profile {#customizing-builds-with-release-profiles}
 
 Trong Rust, _release profile_ là các profile được định nghĩa sẵn, có thể tùy chỉnh, với các cấu hình khác nhau cho phép lập trình viên kiểm soát nhiều hơn các tùy chọn khác nhau để biên dịch mã. Mỗi profile được cấu hình độc lập với các profile khác.
 

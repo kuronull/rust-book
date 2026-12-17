@@ -1,4 +1,4 @@
-# Lời tựa
+# Lời tựa {#foreword}
 
 Nhìn lại một chút, thật đáng kinh ngạc khi thấy Ngôn ngữ lập trình Rust đã đi
 được bao xa kể từ bản phát hành ổn định đầu tiên vào năm 2015. Khi đó, nó được

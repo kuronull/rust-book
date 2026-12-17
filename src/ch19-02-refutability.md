@@ -1,4 +1,4 @@
-## Refutability: Pattern có thể khớp thất bại hay không
+## Refutability: Pattern có thể khớp thất bại hay không {#refutability-whether-a-pattern-might-fail-to-match}
 
 Pattern có hai dạng: refutable và irrefutable. Các pattern sẽ khớp với mọi giá trị khả dĩ được truyền vào là _irrefutable_ (không thể bác bỏ). Một ví dụ là `x` trong câu lệnh `let x = 5;` vì `x` khớp với mọi thứ và do đó không thể thất bại khi khớp. Các pattern có thể khớp thất bại với một số giá trị khả dĩ là _refutable_ (có thể bác bỏ). Một ví dụ là `Some(x)` trong biểu thức `if let Some(x) = a_value` vì nếu giá trị trong biến `a_value` là `None` thay vì `Some`, pattern `Some(x)` sẽ không khớp.
 

@@ -2,13 +2,13 @@
 
 <a id="traits-defining-shared-behavior"></a>
 
-## Định nghĩa hành vi chung với Trait
+## Định nghĩa hành vi chung với Trait {#defining-shared-behavior-with-traits}
 
 Một _trait_ định nghĩa chức năng mà một kiểu cụ thể có và có thể chia sẻ với các kiểu khác. Chúng ta có thể dùng trait để định nghĩa hành vi chung theo cách trừu tượng. Chúng ta có thể dùng _trait bound_ để chỉ định rằng một kiểu generic có thể là bất kỳ kiểu nào có một hành vi nhất định.
 
 > Lưu ý: Trait tương tự một tính năng thường được gọi là _interface_ ở các ngôn ngữ khác, dù có một số khác biệt.
 
-### Định nghĩa một Trait
+### Định nghĩa một Trait {#defining-a-trait}
 
 Hành vi của một kiểu gồm các phương thức mà chúng ta có thể gọi trên kiểu đó. Các kiểu khác nhau chia sẻ cùng hành vi nếu chúng ta có thể gọi cùng các phương thức trên tất cả các kiểu đó. Định nghĩa trait là một cách nhóm các chữ ký phương thức lại với nhau để định nghĩa một tập hành vi cần thiết để hoàn thành một mục đích nào đó.
 
@@ -32,7 +32,7 @@ Sau chữ ký phương thức, thay vì cung cấp phần cài đặt trong dấ
 
 Một trait có thể có nhiều phương thức trong thân của nó: các chữ ký phương thức được liệt kê mỗi dòng một cái, và mỗi dòng kết thúc bằng dấu chấm phẩy.
 
-### Cài đặt một Trait trên một kiểu
+### Cài đặt một Trait trên một kiểu {#implementing-a-trait-on-a-type}
 
 Giờ chúng ta đã định nghĩa các chữ ký mong muốn của các phương thức của trait `Summary`, chúng ta có thể cài đặt nó trên các kiểu trong trình tổng hợp media của chúng ta. Listing 10-13 cho thấy một cài đặt của trait `Summary` trên struct `NewsArticle` dùng tiêu đề, tác giả và địa điểm để tạo giá trị trả về của `summarize`. Với struct
 `SocialPost`, chúng ta định nghĩa `summarize` là tên người dùng theo sau là toàn bộ văn bản của bài đăng, giả định rằng nội dung bài đăng đã được giới hạn ở 280 ký tự.
@@ -67,7 +67,7 @@ là _orphan rule_ (quy tắc mồ côi), được đặt tên như vậy vì ki�
 
 <a id="default-implementations"></a>
 
-### Dùng cài đặt mặc định
+### Dùng cài đặt mặc định {#using-default-implementations}
 
 Đôi khi hữu ích khi có hành vi mặc định cho một số hoặc tất cả các phương thức trong một trait thay vì yêu cầu cài đặt cho mọi phương thức trên mọi kiểu. Khi đó, khi chúng ta cài đặt trait trên một kiểu cụ thể, chúng ta có thể giữ hoặc ghi đè hành vi mặc định của từng phương thức.
 
@@ -121,7 +121,7 @@ Lưu ý rằng không thể gọi cài đặt mặc định từ một cài đ�
 
 <a id="traits-as-parameters"></a>
 
-### Dùng Trait làm tham số
+### Dùng Trait làm tham số {#using-traits-as-parameters}
 
 Giờ bạn đã biết cách định nghĩa và cài đặt trait, chúng ta có thể khám phá cách dùng trait để định nghĩa các hàm chấp nhận nhiều kiểu khác nhau. Chúng ta sẽ dùng trait `Summary` mà chúng ta đã cài đặt trên các kiểu `NewsArticle` và `SocialPost` trong Listing 10-13 để định nghĩa một hàm `notify` gọi phương thức `summarize` trên tham số `item`
 của nó, thuộc một kiểu nào đó cài đặt trait `Summary`. Để làm vậy, chúng ta dùng cú pháp `impl Trait`, như sau:
@@ -137,7 +137,7 @@ nào của `NewsArticle` hoặc `SocialPost`. Mã gọi hàm với bất kỳ ki
 
 <a id="fixing-the-largest-function-with-trait-bounds"></a>
 
-#### Cú pháp Trait Bound
+#### Cú pháp Trait Bound {#trait-bound-syntax}
 
 Cú pháp `impl Trait` hoạt động cho các trường hợp đơn giản nhưng thực ra là đường cú pháp cho một dạng dài hơn được gọi là _trait bound_; nó trông như sau:
 
@@ -167,7 +167,7 @@ Kiểu generic `T` được chỉ định làm kiểu của các tham số `item
 
 <a id="specifying-multiple-trait-bounds-with-the--syntax"></a>
 
-#### Nhiều Trait Bound với cú pháp `+`
+#### Nhiều Trait Bound với cú pháp `+` {#multiple-trait-bounds-with-the--syntax}
 
 Chúng ta cũng có thể chỉ định nhiều hơn một trait bound. Giả sử chúng ta muốn `notify` dùng định dạng hiển thị cũng như `summarize` trên `item`: chúng ta chỉ định trong định nghĩa `notify` rằng `item` phải cài đặt cả `Display` và `Summary`. Chúng ta có thể làm vậy bằng cú pháp `+`:
 
@@ -183,7 +183,7 @@ pub fn notify<T: Summary + Display>(item: &T) {
 
 Với hai trait bound được chỉ định, thân của `notify` có thể gọi `summarize` và dùng `{}` để định dạng `item`.
 
-#### Trait Bound rõ ràng hơn với mệnh đề `where`
+#### Trait Bound rõ ràng hơn với mệnh đề `where` {#clearer-trait-bounds-with-where-clauses}
 
 Dùng quá nhiều trait bound có những mặt hạn chế của nó. Mỗi generic có trait bound riêng, nên các hàm có nhiều tham số kiểu generic có thể chứa rất nhiều thông tin trait bound giữa tên hàm và danh sách tham số của nó, làm chữ ký hàm khó đọc. Vì lý do này, Rust có cú pháp thay thế để chỉ định trait bound bên trong một mệnh đề `where` sau
 chữ ký hàm. Vì vậy, thay vì viết:
@@ -200,7 +200,7 @@ chúng ta có thể dùng mệnh đề `where`, như sau:
 
 Chữ ký của hàm này ít lộn xộn hơn: tên hàm, danh sách tham số và kiểu trả về nằm gần nhau, tương tự một hàm không có nhiều trait bound.
 
-### Trả về các kiểu cài đặt Trait
+### Trả về các kiểu cài đặt Trait {#returning-types-that-implement-traits}
 
 Chúng ta cũng có thể dùng cú pháp `impl Trait` ở vị trí trả về để trả về một giá trị thuộc một kiểu nào đó cài đặt một trait, như trình bày ở đây:
 
@@ -221,7 +221,7 @@ Tuy nhiên, bạn chỉ có thể dùng `impl Trait` nếu bạn trả về mộ
 
 Trả về `NewsArticle` hoặc `SocialPost` không được phép do các hạn chế xung quanh cách cú pháp `impl Trait` được cài đặt trong trình biên dịch. Chúng ta sẽ đề cập cách viết hàm có hành vi này trong mục [“Dùng Trait Object để trừu tượng hóa hành vi chung”][trait-objects]<!-- ignore --> của Chương 18.
 
-### Dùng Trait Bound để cài đặt phương thức có điều kiện
+### Dùng Trait Bound để cài đặt phương thức có điều kiện {#using-trait-bounds-to-conditionally-implement-methods}
 
 Bằng cách dùng trait bound với một khối `impl` dùng các tham số kiểu generic, chúng ta có thể cài đặt phương thức có điều kiện cho các kiểu cài đặt các trait được chỉ định. Ví dụ, kiểu `Pair<T>` trong Listing 10-15 luôn cài đặt hàm `new` để trả về một instance mới của `Pair<T>` (hãy nhớ từ mục [“Cú pháp phương thức”][methods]<!-- ignore -->
 ở Chương 5 rằng `Self` là một bí danh cho kiểu của khối `impl`, trong trường hợp này là `Pair<T>`). Nhưng trong khối `impl` tiếp theo, `Pair<T>` chỉ cài đặt phương thức `cmp_display` nếu kiểu bên trong `T` của nó cài đặt trait `PartialOrd` cho phép so sánh _và_ trait `Display` cho phép in.

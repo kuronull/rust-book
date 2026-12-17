@@ -1,9 +1,9 @@
-## Kiểu dữ liệu Generic
+## Kiểu dữ liệu Generic {#generic-data-types}
 
 Chúng ta dùng generic để tạo các định nghĩa cho những mục như chữ ký hàm hoặc struct, mà sau đó chúng ta có thể dùng với nhiều kiểu dữ liệu cụ thể khác nhau. Trước tiên hãy xem cách định nghĩa hàm, struct, enum và phương thức bằng generic. Sau đó, chúng ta sẽ thảo luận generic ảnh hưởng đến hiệu năng mã như thế
 nào.
 
-### Trong định nghĩa hàm
+### Trong định nghĩa hàm {#in-function-definitions}
 
 Khi định nghĩa một hàm dùng generic, chúng ta đặt generic trong chữ ký của hàm tại nơi chúng ta thường chỉ định kiểu dữ liệu của các tham số và giá trị trả về. Làm vậy khiến mã của chúng ta linh hoạt hơn và cung cấp nhiều chức năng hơn cho người gọi hàm trong khi ngăn chặn trùng lặp mã.
 
@@ -51,7 +51,7 @@ Văn bản trợ giúp nhắc đến `std::cmp::PartialOrd`, là một trait, v�
 dùng các kiểu mà giá trị của chúng có thể được sắp thứ tự. Để cho phép so sánh, thư viện chuẩn có trait `std::cmp::PartialOrd` mà bạn có thể cài đặt trên các kiểu (xem Phụ lục C để biết thêm về trait này). Để sửa Listing 10-5, chúng ta có thể làm theo gợi ý của văn bản trợ giúp và hạn chế các kiểu hợp lệ cho
 `T` chỉ còn những kiểu cài đặt `PartialOrd`. Listing khi đó sẽ biên dịch được, vì thư viện chuẩn cài đặt `PartialOrd` trên cả `i32` và `char`.
 
-### Trong định nghĩa struct
+### Trong định nghĩa struct {#in-struct-definitions}
 
 Chúng ta cũng có thể định nghĩa struct để dùng một tham số kiểu generic trong một hoặc nhiều trường bằng cú pháp `<>`. Listing 10-6 định nghĩa một struct `Point<T>` để chứa các giá trị tọa độ `x` và `y` thuộc bất kỳ kiểu nào.
 
@@ -96,7 +96,7 @@ sau:
 Giờ tất cả các instance của `Point` được trình bày đều được phép! Bạn có thể dùng bao nhiêu tham số kiểu generic tùy ý trong một định nghĩa, nhưng dùng nhiều hơn một vài tham số làm mã khó đọc. Nếu bạn thấy mình cần nhiều kiểu generic trong mã, đó có thể là dấu hiệu mã của bạn cần được tái cấu trúc thành các phần
 nhỏ hơn.
 
-### Trong định nghĩa enum
+### Trong định nghĩa enum {#in-enum-definitions}
 
 Như chúng ta đã làm với struct, chúng ta có thể định nghĩa enum để chứa các kiểu dữ liệu generic trong các variant của chúng. Hãy xem lại enum `Option<T>` mà thư viện chuẩn cung cấp, mà chúng ta đã dùng ở Chương 6:
 
@@ -124,7 +124,7 @@ một lỗi kiểu `E` nào đó). Thực tế, đây là thứ chúng ta đã d
 
 Khi bạn nhận ra các tình huống trong mã có nhiều định nghĩa struct hoặc enum chỉ khác nhau ở kiểu của các giá trị chúng chứa, bạn có thể tránh trùng lặp bằng cách dùng kiểu generic thay thế.
 
-### Trong định nghĩa phương thức
+### Trong định nghĩa phương thức {#in-method-definitions}
 
 Chúng ta có thể cài đặt phương thức trên struct và enum (như chúng ta đã làm ở Chương 5) và cũng dùng kiểu generic trong định nghĩa của chúng. Listing 10-9 cho thấy struct `Point<T>` chúng ta đã định nghĩa trong Listing 10-6 với một phương thức tên `x` được cài đặt trên nó.
 
@@ -173,7 +173,7 @@ có một `i32` cho `x` vì `x` đến từ `p1`. Biến `p3` sẽ có một `ch
 Mục đích của ví dụ này là minh họa một tình huống trong đó một số tham số generic được khai báo với `impl` và một số được khai báo với định nghĩa phương thức. Ở đây, các tham số generic `X1` và `Y1` được khai báo sau `impl` vì chúng đi cùng định nghĩa struct. Các tham số generic `X2` và `Y2` được khai báo sau `fn mixup`
 vì chúng chỉ liên quan đến phương thức.
 
-### Hiệu năng của mã dùng generic
+### Hiệu năng của mã dùng generic {#performance-of-code-using-generics}
 
 Bạn có thể thắc mắc liệu có chi phí lúc chạy khi dùng các tham số kiểu generic hay không. Tin tốt là việc dùng kiểu generic sẽ không làm chương trình của bạn chạy chậm hơn so với dùng kiểu cụ thể.
 

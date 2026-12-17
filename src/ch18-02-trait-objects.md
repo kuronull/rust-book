@@ -2,7 +2,7 @@
 
 <a id="using-trait-objects-that-allow-for-values-of-different-types"></a>
 
-## Dùng Trait Object để trừu tượng hóa hành vi chung
+## Dùng Trait Object để trừu tượng hóa hành vi chung {#using-trait-objects-to-abstract-over-shared-behavior}
 
 Ở Chương 8, chúng ta đã đề cập rằng một hạn chế của vector là chúng chỉ có thể lưu các phần tử thuộc một kiểu. Chúng ta đã tạo một cách giải quyết trong Listing 8-9 nơi chúng ta định nghĩa một enum `SpreadsheetCell` có các variant để chứa số nguyên, số thực và văn bản. Điều này nghĩa là chúng ta có thể lưu các loại dữ liệu khác nhau trong mỗi ô và vẫn có một vector biểu diễn một hàng các ô. Đây là một giải pháp hoàn toàn tốt khi các phần tử có thể thay thế cho nhau của chúng ta là một tập cố định các kiểu mà chúng ta biết khi mã được biên dịch.
 
@@ -12,7 +12,7 @@ Tại thời điểm viết thư viện, chúng ta không thể biết và đị
 
 Để làm điều này trong một ngôn ngữ có kế thừa, chúng ta có thể định nghĩa một lớp tên `Component` có một phương thức tên `draw`. Các lớp khác, chẳng hạn `Button`, `Image` và `SelectBox`, sẽ kế thừa từ `Component` và do đó kế thừa phương thức `draw`. Mỗi lớp có thể ghi đè phương thức `draw` để định nghĩa hành vi tùy chỉnh của chúng, nhưng framework có thể đối xử với tất cả các kiểu như thể chúng là các instance `Component` và gọi `draw` trên chúng. Nhưng vì Rust không có kế thừa, chúng ta cần một cách khác để cấu trúc thư viện `gui` để cho phép người dùng tạo các kiểu mới tương thích với thư viện.
 
-### Định nghĩa một Trait cho hành vi chung
+### Định nghĩa một Trait cho hành vi chung {#defining-a-trait-for-common-behavior}
 
 Để cài đặt hành vi chúng ta muốn `gui` có, chúng ta sẽ định nghĩa một trait tên `Draw` có một phương thức tên `draw`. Sau đó, chúng ta có thể định nghĩa một vector nhận một trait object. _Trait object_ trỏ đến cả một instance của một kiểu cài đặt trait được chỉ định của chúng ta và một bảng dùng để tra cứu các phương thức trait trên kiểu đó lúc chạy. Chúng ta tạo một trait object bằng cách chỉ định một loại con trỏ nào đó, chẳng hạn một tham chiếu hoặc con trỏ thông minh `Box<T>`, rồi từ khóa `dyn`, rồi chỉ định trait liên quan. (Chúng ta sẽ nói về lý do trait object phải dùng con trỏ trong [“Kiểu có kích thước động và trait `Sized`”][dynamically-sized]<!-- ignore --> ở Chương 20.) Chúng ta có thể dùng trait object thay cho một kiểu generic hoặc kiểu cụ thể. Bất cứ nơi nào chúng ta dùng một trait object, hệ thống kiểu của Rust sẽ đảm bảo tại thời điểm biên dịch rằng bất kỳ giá trị nào được dùng trong ngữ cảnh đó sẽ cài đặt trait của trait object. Do đó, chúng ta không cần biết tất cả các kiểu khả dĩ tại thời điểm biên dịch.
 
@@ -62,7 +62,7 @@ Cách này hoạt động khác với việc định nghĩa một struct dùng m
 
 Mặt khác, với phương pháp dùng trait object, một instance `Screen` có thể chứa một `Vec<T>` chứa một `Box<Button>` cũng như một `Box<TextField>`. Hãy xem cách này hoạt động thế nào, rồi chúng ta sẽ nói về các hệ quả hiệu năng lúc chạy.
 
-### Cài đặt Trait
+### Cài đặt Trait {#implementing-the-trait}
 
 Giờ chúng ta sẽ thêm một số kiểu cài đặt trait `Draw`. Chúng ta sẽ cung cấp kiểu `Button`. Một lần nữa, thực sự cài đặt một thư viện GUI nằm ngoài phạm vi của cuốn sách này, nên phương thức `draw` sẽ không có bất kỳ cài đặt hữu ích nào trong thân của nó. Để hình dung cài đặt có thể trông thế nào, một struct `Button` có thể có các trường cho `width`, `height` và `label`, như trong Listing 18-7.
 
@@ -124,7 +124,7 @@ Lỗi này cho chúng ta biết rằng hoặc chúng ta đang truyền cho `Scre
 
 <a id="trait-objects-perform-dynamic-dispatch"></a>
 
-### Thực hiện Dynamic Dispatch
+### Thực hiện Dynamic Dispatch {#performing-dynamic-dispatch}
 
 Hãy nhớ trong [“Hiệu năng của mã dùng generic”][performance-of-code-using-generics]<!-- ignore --> ở Chương 10 thảo luận của chúng ta về quá trình monomorphization mà trình biên dịch thực hiện trên generic: trình biên dịch tạo các cài đặt không generic của hàm và phương thức cho mỗi kiểu cụ thể mà chúng ta dùng thay cho một tham số kiểu generic. Mã kết quả từ monomorphization đang thực hiện _static dispatch_ (điều phối tĩnh), tức là khi trình biên dịch biết phương thức bạn đang gọi là gì tại thời điểm biên dịch. Điều này đối lập với _dynamic dispatch_ (điều phối động), tức là khi trình biên dịch không thể biết tại thời điểm biên dịch bạn đang gọi phương thức nào. Trong các trường hợp dynamic dispatch, trình biên dịch phát ra mã mà lúc chạy sẽ biết gọi phương thức nào.
 

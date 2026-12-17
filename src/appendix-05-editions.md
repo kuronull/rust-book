@@ -1,4 +1,4 @@
-## Phụ lục E: Edition
+## Phụ lục E: Edition {#appendix-e-editions}
 
 Ở Chương 1, bạn đã thấy `cargo new` thêm một chút metadata về edition vào file _Cargo.toml_ của bạn. Phụ lục này nói về ý nghĩa của điều đó!
 

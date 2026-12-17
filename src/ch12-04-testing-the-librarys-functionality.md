@@ -1,7 +1,7 @@
 <!-- Old headings. Do not remove or links may break. -->
 <a id="developing-the-librarys-functionality-with-test-driven-development"></a>
 
-## Thêm chức năng bằng phát triển hướng kiểm thử (TDD)
+## Thêm chức năng bằng phát triển hướng kiểm thử (TDD) {#adding-functionality-with-test-driven-development}
 
 Giờ chúng ta đã có logic tìm kiếm trong _src/lib.rs_ tách biệt khỏi hàm `main`, việc viết kiểm thử cho chức năng cốt lõi của mã dễ hơn nhiều. Chúng ta có thể gọi trực tiếp các hàm với nhiều đối số khác nhau và kiểm tra các giá trị trả về mà không phải gọi file nhị phân của chúng ta từ dòng lệnh.
 
@@ -16,7 +16,7 @@ Dù chỉ là một trong nhiều cách để viết phần mềm, TDD có thể
 
 Chúng ta sẽ dẫn dắt bằng kiểm thử việc cài đặt chức năng sẽ thực sự tìm chuỗi truy vấn trong nội dung file và tạo ra danh sách các dòng khớp với truy vấn. Chúng ta sẽ thêm chức năng này trong một hàm gọi là `search`.
 
-### Viết một kiểm thử thất bại
+### Viết một kiểm thử thất bại {#writing-a-failing-test}
 
 Trong _src/lib.rs_, chúng ta sẽ thêm một module `tests` với một hàm kiểm thử, như chúng ta đã làm ở [Chương 11][ch11-anatomy]<!-- ignore -->. Hàm kiểm thử chỉ định hành vi chúng ta muốn hàm `search` có: nó sẽ nhận một truy vấn và văn bản để tìm kiếm, và nó sẽ chỉ trả về các dòng từ văn bản chứa truy vấn. Listing 12-15 cho thấy kiểm thử này.
 
@@ -54,7 +54,7 @@ Rust không thể biết chúng ta cần tham số nào trong hai tham số cho 
 
 Các ngôn ngữ lập trình khác không yêu cầu bạn kết nối đối số với giá trị trả về trong chữ ký, nhưng thực hành này sẽ dễ dần theo thời gian. Bạn có thể muốn so sánh ví dụ này với các ví dụ trong mục [“Kiểm tra tính hợp lệ của tham chiếu với Lifetime”][validating-references-with-lifetimes]<!-- ignore --> ở Chương 10.
 
-### Viết mã để vượt qua kiểm thử
+### Viết mã để vượt qua kiểm thử {#writing-code-to-pass-the-test}
 
 Hiện giờ, kiểm thử của chúng ta đang thất bại vì chúng ta luôn trả về một vector rỗng. Để sửa điều đó và cài đặt `search`, chương trình của chúng ta cần làm theo các bước sau:
 
@@ -66,7 +66,7 @@ Hiện giờ, kiểm thử của chúng ta đang thất bại vì chúng ta luô
 
 Hãy làm qua từng bước, bắt đầu bằng việc lặp qua các dòng.
 
-#### Lặp qua các dòng bằng phương thức `lines`
+#### Lặp qua các dòng bằng phương thức `lines` {#iterating-through-lines-with-the-lines-method}
 
 Rust có một phương thức hữu ích để xử lý việc lặp từng dòng của chuỗi, được đặt tên tiện lợi là `lines`, hoạt động như trong Listing 12-17. Lưu ý rằng mã này chưa biên dịch được.
 
@@ -80,7 +80,7 @@ Rust có một phương thức hữu ích để xử lý việc lặp từng dò
 
 Phương thức `lines` trả về một iterator. Chúng ta sẽ nói về iterator sâu ở [Chương 13][ch13-iterators]<!-- ignore -->. Nhưng hãy nhớ rằng bạn đã thấy cách dùng iterator này trong [Listing 3-5][ch3-iter]<!-- ignore -->, nơi chúng ta dùng vòng lặp `for` với một iterator để chạy một số mã trên từng phần tử trong một collection.
 
-#### Tìm truy vấn trong từng dòng
+#### Tìm truy vấn trong từng dòng {#searching-each-line-for-the-query}
 
 Tiếp theo, chúng ta sẽ kiểm tra xem dòng hiện tại có chứa chuỗi truy vấn của chúng ta không. May mắn là chuỗi có một phương thức hữu ích tên `contains` làm điều này cho chúng ta! Hãy thêm một lời gọi phương thức `contains` trong hàm `search`, như trong Listing 12-18. Lưu ý rằng mã này vẫn chưa biên dịch được.
 
@@ -94,7 +94,7 @@ Tiếp theo, chúng ta sẽ kiểm tra xem dòng hiện tại có chứa chuỗi
 
 Hiện giờ, chúng ta đang xây dựng dần chức năng. Để mã biên dịch được, chúng ta cần trả về một giá trị từ thân hàm như chúng ta đã nói trong chữ ký hàm.
 
-#### Lưu các dòng khớp
+#### Lưu các dòng khớp {#storing-matching-lines}
 
 Để hoàn thành hàm này, chúng ta cần một cách lưu các dòng khớp mà chúng ta muốn trả về. Cho việc đó, chúng ta có thể tạo một vector khả biến trước vòng lặp `for` và gọi phương thức `push` để lưu một `line` vào vector. Sau vòng lặp `for`, chúng ta trả về vector, như trong Listing 12-19.
 

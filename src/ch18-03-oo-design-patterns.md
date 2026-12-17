@@ -1,4 +1,4 @@
-## Cài đặt một mẫu thiết kế hướng đối tượng
+## Cài đặt một mẫu thiết kế hướng đối tượng {#implementing-an-object-oriented-design-pattern}
 
 _Mẫu trạng thái (state pattern)_ là một mẫu thiết kế hướng đối tượng. Điểm cốt lõi của mẫu là chúng ta định nghĩa một tập các trạng thái mà một giá trị có thể có bên trong. Các trạng thái được biểu diễn bởi một tập _đối tượng trạng thái (state object)_, và hành vi của giá trị thay đổi dựa trên trạng thái của nó. Chúng ta sẽ làm qua một ví dụ về một struct bài đăng blog có một trường để giữ trạng thái của nó, sẽ là một đối tượng trạng thái từ tập “draft” (bản nháp), “review” (đang duyệt) hoặc “published” (đã xuất bản).
 
@@ -21,7 +21,7 @@ Bất kỳ thay đổi nào khác cố thực hiện trên một bài đăng s�
 
 <a id="a-traditional-object-oriented-attempt"></a>
 
-### Thử phong cách hướng đối tượng truyền thống
+### Thử phong cách hướng đối tượng truyền thống {#attempting-traditional-object-oriented-style}
 
 Có vô số cách để cấu trúc mã giải quyết cùng một vấn đề, mỗi cách có các đánh đổi khác nhau. Cài đặt trong mục này thiên về phong cách hướng đối tượng truyền thống hơn, có thể viết được trong Rust, nhưng không tận dụng một số điểm mạnh của Rust. Sau đó, chúng ta sẽ minh họa một giải pháp khác vẫn dùng mẫu thiết kế hướng đối tượng nhưng được cấu trúc theo cách có thể trông kém quen thuộc hơn với các lập trình viên có kinh nghiệm hướng đối tượng. Chúng ta sẽ so sánh hai giải pháp để trải nghiệm các đánh đổi của việc thiết kế mã Rust khác với mã ở các ngôn ngữ khác.
 
@@ -45,7 +45,7 @@ Lưu ý rằng kiểu duy nhất chúng ta tương tác từ crate là kiểu `P
 
 <a id="defining-post-and-creating-a-new-instance-in-the-draft-state"></a>
 
-#### Định nghĩa `Post` và tạo một instance mới
+#### Định nghĩa `Post` và tạo một instance mới {#defining-post-and-creating-a-new-instance}
 
 Hãy bắt đầu cài đặt thư viện! Chúng ta biết cần một struct `Post` public chứa một số nội dung, nên chúng ta sẽ bắt đầu với định nghĩa struct và một hàm `new` public liên kết để tạo một instance của `Post`, như trong Listing 18-12. Chúng ta cũng sẽ tạo một trait `State` private sẽ định nghĩa hành vi mà tất cả các đối tượng trạng thái của một `Post` phải có.
 
@@ -63,7 +63,7 @@ Trait `State` định nghĩa hành vi được chia sẻ bởi các trạng thá
 
 Khi chúng ta tạo một `Post` mới, chúng ta đặt trường `state` của nó thành một giá trị `Some` chứa một `Box`. `Box` này trỏ đến một instance mới của struct `Draft`. Điều này đảm bảo rằng bất cứ khi nào chúng ta tạo một instance mới của `Post`, nó sẽ bắt đầu là một bản nháp. Vì trường `state` của `Post` là private, không có cách nào để tạo một `Post` ở bất kỳ trạng thái nào khác! Trong hàm `Post::new`, chúng ta đặt trường `content` thành một `String` mới, rỗng.
 
-#### Lưu văn bản của nội dung bài đăng
+#### Lưu văn bản của nội dung bài đăng {#storing-the-text-of-the-post-content}
 
 Chúng ta đã thấy trong Listing 18-11 rằng chúng ta muốn có thể gọi một phương thức tên `add_text` và truyền cho nó một `&str` sau đó được thêm làm nội dung văn bản của bài đăng blog. Chúng ta cài đặt điều này dưới dạng một phương thức, thay vì phơi bày trường `content` là `pub`, để sau này chúng ta có thể cài đặt một phương thức sẽ kiểm soát cách dữ liệu của trường `content` được đọc. Phương thức `add_text` khá đơn giản, nên hãy thêm cài đặt trong Listing 18-13 vào khối `impl Post`.
 
@@ -81,7 +81,7 @@ Phương thức `add_text` nhận một tham chiếu khả biến đến `self` 
 
 <a id="ensuring-the-content-of-a-draft-post-is-empty"></a>
 
-#### Đảm bảo nội dung của bài đăng bản nháp là rỗng
+#### Đảm bảo nội dung của bài đăng bản nháp là rỗng {#ensuring-that-the-content-of-a-draft-post-is-empty}
 
 Ngay cả sau khi chúng ta đã gọi `add_text` và thêm một số nội dung vào bài đăng, chúng ta vẫn muốn phương thức `content` trả về một string slice rỗng vì bài đăng vẫn ở trạng thái bản nháp, như `assert_eq!` đầu tiên trong Listing 18-11 cho thấy. Hiện giờ, hãy cài đặt phương thức `content` bằng thứ đơn giản nhất sẽ đáp ứng yêu cầu này: luôn trả về một string slice rỗng. Chúng ta sẽ đổi điều này sau khi cài đặt khả năng đổi trạng thái của một bài đăng để nó có thể được xuất bản. Cho đến giờ, bài đăng chỉ có thể ở trạng thái bản nháp, nên nội dung bài đăng luôn nên rỗng. Listing 18-14 cho thấy cài đặt giữ chỗ này.
 
@@ -100,7 +100,7 @@ Với phương thức `content` được thêm này, mọi thứ trong Listing 1
 <a id="requesting-a-review-of-the-post-changes-its-state"></a>
 <a id="requesting-a-review-changes-the-posts-state"></a>
 
-#### Yêu cầu duyệt, làm thay đổi trạng thái của bài đăng
+#### Yêu cầu duyệt, làm thay đổi trạng thái của bài đăng {#requesting-a-review-which-changes-the-posts-state}
 
 Tiếp theo, chúng ta cần thêm chức năng yêu cầu duyệt một bài đăng, nên đổi trạng thái của nó từ `Draft` sang `PendingReview`. Listing 18-15 cho thấy mã này.
 
@@ -131,7 +131,7 @@ Chúng ta sẽ để nguyên phương thức `content` trên `Post`, trả về 
 <a id="adding-the-approve-method-that-changes-the-behavior-of-content"></a>
 <a id="adding-approve-to-change-the-behavior-of-content"></a>
 
-#### Thêm `approve` để đổi hành vi của `content`
+#### Thêm `approve` để đổi hành vi của `content` {#adding-approve-to-change-contents-behavior}
 
 Phương thức `approve` sẽ tương tự phương thức `request_review`: nó sẽ đặt `state` thành giá trị mà trạng thái hiện tại nói rằng nó nên có khi trạng thái đó được chấp thuận, như trong Listing 18-16.
 
@@ -187,7 +187,7 @@ Và chúng ta xong rồi—toàn bộ Listing 18-11 giờ hoạt động! Chúng
 
 <a id="trade-offs-of-the-state-pattern"></a>
 
-#### Đánh giá mẫu trạng thái
+#### Đánh giá mẫu trạng thái {#evaluating-the-state-pattern}
 
 Chúng ta đã cho thấy Rust có khả năng cài đặt mẫu trạng thái hướng đối tượng để đóng gói các loại hành vi khác nhau mà một bài đăng nên có ở mỗi trạng thái. Các phương thức trên `Post` không biết gì về các hành vi khác nhau. Nhờ cách chúng ta tổ chức mã, chúng ta chỉ phải xem ở một nơi để biết các cách khác nhau mà một bài đăng đã xuất bản có thể hoạt động: cài đặt của trait `State` trên struct `Published`.
 
@@ -209,7 +209,7 @@ Sự trùng lặp khác bao gồm các cài đặt tương tự của các phư�
 
 Bằng cách cài đặt mẫu trạng thái chính xác như nó được định nghĩa cho các ngôn ngữ hướng đối tượng, chúng ta không tận dụng đầy đủ các điểm mạnh của Rust như có thể. Hãy xem một số thay đổi chúng ta có thể thực hiện với crate `blog` có thể biến các trạng thái và chuyển đổi không hợp lệ thành lỗi lúc biên dịch.
 
-### Mã hóa trạng thái và hành vi thành các Kiểu
+### Mã hóa trạng thái và hành vi thành các Kiểu {#encoding-states-and-behavior-as-types}
 
 Chúng tôi sẽ cho bạn thấy cách suy nghĩ lại mẫu trạng thái để có một tập đánh đổi khác. Thay vì đóng gói hoàn toàn các trạng thái và chuyển đổi để mã bên ngoài không biết gì về chúng, chúng ta sẽ mã hóa các trạng thái thành các kiểu khác nhau. Do đó, hệ thống kiểm tra kiểu của Rust sẽ ngăn chặn các nỗ lực dùng bài đăng bản nháp ở nơi chỉ cho phép bài đăng đã xuất bản bằng cách đưa ra lỗi trình biên dịch.
 
@@ -271,7 +271,7 @@ Hãy thử các nhiệm vụ được gợi ý ở đầu mục này trên crate
 
 Chúng ta đã thấy rằng dù Rust có khả năng cài đặt các mẫu thiết kế hướng đối tượng, các mẫu khác, chẳng hạn mã hóa trạng thái vào hệ thống kiểu, cũng có sẵn trong Rust. Các mẫu này có các đánh đổi khác nhau. Dù bạn có thể rất quen thuộc với các mẫu hướng đối tượng, suy nghĩ lại vấn đề để tận dụng các tính năng của Rust có thể mang lại lợi ích, chẳng hạn ngăn chặn một số lỗi lúc biên dịch. Các mẫu hướng đối tượng sẽ không phải lúc nào cũng là giải pháp tốt nhất trong Rust do một số tính năng, như ownership, mà các ngôn ngữ hướng đối tượng không có.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Bất kể bạn có nghĩ Rust là một ngôn ngữ hướng đối tượng hay không sau khi đọc chương này, giờ bạn biết rằng bạn có thể dùng trait object để có một số tính năng hướng đối tượng trong Rust. Dynamic dispatch có thể cho mã của bạn một chút linh hoạt để đổi lấy một chút hiệu năng lúc chạy. Bạn có thể dùng sự linh hoạt này để cài đặt các mẫu hướng đối tượng có thể giúp ích cho khả năng bảo trì của mã. Rust cũng có các tính năng khác, như ownership, mà các ngôn ngữ hướng đối tượng không có. Một mẫu hướng đối tượng sẽ không phải lúc nào cũng là cách tốt nhất để tận dụng các điểm mạnh của Rust, nhưng nó là một lựa chọn có sẵn.
 

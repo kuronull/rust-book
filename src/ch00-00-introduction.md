@@ -1,4 +1,4 @@
-# Giới thiệu
+# Giới thiệu {#introduction}
 
 > Lưu ý: Ấn bản này của cuốn sách giống với [Ngôn ngữ lập trình Rust][nsprust]
 > có bán dưới dạng sách giấy và ebook của [No Starch Press][nsp].
@@ -15,12 +15,12 @@ trình viên, Rust cho bạn lựa chọn kiểm soát các chi tiết ở mức
 như việc sử dụng bộ nhớ) mà không phải chịu mọi rắc rối vốn thường đi kèm với
 việc kiểm soát đó.
 
-## Rust dành cho ai
+## Rust dành cho ai {#who-rust-is-for}
 
 Rust lý tưởng với nhiều người vì nhiều lý do khác nhau. Hãy cùng xem một vài
 nhóm quan trọng nhất.
 
-### Các nhóm lập trình viên
+### Các nhóm lập trình viên {#teams-of-developers}
 
 Rust đang chứng tỏ là một công cụ hiệu quả để cộng tác giữa các nhóm lớn gồm
 những lập trình viên có trình độ hiểu biết về lập trình hệ thống khác nhau. Mã
@@ -45,7 +45,7 @@ thống:
 Nhờ dùng những công cụ này và các công cụ khác trong hệ sinh thái Rust, lập
 trình viên có thể làm việc hiệu quả khi viết mã ở cấp hệ thống.
 
-### Sinh viên
+### Sinh viên {#students}
 
 Rust dành cho sinh viên và những ai muốn tìm hiểu về các khái niệm hệ thống. Nhờ
 Rust, nhiều người đã học được các chủ đề như phát triển hệ điều hành. Cộng đồng
@@ -53,7 +53,7 @@ rất thân thiện và sẵn lòng giải đáp thắc mắc của sinh viên. 
 lực như cuốn sách này, các nhóm phát triển Rust muốn đưa các khái niệm hệ thống
 đến gần hơn với nhiều người, đặc biệt là những người mới lập trình.
 
-### Doanh nghiệp
+### Doanh nghiệp {#companies}
 
 Hàng trăm công ty, lớn và nhỏ, dùng Rust trong môi trường production cho nhiều
 tác vụ khác nhau, bao gồm công cụ dòng lệnh, dịch vụ web, công cụ DevOps, thiết
@@ -61,12 +61,12 @@ bị nhúng, phân tích và chuyển mã âm thanh/video, tiền mã hóa, tin 
 cụ tìm kiếm, ứng dụng Internet vạn vật (IoT), học máy, và thậm chí những phần
 quan trọng của trình duyệt web Firefox.
 
-### Nhà phát triển mã nguồn mở
+### Nhà phát triển mã nguồn mở {#open-source-developers}
 
 Rust dành cho những ai muốn xây dựng ngôn ngữ lập trình Rust, cộng đồng, công cụ
 phát triển và các thư viện. Chúng tôi rất muốn bạn đóng góp cho ngôn ngữ Rust.
 
-### Những người coi trọng tốc độ và sự ổn định
+### Những người coi trọng tốc độ và sự ổn định {#people-who-value-speed-and-stability}
 
 Rust dành cho những ai khao khát tốc độ và sự ổn định ở một ngôn ngữ. Về tốc độ,
 chúng tôi muốn nói đến cả việc mã Rust chạy nhanh đến đâu lẫn tốc độ mà Rust cho
@@ -84,7 +84,7 @@ lớn nhất của Rust là xóa bỏ những sự đánh đổi mà các lập 
 suốt nhiều thập kỷ, bằng cách mang lại sự an toàn _và_ năng suất, tốc độ _và_ sự
 tiện dụng. Hãy thử Rust và xem những lựa chọn của nó có phù hợp với bạn không.
 
-## Cuốn sách này dành cho ai
+## Cuốn sách này dành cho ai {#who-this-book-is-for}
 
 Cuốn sách này giả định rằng bạn đã viết mã bằng một ngôn ngữ lập trình khác,
 nhưng không giả định đó là ngôn ngữ nào. Chúng tôi đã cố gắng làm cho nội dung
@@ -93,7 +93,7 @@ dành nhiều thời gian để nói về việc lập trình _là gì_ hay các
 Nếu bạn hoàn toàn mới với lập trình, bạn sẽ được phục vụ tốt hơn khi đọc một
 cuốn sách nhập môn lập trình chuyên biệt.
 
-## Cách sử dụng cuốn sách này
+## Cách sử dụng cuốn sách này {#how-to-use-this-book}
 
 Nhìn chung, cuốn sách này giả định rằng bạn đọc tuần tự từ đầu đến cuối. Các
 chương sau xây dựng dựa trên khái niệm ở các chương trước, và các chương trước
@@ -191,7 +191,7 @@ những đoạn mã không có ý định chạy được:
 Trong hầu hết trường hợp, chúng tôi sẽ dẫn bạn đến phiên bản đúng của bất kỳ
 đoạn mã nào không biên dịch được.
 
-## Mã nguồn
+## Mã nguồn {#source-code}
 
 Các file nguồn dùng để tạo ra cuốn sách này có thể được tìm thấy trên
 [GitHub][book].

@@ -1,8 +1,8 @@
-## Cải thiện dự án I/O của chúng ta
+## Cải thiện dự án I/O của chúng ta {#improving-our-io-project}
 
 Với kiến thức mới này về iterator, chúng ta có thể cải thiện dự án I/O ở Chương 12 bằng cách dùng iterator để làm một số chỗ trong mã rõ ràng và ngắn gọn hơn. Hãy xem iterator có thể cải thiện cài đặt hàm `Config::build` và hàm `search` của chúng ta như thế nào.
 
-### Loại bỏ một `clone` bằng Iterator
+### Loại bỏ một `clone` bằng Iterator {#removing-a-clone-using-an-iterator}
 
 Trong Listing 12-6, chúng ta đã thêm mã nhận một slice các giá trị `String` và tạo một instance của struct `Config` bằng cách đánh chỉ mục vào slice và clone các giá trị, cho phép struct `Config` sở hữu các giá trị đó. Trong Listing 13-17, chúng ta đã tái hiện cài đặt của hàm `Config::build` như nó đã có trong Listing 12-23.
 
@@ -22,7 +22,7 @@ Với kiến thức mới về iterator, chúng ta có thể đổi hàm `build`
 
 Một khi `Config::build` nhận ownership của iterator và ngừng dùng các thao tác đánh chỉ mục có mượn, chúng ta có thể move các giá trị `String` từ iterator vào `Config` thay vì gọi `clone` và tạo một lần cấp phát mới.
 
-#### Dùng trực tiếp Iterator được trả về
+#### Dùng trực tiếp Iterator được trả về {#using-the-returned-iterator-directly}
 
 Hãy mở file _src/main.rs_ của dự án I/O của bạn, nó sẽ trông như sau:
 
@@ -64,7 +64,7 @@ Vì chúng ta đang nhận ownership của `args` và chúng ta sẽ thay đổi
 
 <a id="using-iterator-trait-methods-instead-of-indexing"></a>
 
-#### Dùng các phương thức của Trait `Iterator`
+#### Dùng các phương thức của Trait `Iterator` {#using-iterator-trait-methods}
 
 Tiếp theo, chúng ta sẽ sửa thân của `Config::build`. Vì `args` cài đặt trait `Iterator`, chúng ta biết có thể gọi phương thức `next` trên nó! Listing 13-20 cập nhật mã từ Listing 12-23 để dùng phương thức `next`.
 
@@ -82,7 +82,7 @@ Hãy nhớ rằng giá trị đầu tiên trong giá trị trả về của `env
 
 <a id="making-code-clearer-with-iterator-adapters"></a>
 
-### Làm mã rõ ràng hơn với Iterator Adapter
+### Làm mã rõ ràng hơn với Iterator Adapter {#clarifying-code-with-iterator-adapters}
 
 Chúng ta cũng có thể tận dụng iterator trong hàm `search` trong dự án I/O của chúng ta, được tái hiện ở đây trong Listing 13-21 như nó đã có trong Listing 12-19.
 
@@ -112,7 +112,7 @@ Hãy nhớ rằng mục đích của hàm `search` là trả về tất cả cá
 
 <a id="choosing-between-loops-or-iterators"></a>
 
-### Chọn giữa vòng lặp và Iterator
+### Chọn giữa vòng lặp và Iterator {#choosing-between-loops-and-iterators}
 
 Câu hỏi hợp lý tiếp theo là bạn nên chọn phong cách nào trong mã của riêng bạn và vì sao: cài đặt gốc trong Listing 13-21 hay phiên bản dùng iterator trong Listing 13-22 (giả sử chúng ta thu thập tất cả kết quả trước khi trả về chúng thay vì trả về iterator). Hầu hết lập trình viên Rust thích dùng phong cách iterator. Lúc đầu hơi khó nắm bắt hơn, nhưng một khi bạn có cảm giác về các iterator adapter khác nhau và chúng làm gì, iterator có thể dễ hiểu hơn. Thay vì loay hoay với các phần khác nhau của việc lặp và xây dựng vector mới, mã tập trung vào mục tiêu cấp cao của vòng lặp. Điều này trừu tượng hóa bớt một số mã thông thường để dễ thấy các khái niệm riêng của mã này, chẳng hạn điều kiện lọc mà mỗi phần tử trong iterator phải vượt qua.
 

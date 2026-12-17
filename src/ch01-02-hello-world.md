@@ -1,4 +1,4 @@
-## Hello, World!
+## Hello, World! {#hello-world}
 
 Giờ bạn đã cài đặt Rust, đã đến lúc viết chương trình Rust đầu tiên. Khi học một
 ngôn ngữ mới, theo truyền thống ta sẽ viết một chương trình nhỏ in dòng chữ
@@ -15,7 +15,7 @@ ngôn ngữ mới, theo truyền thống ta sẽ viết một chương trình nh
 <!-- Old headings. Do not remove or links may break. -->
 <a id="creating-a-project-directory"></a>
 
-### Thiết lập thư mục dự án
+### Thiết lập thư mục dự án {#project-directory-setup}
 
 Bạn sẽ bắt đầu bằng việc tạo một thư mục để lưu mã Rust của mình. Đối với Rust,
 mã của bạn nằm ở đâu không quan trọng, nhưng với các bài tập và dự án trong cuốn
@@ -46,7 +46,7 @@ Với CMD trên Windows, hãy nhập:
 <!-- Old headings. Do not remove or links may break. -->
 <a id="writing-and-running-a-rust-program"></a>
 
-### Kiến thức cơ bản về chương trình Rust
+### Kiến thức cơ bản về chương trình Rust {#rust-program-basics}
 
 Tiếp theo, hãy tạo một file mã nguồn mới và đặt tên là _main.rs_. File Rust luôn
 kết thúc bằng phần mở rộng _.rs_. Nếu tên file có nhiều hơn một từ, quy ước là
@@ -95,7 +95,7 @@ mừng bạn!
 
 <a id="anatomy-of-a-rust-program"></a>
 
-### Cấu trúc của một chương trình Rust
+### Cấu trúc của một chương trình Rust {#the-anatomy-of-a-rust-program}
 
 Hãy xem xét chi tiết chương trình “Hello, world!” này. Đây là mảnh ghép đầu
 tiên:
@@ -148,7 +148,7 @@ thúc bằng dấu chấm phẩy.
 <!-- Old headings. Do not remove or links may break. -->
 <a id="compiling-and-running-are-separate-steps"></a>
 
-### Biên dịch và thực thi
+### Biên dịch và thực thi {#compilation-and-execution}
 
 Bạn vừa chạy một chương trình mới tạo, vậy hãy xem xét từng bước trong quá
 trình đó.

@@ -1,8 +1,8 @@
-## Vòng tham chiếu có thể gây rò rỉ bộ nhớ
+## Vòng tham chiếu có thể gây rò rỉ bộ nhớ {#reference-cycles-can-leak-memory}
 
 Các đảm bảo an toàn bộ nhớ của Rust làm cho việc vô tình tạo ra bộ nhớ không bao giờ được dọn dẹp (được gọi là _rò rỉ bộ nhớ - memory leak_) trở nên khó, nhưng không phải bất khả thi. Ngăn chặn hoàn toàn rò rỉ bộ nhớ không phải là một trong các đảm bảo của Rust, nghĩa là rò rỉ bộ nhớ là an toàn bộ nhớ trong Rust. Chúng ta có thể thấy Rust cho phép rò rỉ bộ nhớ bằng cách dùng `Rc<T>` và `RefCell<T>`: có thể tạo các tham chiếu mà các phần tử tham chiếu lẫn nhau theo vòng. Điều này tạo ra rò rỉ bộ nhớ vì số đếm tham chiếu của mỗi phần tử trong vòng sẽ không bao giờ đạt 0, và các giá trị sẽ không bao giờ bị drop.
 
-### Tạo một vòng tham chiếu
+### Tạo một vòng tham chiếu {#creating-a-reference-cycle}
 
 Hãy xem một vòng tham chiếu có thể xảy ra thế nào và cách ngăn chặn nó, bắt đầu bằng định nghĩa enum `List` và một phương thức `tail` trong Listing 15-25.
 
@@ -54,7 +54,7 @@ Một giải pháp khác để tránh vòng tham chiếu là tổ chức lại c
 
 <a id="preventing-reference-cycles-turning-an-rct-into-a-weakt"></a>
 
-### Ngăn vòng tham chiếu bằng `Weak<T>`
+### Ngăn vòng tham chiếu bằng `Weak<T>` {#preventing-reference-cycles-using-weak}
 
 Cho đến giờ, chúng ta đã minh họa rằng gọi `Rc::clone` làm tăng `strong_count` của một instance `Rc<T>`, và một instance `Rc<T>` chỉ được dọn dẹp nếu `strong_count` của nó là 0. Bạn cũng có thể tạo một tham chiếu yếu (weak reference) đến giá trị bên trong một instance `Rc<T>` bằng cách gọi `Rc::downgrade` và truyền một tham chiếu đến `Rc<T>`. *Tham chiếu mạnh (strong reference)* là cách bạn có thể chia sẻ ownership của một instance `Rc<T>`. *Tham chiếu yếu (weak reference)* không biểu diễn một quan hệ ownership, và số đếm của chúng không ảnh hưởng đến việc khi nào một instance `Rc<T>` được dọn dẹp. Chúng sẽ không gây ra vòng tham chiếu, vì bất kỳ vòng nào liên quan đến một số tham chiếu yếu sẽ bị phá vỡ một khi số đếm tham chiếu mạnh của các giá trị liên quan là 0.
 
@@ -68,7 +68,7 @@ Là một ví dụ, thay vì dùng một danh sách mà các phần tử chỉ b
 
 <a id="creating-a-tree-data-structure-a-node-with-child-nodes"></a>
 
-#### Tạo một cấu trúc dữ liệu cây
+#### Tạo một cấu trúc dữ liệu cây {#creating-a-tree-data-structure}
 
 Để bắt đầu, chúng ta sẽ xây dựng một cây với các nút biết về các nút con của chúng. Chúng ta sẽ tạo một struct tên `Node` chứa giá trị `i32` của chính nó cũng như các tham chiếu đến các giá trị `Node` con của nó:
 
@@ -92,7 +92,7 @@ Tiếp theo, chúng ta sẽ dùng định nghĩa struct của mình và tạo m�
 
 Chúng ta clone `Rc<Node>` trong `leaf` và lưu nó trong `branch`, nghĩa là `Node` trong `leaf` giờ có hai owner: `leaf` và `branch`. Chúng ta có thể đi từ `branch` đến `leaf` thông qua `branch.children`, nhưng không có cách nào đi từ `leaf` đến `branch`. Lý do là `leaf` không có tham chiếu đến `branch` và không biết chúng có liên quan. Chúng ta muốn `leaf` biết rằng `branch` là cha của nó. Chúng ta sẽ làm điều đó tiếp theo.
 
-#### Thêm tham chiếu từ con đến cha
+#### Thêm tham chiếu từ con đến cha {#adding-a-reference-from-a-child-to-its-parent}
 
 Để làm cho nút con biết về cha của nó, chúng ta cần thêm một trường `parent` vào định nghĩa struct `Node` của chúng ta. Rắc rối là quyết định kiểu của `parent` nên là gì. Chúng ta biết nó không thể chứa một `Rc<T>`, vì điều đó sẽ tạo một vòng tham chiếu với `leaf.parent` trỏ đến `branch` và `branch.children` trỏ đến `leaf`, khiến các giá trị `strong_count` của chúng không bao giờ là 0.
 
@@ -136,7 +136,7 @@ children: RefCell { value: [] } }] } })
 
 Việc không có kết quả vô hạn cho thấy mã này không tạo vòng tham chiếu. Chúng ta cũng có thể biết điều này bằng cách xem các giá trị chúng ta nhận từ việc gọi `Rc::strong_count` và `Rc::weak_count`.
 
-#### Hình dung các thay đổi của `strong_count` và `weak_count`
+#### Hình dung các thay đổi của `strong_count` và `weak_count` {#visualizing-changes-to-strong_count-and-weak_count}
 
 Hãy xem các giá trị `strong_count` và `weak_count` của các instance `Rc<Node>` thay đổi thế nào bằng cách tạo một phạm vi bên trong mới và chuyển việc tạo `branch` vào phạm vi đó. Bằng cách làm vậy, chúng ta có thể thấy điều gì xảy ra khi `branch` được tạo rồi bị drop khi nó đi ra khỏi phạm vi. Các sửa đổi được trình bày trong Listing 15-29.
 
@@ -156,7 +156,7 @@ Nếu chúng ta cố truy cập cha của `leaf` sau khi phạm vi kết thúc, 
 
 Toàn bộ logic quản lý các số đếm và việc drop giá trị được tích hợp sẵn trong `Rc<T>` và `Weak<T>` và các cài đặt trait `Drop` của chúng. Bằng cách chỉ định rằng quan hệ từ con đến cha của nó nên là một tham chiếu `Weak<T>` trong định nghĩa của `Node`, bạn có thể có các nút cha trỏ đến nút con và ngược lại mà không tạo vòng tham chiếu và rò rỉ bộ nhớ.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Chương này đã đề cập cách dùng con trỏ thông minh để đưa ra các đảm bảo và đánh đổi khác với những gì Rust mặc định đưa ra với tham chiếu thông thường. Kiểu `Box<T>` có kích thước đã biết và trỏ đến dữ liệu được cấp phát trên heap. Kiểu `Rc<T>` theo dõi số lượng tham chiếu đến dữ liệu trên heap để dữ liệu có thể có nhiều owner. Kiểu `RefCell<T>` với interior mutability của nó cho chúng ta một kiểu có thể dùng khi cần một kiểu bất biến nhưng cần đổi một giá trị bên trong của kiểu đó; nó cũng thực thi các quy tắc borrowing lúc chạy thay vì lúc biên dịch.
 

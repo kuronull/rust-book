@@ -1,4 +1,4 @@
-## Macro
+## Macro {#macros}
 
 Chúng ta đã dùng các macro như `println!` xuyên suốt cuốn sách này, nhưng chúng ta chưa khám phá đầy đủ macro là gì và hoạt động ra sao. Thuật ngữ _macro_ chỉ một họ các tính năng trong Rust—macro khai báo (declarative macro) với `macro_rules!` và ba loại macro thủ tục (procedural macro):
 
@@ -8,7 +8,7 @@ Chúng ta đã dùng các macro như `println!` xuyên suốt cuốn sách này,
 
 Chúng ta sẽ nói về từng loại lần lượt, nhưng trước tiên, hãy xem vì sao chúng ta thậm chí cần macro khi đã có hàm.
 
-### Sự khác biệt giữa Macro và Hàm
+### Sự khác biệt giữa Macro và Hàm {#the-difference-between-macros-and-functions}
 
 Về cơ bản, macro là một cách viết mã mà viết ra mã khác, được gọi là _metaprogramming_ (siêu lập trình). Trong Phụ lục C, chúng ta thảo luận thuộc tính `derive`, sinh ra một cài đặt của nhiều trait khác nhau cho bạn. Chúng ta cũng đã dùng các macro `println!` và `vec!` xuyên suốt cuốn sách. Tất cả các macro này _mở rộng_ để tạo ra nhiều mã hơn mã bạn đã viết thủ công.
 
@@ -24,7 +24,7 @@ Một khác biệt quan trọng khác giữa macro và hàm là bạn phải đ�
 
 <a id="declarative-macros-with-macro_rules-for-general-metaprogramming"></a>
 
-### Macro khai báo cho siêu lập trình tổng quát
+### Macro khai báo cho siêu lập trình tổng quát {#declarative-macros-for-general-metaprogramming}
 
 Dạng macro được dùng rộng rãi nhất trong Rust là _macro khai báo (declarative macro)_. Chúng đôi khi cũng được gọi là “macro theo ví dụ (macros by example),” “macro `macro_rules!`,” hoặc đơn giản là “macro.” Về cốt lõi, macro khai báo cho phép bạn viết một thứ tương tự biểu thức `match` của Rust. Như đã thảo luận ở Chương 6, biểu thức `match` là các cấu trúc điều khiển nhận một biểu thức, so sánh giá trị kết quả của biểu thức với các pattern, rồi chạy mã gắn với pattern khớp. Macro cũng so sánh một giá trị với các pattern gắn với mã cụ thể: trong tình huống này, giá trị là mã nguồn Rust nguyên văn được truyền cho macro; các pattern được so sánh với cấu trúc của mã nguồn đó; và mã gắn với mỗi pattern, khi khớp, thay thế mã được truyền cho macro. Tất cả điều này xảy ra trong quá trình biên dịch.
 
@@ -78,7 +78,7 @@ Chúng ta đã định nghĩa một macro có thể nhận bất kỳ số lư�
 
 Để tìm hiểu thêm về cách viết macro, hãy tham khảo tài liệu trực tuyến hoặc các nguồn khác, chẳng hạn [“The Little Book of Rust Macros”][tlborm] do Daniel Keep khởi xướng và Lukas Wirth tiếp tục.
 
-### Macro thủ tục để sinh mã từ thuộc tính
+### Macro thủ tục để sinh mã từ thuộc tính {#procedural-macros-for-generating-code-from-attributes}
 
 Dạng macro thứ hai là macro thủ tục (procedural macro), hoạt động giống một hàm hơn (và là một loại thủ tục). _Macro thủ tục_ chấp nhận một số mã làm đầu vào, thao tác trên mã đó, và tạo ra một số mã làm đầu ra thay vì khớp với các pattern và thay mã bằng mã khác như macro khai báo. Ba loại macro thủ tục là `derive` tùy chỉnh, giống thuộc tính và giống hàm, và tất cả hoạt động theo cách tương tự.
 
@@ -104,7 +104,7 @@ Hãy xem các loại macro thủ tục khác nhau. Chúng ta sẽ bắt đầu v
 
 <a id="how-to-write-a-custom-derive-macro"></a>
 
-### Macro `derive` tùy chỉnh
+### Macro `derive` tùy chỉnh {#custom-derive-macros}
 
 Hãy tạo một crate tên `hello_macro` định nghĩa một trait tên `HelloMacro` với một hàm liên kết tên `hello_macro`. Thay vì bắt người dùng cài đặt trait `HelloMacro` cho từng kiểu của họ, chúng ta sẽ cung cấp một macro thủ tục để người dùng có thể chú thích kiểu của họ bằng `#[derive(HelloMacro)]` để có một cài đặt mặc định của hàm `hello_macro`. Cài đặt mặc định sẽ in `Hello, Macro! My name is TypeName!` với `TypeName` là tên của kiểu mà trait này được định nghĩa trên đó. Nói cách khác, chúng ta sẽ viết một crate cho phép một lập trình viên khác viết mã như Listing 20-37 dùng crate của chúng ta.
 
@@ -244,7 +244,7 @@ Macro `stringify!` dùng ở đây được tích hợp sẵn trong Rust. Nó nh
 
 Tiếp theo, hãy khám phá các loại macro thủ tục khác khác với macro `derive` tùy chỉnh như thế nào.
 
-### Macro giống thuộc tính
+### Macro giống thuộc tính {#attribute-like-macros}
 
 Macro giống thuộc tính (attribute-like) tương tự macro `derive` tùy chỉnh, nhưng thay vì sinh mã cho thuộc tính `derive`, chúng cho phép bạn tạo các thuộc tính mới. Chúng cũng linh hoạt hơn: `derive` chỉ hoạt động với struct và enum; thuộc tính có thể được áp dụng cho các mục khác nữa, chẳng hạn hàm. Đây là một ví dụ dùng macro giống thuộc tính. Giả sử bạn có một thuộc tính tên `route` chú thích các hàm khi dùng một web application framework:
 
@@ -264,7 +264,7 @@ pub fn route(attr: TokenStream, item: TokenStream) -> TokenStream {
 
 Ngoài ra, macro giống thuộc tính hoạt động theo cùng cách như macro `derive` tùy chỉnh: bạn tạo một crate với kiểu crate `proc-macro` và cài đặt một hàm sinh mã bạn muốn!
 
-### Macro giống hàm
+### Macro giống hàm {#function-like-macros}
 
 Macro giống hàm (function-like) định nghĩa các macro trông như lời gọi hàm. Tương tự macro `macro_rules!`, chúng linh hoạt hơn hàm; ví dụ, chúng có thể nhận số lượng đối số không xác định. Tuy nhiên, macro `macro_rules!` chỉ có thể được định nghĩa bằng cú pháp giống match mà chúng ta đã thảo luận trong mục [“Macro khai báo cho siêu lập trình tổng quát”][decl]<!-- ignore --> ở trên. Macro giống hàm nhận một tham số `TokenStream`, và định nghĩa của chúng thao tác `TokenStream` đó bằng mã Rust như hai loại macro thủ tục kia. Một ví dụ về macro giống hàm là macro `sql!` có thể được gọi như sau:
 
@@ -281,7 +281,7 @@ pub fn sql(input: TokenStream) -> TokenStream {
 
 Định nghĩa này tương tự chữ ký của macro `derive` tùy chỉnh: chúng ta nhận các token nằm trong dấu ngoặc đơn và trả về mã chúng ta muốn sinh ra.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Phù! Giờ bạn có một số tính năng Rust trong hộp công cụ mà bạn có thể sẽ không dùng thường xuyên, nhưng bạn sẽ biết chúng có sẵn trong những hoàn cảnh rất đặc thù. Chúng ta đã giới thiệu nhiều chủ đề phức tạp để khi bạn gặp chúng trong các gợi ý của thông báo lỗi hoặc trong mã của người khác, bạn có thể nhận ra các khái niệm và cú pháp này. Hãy dùng chương này làm tài liệu tham khảo để dẫn bạn đến các giải pháp.
 

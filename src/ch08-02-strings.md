@@ -1,4 +1,4 @@
-## Lưu văn bản mã hóa UTF-8 với String
+## Lưu văn bản mã hóa UTF-8 với String {#storing-utf-8-encoded-text-with-strings}
 
 Chúng ta đã nói về chuỗi ở Chương 4, nhưng giờ chúng ta sẽ xem xét chúng sâu hơn. Các Rustacean mới thường bị vướng ở chuỗi vì sự kết hợp của ba lý do: xu hướng phơi bày các lỗi có thể xảy ra của Rust, chuỗi là một cấu trúc dữ
 liệu phức tạp hơn nhiều lập trình viên nghĩ, và UTF-8. Những yếu tố này kết hợp theo cách có vẻ khó khăn khi bạn đến từ các ngôn ngữ lập trình khác.
@@ -11,7 +11,7 @@ chúng ta sẽ nói về các thao tác trên `String` mà mọi kiểu collecti
 
 <a id="what-is-a-string"></a>
 
-### Định nghĩa chuỗi
+### Định nghĩa chuỗi {#defining-strings}
 
 Trước tiên chúng ta sẽ định nghĩa điều chúng ta muốn nói bằng thuật ngữ _chuỗi (string)_. Rust chỉ có một kiểu chuỗi trong ngôn ngữ lõi, đó là string slice `str`, thường thấy ở dạng được mượn của nó, `&str`. Ở Chương
 4, chúng ta đã nói về string slice, là các tham chiếu đến một số dữ liệu chuỗi mã hóa UTF-8 được lưu ở nơi khác. Chẳng hạn, string literal được lưu trong file nhị phân của chương trình và do đó là string slice.
@@ -20,7 +20,7 @@ Kiểu `String`, được cung cấp bởi thư viện chuẩn của Rust thay v
 đang đề cập đến kiểu `String` hoặc kiểu string slice `&str`, chứ không chỉ một trong hai kiểu đó. Dù mục này chủ yếu nói về `String`, cả hai kiểu đều được dùng nhiều trong thư viện chuẩn của Rust, và cả `String` lẫn string slice
 đều mã hóa UTF-8.
 
-### Tạo một String mới
+### Tạo một String mới {#creating-a-new-string}
 
 Nhiều thao tác giống nhau có sẵn với `Vec<T>` cũng có sẵn với `String` vì `String` thực ra được cài đặt như một lớp bọc quanh một vector các byte với một số đảm bảo, hạn chế và khả năng bổ sung. Một ví dụ về hàm hoạt động
 giống nhau với `Vec<T>` và `String` là hàm `new` để tạo một instance, như trong Listing 8-11.
@@ -71,7 +71,7 @@ Hãy nhớ rằng chuỗi được mã hóa UTF-8, nên chúng ta có thể đư
 
 Tất cả đều là các giá trị `String` hợp lệ.
 
-### Cập nhật một String
+### Cập nhật một String {#updating-a-string}
 
 Một `String` có thể tăng kích thước và nội dung của nó có thể thay đổi, giống như nội dung của một `Vec<T>`, nếu bạn push thêm dữ liệu vào nó. Ngoài ra, bạn có thể tiện lợi dùng toán tử `+` hoặc macro `format!` để nối các giá
 trị `String`.
@@ -80,7 +80,7 @@ trị `String`.
 
 <a id="appending-to-a-string-with-push_str-and-push"></a>
 
-#### Nối thêm bằng `push_str` hoặc `push`
+#### Nối thêm bằng `push_str` hoặc `push` {#appending-with-push_str-or-push}
 
 Chúng ta có thể làm một `String` lớn lên bằng cách dùng phương thức `push_str` để nối thêm một string slice, như trong Listing 8-15.
 
@@ -121,7 +121,7 @@ Kết quả là `s` sẽ chứa `lol`.
 
 <a id="concatenation-with-the--operator-or-the-format-macro"></a>
 
-#### Nối bằng `+` hoặc `format!`
+#### Nối bằng `+` hoặc `format!` {#concatenating-with--or-format}
 
 Thường bạn sẽ muốn kết hợp hai chuỗi có sẵn. Một cách để làm vậy là dùng toán tử `+`, như trong Listing 8-18.
 
@@ -168,7 +168,7 @@ Nếu chúng ta cần nối nhiều chuỗi, hành vi của toán tử `+` trở
 Mã này cũng đặt `s` thành `tic-tac-toe`. Macro `format!` hoạt động giống `println!`, nhưng thay vì in đầu ra ra màn hình, nó trả về một `String` chứa nội dung. Phiên bản mã dùng `format!` dễ đọc hơn nhiều, và mã được macro
 `format!` sinh ra dùng tham chiếu nên lời gọi này không nhận ownership của bất kỳ tham số nào.
 
-### Đánh chỉ mục vào String
+### Đánh chỉ mục vào String {#indexing-into-strings}
 
 Trong nhiều ngôn ngữ lập trình khác, truy cập từng ký tự riêng lẻ trong một chuỗi bằng cách tham chiếu chúng theo chỉ số là thao tác hợp lệ và phổ biến. Tuy nhiên, nếu bạn cố truy cập các phần của một `String` bằng cú pháp
 đánh chỉ mục trong Rust, bạn sẽ nhận một lỗi. Hãy xét mã không hợp lệ trong Listing 8-19.
@@ -189,7 +189,7 @@ Mã này sẽ gây ra lỗi sau:
 
 Lỗi đã nói lên tất cả: chuỗi Rust không hỗ trợ đánh chỉ mục. Nhưng tại sao không? Để trả lời câu hỏi đó, chúng ta cần thảo luận cách Rust lưu chuỗi trong bộ nhớ.
 
-#### Biểu diễn bên trong
+#### Biểu diễn bên trong {#internal-representation}
 
 `String` là một lớp bọc quanh `Vec<u8>`. Hãy xem một số chuỗi ví dụ mã hóa UTF-8 đúng từ Listing 8-14. Đầu tiên, chuỗi này:
 
@@ -222,7 +222,7 @@ Câu trả lời, vậy, là để tránh trả về một giá trị bất ng�
 
 <a id="bytes-and-scalar-values-and-grapheme-clusters-oh-my"></a>
 
-#### Byte, giá trị vô hướng và cụm grapheme
+#### Byte, giá trị vô hướng và cụm grapheme {#bytes-scalar-values-and-grapheme-clusters}
 
 Một điểm khác về UTF-8 là thực ra có ba cách liên quan để nhìn chuỗi từ góc nhìn của Rust: dưới dạng byte, giá trị vô hướng (scalar value), và cụm grapheme (grapheme cluster) (thứ gần nhất với những gì chúng ta gọi là _chữ
 cái_).
@@ -252,7 +252,7 @@ Rust cung cấp các cách khác nhau để diễn giải dữ liệu chuỗi th
 Một lý do cuối cùng khiến Rust không cho phép chúng ta đánh chỉ mục vào `String` để lấy một ký tự là các thao tác đánh chỉ mục được mong đợi luôn mất thời gian hằng số (O(1)). Nhưng không thể đảm bảo hiệu năng đó với `String`, vì
 Rust sẽ phải duyệt qua nội dung từ đầu đến chỉ số để xác định có bao nhiêu ký tự hợp lệ.
 
-### Cắt lát (Slice) String
+### Cắt lát (Slice) String {#slicing-strings}
 
 Đánh chỉ mục vào một chuỗi thường là ý tưởng tồi vì không rõ kiểu trả về của thao tác đánh chỉ mục chuỗi nên là gì: một giá trị byte, một ký tự, một cụm grapheme, hay một string slice. Do đó, nếu bạn thực sự cần dùng chỉ số để
 tạo string slice, Rust yêu cầu bạn cụ thể hơn.
@@ -279,7 +279,7 @@ Bạn nên thận trọng khi tạo string slice bằng range, vì làm vậy c�
 
 <a id="methods-for-iterating-over-strings"></a>
 
-### Duyệt qua String
+### Duyệt qua String {#iterating-over-strings}
 
 Cách tốt nhất để thao tác trên các phần của chuỗi là tường minh về việc bạn muốn ký tự hay byte. Với các giá trị vô hướng Unicode riêng lẻ, hãy dùng phương thức `chars`. Gọi `chars` trên “Зд” tách ra và trả về hai giá trị kiểu `char`,
 và bạn có thể lặp qua kết quả để truy cập từng phần tử:
@@ -322,7 +322,7 @@ Lấy các cụm grapheme từ chuỗi, như với chữ Devanagari, là phức 
 
 <a id="strings-are-not-so-simple"></a>
 
-### Xử lý sự phức tạp của chuỗi
+### Xử lý sự phức tạp của chuỗi {#handling-the-complexities-of-strings}
 
 Tóm lại, chuỗi rất phức tạp. Các ngôn ngữ lập trình khác nhau đưa ra những lựa chọn khác nhau về cách trình bày sự phức tạp này cho lập trình viên. Rust đã chọn làm cho việc xử lý đúng dữ liệu `String` là hành vi mặc định cho mọi
 chương trình Rust, nghĩa là lập trình viên phải suy nghĩ nhiều hơn về việc xử lý dữ liệu UTF-8 ngay từ đầu. Sự đánh đổi này phơi bày nhiều sự phức tạp của chuỗi hơn so với thể hiện ở các ngôn ngữ lập trình khác, nhưng nó ngăn bạn khỏi

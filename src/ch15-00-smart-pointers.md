@@ -1,4 +1,4 @@
-# Con trỏ thông minh (Smart Pointer)
+# Con trỏ thông minh (Smart Pointer) {#smart-pointers}
 
 Con trỏ (pointer) là một khái niệm chung cho một biến chứa một địa chỉ trong bộ nhớ. Địa chỉ này tham chiếu đến, hay “trỏ tới”, một dữ liệu nào đó khác. Loại con trỏ phổ biến nhất trong Rust là tham chiếu, mà bạn đã học ở Chương 4. Tham chiếu được biểu thị bằng ký hiệu `&` và mượn giá trị chúng trỏ tới. Chúng không có khả năng đặc biệt nào ngoài việc tham chiếu đến dữ liệu, và chúng không có chi phí phụ.
 

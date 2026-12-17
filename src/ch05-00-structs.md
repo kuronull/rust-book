@@ -1,4 +1,4 @@
-# Dùng struct để cấu trúc dữ liệu liên quan
+# Dùng struct để cấu trúc dữ liệu liên quan {#using-structs-to-structure-related-data}
 
 Một _struct_, hay _structure_, là một kiểu dữ liệu tùy chỉnh cho phép bạn đóng gói và đặt tên cho nhiều giá trị liên
 quan tạo thành một nhóm có ý nghĩa. Nếu bạn quen thuộc với một ngôn ngữ hướng đối tượng, struct giống như các thuộc

@@ -1,4 +1,4 @@
-# Xử lý lỗi
+# Xử lý lỗi {#error-handling}
 
 Lỗi là một phần tất yếu của phần mềm, vì vậy Rust có một số tính năng để xử lý các tình huống có điều gì đó sai. Trong nhiều trường hợp, Rust yêu cầu bạn thừa nhận khả năng xảy ra lỗi và thực hiện một hành động nào đó trước khi mã của
 bạn biên dịch được. Yêu cầu này làm chương trình của bạn vững chắc hơn bằng cách đảm bảo rằng bạn sẽ phát hiện lỗi và xử lý chúng một cách thích hợp trước khi triển khai mã lên môi trường production!

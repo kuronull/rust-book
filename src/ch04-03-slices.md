@@ -1,4 +1,4 @@
-## Kiểu Slice
+## Kiểu Slice {#the-slice-type}
 
 _Slice_ cho phép bạn tham chiếu đến một dãy phần tử liên tiếp trong một
 [collection](ch08-00-common-collections.md)<!-- ignore -->. Slice là một loại tham chiếu, nên nó
@@ -95,7 +95,7 @@ liên quan trôi nổi cần được giữ đồng bộ.
 
 May mắn là Rust có giải pháp cho vấn đề này: string slice.
 
-### String Slice
+### String Slice {#string-slices}
 
 _String slice_ là một tham chiếu đến một dãy phần tử liên tiếp của một `String`, và nó trông như thế này:
 
@@ -211,7 +211,7 @@ ngay tại thời điểm biên dịch!
 
 <a id="string-literals-are-slices"></a>
 
-#### String Literal là Slice
+#### String Literal là Slice {#string-literals-as-slices}
 
 Hãy nhớ rằng chúng ta đã nói về việc string literal được lưu bên trong file nhị phân. Giờ chúng ta đã biết về
 slice, chúng ta có thể hiểu đúng về string literal:
@@ -223,7 +223,7 @@ let s = "Hello, world!";
 Kiểu của `s` ở đây là `&str`: nó là một slice trỏ đến điểm cụ thể đó của file nhị phân. Đây cũng là lý do string
 literal bất biến; `&str` là một tham chiếu bất biến.
 
-#### String Slice làm tham số
+#### String Slice làm tham số {#string-slices-as-parameters}
 
 Biết rằng bạn có thể lấy slice của literal và giá trị `String` dẫn chúng ta đến một cải tiến nữa cho `first_word`,
 đó là chữ ký của nó:
@@ -258,7 +258,7 @@ hơn mà không mất chức năng nào:
 
 </Listing>
 
-### Các Slice khác
+### Các Slice khác {#other-slices}
 
 String slice, như bạn có thể hình dung, dành riêng cho chuỗi. Nhưng cũng có một kiểu slice tổng quát hơn. Hãy xét
 array này:
@@ -282,7 +282,7 @@ Slice này có kiểu `&[i32]`. Nó hoạt động giống string slice, bằng 
 một độ dài. Bạn sẽ dùng loại slice này cho đủ loại collection khác. Chúng ta sẽ thảo luận các collection này chi tiết
 khi nói về vector ở Chương 8.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Các khái niệm ownership, borrowing và slice đảm bảo an toàn bộ nhớ trong các chương trình Rust tại thời điểm biên
 dịch. Ngôn ngữ Rust cho bạn quyền kiểm soát việc sử dụng bộ nhớ theo cách giống các ngôn ngữ lập trình hệ thống khác.

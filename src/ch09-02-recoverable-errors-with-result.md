@@ -1,4 +1,4 @@
-## Lỗi có thể phục hồi với `Result`
+## Lỗi có thể phục hồi với `Result` {#recoverable-errors-with-result}
 
 Hầu hết các lỗi không đủ nghiêm trọng để yêu cầu chương trình dừng hoàn toàn. Đôi khi khi một hàm thất bại, đó là vì một lý do mà bạn có thể dễ dàng diễn giải và phản hồi. Ví dụ, nếu bạn cố mở một file và thao tác đó thất bại vì file không tồn tại,
 bạn có thể muốn tạo file đó thay vì kết thúc tiến trình.
@@ -55,7 +55,7 @@ Nhánh còn lại của `match` xử lý trường hợp chúng ta nhận đư�
 
 Như thường lệ, kết quả này cho chúng ta biết chính xác điều gì đã sai.
 
-### Khớp các lỗi khác nhau
+### Khớp các lỗi khác nhau {#matching-on-different-errors}
 
 Mã trong Listing 9-4 sẽ `panic!` bất kể vì sao `File::open` thất bại. Tuy nhiên, chúng ta muốn thực hiện các hành động khác nhau cho các lý do thất bại khác nhau. Nếu `File::open` thất bại vì file không tồn tại, chúng ta muốn tạo file và trả về handle của file mới.
 Nếu `File::open` thất bại vì bất kỳ lý do nào khác—ví dụ, vì chúng ta không có quyền mở file—chúng ta vẫn muốn mã `panic!` theo cùng cách như trong Listing 9-4. Cho việc này, chúng ta thêm một biểu thức `match` bên trong, như trong Listing 9-5.
@@ -111,7 +111,7 @@ trong biểu thức `match` bên trong. Khi file không thể được tạo, m�
 
 <a id="shortcuts-for-panic-on-error-unwrap-and-expect"></a>
 
-#### Lối tắt để panic khi có lỗi
+#### Lối tắt để panic khi có lỗi {#shortcuts-for-panic-on-error}
 
 Dùng `match` hoạt động khá tốt, nhưng nó có thể hơi dài dòng và không phải lúc nào cũng truyền đạt tốt ý định. Kiểu `Result<T, E>` có nhiều phương thức trợ giúp được định nghĩa trên nó để thực hiện nhiều tác vụ cụ thể hơn. Phương thức `unwrap` là một phương thức lối tắt
 được cài đặt giống như biểu thức `match` chúng ta đã viết trong Listing 9-4. Nếu giá trị `Result` là variant `Ok`, `unwrap` sẽ trả về giá trị bên trong `Ok`. Nếu `Result` là variant `Err`, `unwrap` sẽ gọi macro `panic!` cho chúng ta. Đây là một ví dụ về `unwrap` trong thực tế:
@@ -162,7 +162,7 @@ hello.txt should be included in this project: Os { code: 2, kind: NotFound, mess
 
 Trong mã chất lượng production, hầu hết các Rustacean chọn `expect` thay vì `unwrap` và cung cấp thêm ngữ cảnh về lý do thao tác được kỳ vọng luôn thành công. Nhờ vậy, nếu các giả định của bạn từng bị chứng minh là sai, bạn có nhiều thông tin hơn để dùng khi gỡ lỗi.
 
-### Lan truyền lỗi (Propagating Errors)
+### Lan truyền lỗi (Propagating Errors) {#propagating-errors}
 
 Khi phần cài đặt của một hàm gọi một thứ gì đó có thể thất bại, thay vì xử lý lỗi bên trong chính hàm đó, bạn có thể trả lỗi về cho mã gọi để nó quyết định phải làm gì. Điều này được gọi là _lan truyền (propagating)_ lỗi và cho mã gọi nhiều quyền kiểm soát hơn, nơi có thể có
 nhiều thông tin hoặc logic hơn quyết định cách lỗi nên được xử lý so với những gì bạn có trong ngữ cảnh mã của mình.
@@ -203,7 +203,7 @@ Mẫu lan truyền lỗi này phổ biến đến mức trong Rust, Rust cung c�
 
 <a id="a-shortcut-for-propagating-errors-the--operator"></a>
 
-#### Lối tắt với toán tử `?`
+#### Lối tắt với toán tử `?` {#the--operator-shortcut}
 
 Listing 9-7 cho thấy một cài đặt của `read_username_from_file` có cùng chức năng như trong Listing 9-6, nhưng cài đặt này dùng toán tử `?`.
 
@@ -268,7 +268,7 @@ lỗi, nên chúng ta đã làm theo cách dài hơn trước.
 
 <a id="where-the--operator-can-be-used"></a>
 
-#### Nơi dùng toán tử `?`
+#### Nơi dùng toán tử `?` {#where-to-use-the--operator}
 
 Toán tử `?` chỉ có thể được dùng trong các hàm có kiểu trả về tương thích với giá trị mà `?` được dùng trên đó. Điều này là do toán tử `?` được định nghĩa để thực hiện return sớm một giá trị ra khỏi hàm, theo cùng cách như biểu thức `match` chúng ta đã định nghĩa trong Listing 9-6. Trong
 Listing 9-6, `match` đang dùng một giá trị `Result`, và nhánh return sớm trả về một giá trị `Err(e)`. Kiểu trả về của hàm phải là một `Result` để tương thích với `return` này.

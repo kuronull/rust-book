@@ -1,4 +1,4 @@
-# Lập trình đồng thời không sợ hãi (Fearless Concurrency)
+# Lập trình đồng thời không sợ hãi (Fearless Concurrency) {#fearless-concurrency}
 
 Xử lý lập trình đồng thời một cách an toàn và hiệu quả là một trong những mục tiêu lớn khác của Rust. _Lập trình đồng thời (concurrent programming)_, trong đó các phần khác nhau của chương trình thực thi độc lập, và _lập trình song song (parallel programming)_, trong đó các phần khác nhau của chương trình thực thi cùng một lúc, đang ngày càng quan trọng khi ngày càng nhiều máy tính tận dụng nhiều bộ xử lý của chúng. Trong lịch sử, lập trình trong những ngữ cảnh này khó và dễ sai sót. Rust hy vọng thay đổi điều đó.
 

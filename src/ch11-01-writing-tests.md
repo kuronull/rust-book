@@ -1,4 +1,4 @@
-## Cách viết kiểm thử
+## Cách viết kiểm thử {#how-to-write-tests}
 
 _Kiểm thử (test)_ là các hàm Rust xác minh rằng mã không phải kiểm thử đang hoạt động theo cách mong đợi. Thân của các hàm kiểm thử thường thực hiện ba hành động sau:
 
@@ -12,7 +12,7 @@ Hãy xem các tính năng Rust cung cấp riêng cho việc viết kiểm thử 
 
 <a id="the-anatomy-of-a-test-function"></a>
 
-### Cấu trúc hàm kiểm thử
+### Cấu trúc hàm kiểm thử {#structuring-test-functions}
 
 Ở dạng đơn giản nhất, một kiểm thử trong Rust là một hàm được chú thích bằng thuộc tính `test`. Thuộc tính là metadata về các đoạn mã Rust; một ví dụ là thuộc tính `derive` mà chúng ta đã dùng với struct ở Chương 5. Để biến một hàm thành hàm kiểm thử, hãy thêm `#[test]` vào dòng trước `fn`. Khi bạn chạy kiểm thử bằng lệnh `cargo test`,
 Rust xây dựng một file nhị phân test runner chạy các hàm được chú thích và báo cáo xem mỗi hàm kiểm thử đạt hay không đạt.
@@ -123,7 +123,7 @@ Giờ bạn đã thấy kết quả kiểm thử trông thế nào trong các t�
 
 <a id="checking-results-with-the-assert-macro"></a>
 
-### Kiểm tra kết quả với `assert!`
+### Kiểm tra kết quả với `assert!` {#checking-results-with-assert}
 
 Macro `assert!`, do thư viện chuẩn cung cấp, hữu ích khi bạn muốn đảm bảo một điều kiện nào đó trong kiểm thử được tính ra `true`. Chúng ta đưa cho macro `assert!` một đối số được tính ra một giá trị Boolean. Nếu giá trị là `true`, không có gì xảy ra và kiểm thử đạt. Nếu giá trị là `false`, macro `assert!` gọi `panic!` để khiến kiểm thử thất bại. Dùng macro `assert!` giúp chúng ta kiểm tra rằng mã của mình đang hoạt động theo cách chúng ta định.
 
@@ -187,7 +187,7 @@ Kiểm thử của chúng ta đã bắt được lỗi! Vì `larger.width` là `
 
 <a id="testing-equality-with-the-assert_eq-and-assert_ne-macros"></a>
 
-### Kiểm tra sự bằng nhau với `assert_eq!` và `assert_ne!`
+### Kiểm tra sự bằng nhau với `assert_eq!` và `assert_ne!` {#testing-equality-with-assert_eq-and-assert_ne}
 
 Một cách phổ biến để xác minh chức năng là kiểm tra sự bằng nhau giữa kết quả của mã đang được kiểm thử và giá trị bạn mong đợi mã trả về. Bạn có thể làm điều này bằng cách dùng macro `assert!` và truyền cho nó một biểu thức dùng toán tử `==`. Tuy nhiên, đây là phép kiểm thử phổ biến đến mức thư viện chuẩn cung cấp một cặp macro—`assert_eq!` và `assert_ne!`—để thực hiện phép kiểm thử này tiện hơn. Các macro này so sánh hai đối số xem chúng bằng nhau hay không bằng nhau, tương ứng. Chúng cũng sẽ in hai giá trị nếu khẳng định thất bại, giúp dễ thấy _vì sao_ kiểm thử thất bại hơn; ngược lại, macro `assert!` chỉ cho biết nó nhận được giá trị `false` cho biểu thức `==`, mà không in các giá trị dẫn đến giá trị `false`.
 
@@ -229,7 +229,7 @@ Macro `assert_ne!` sẽ đạt nếu hai giá trị chúng ta đưa cho nó khô
 
 Bên dưới bề mặt, các macro `assert_eq!` và `assert_ne!` lần lượt dùng các toán tử `==` và `!=`. Khi các khẳng định thất bại, các macro này in các đối số của chúng bằng định dạng debug, nghĩa là các giá trị được so sánh phải cài đặt các trait `PartialEq` và `Debug`. Tất cả các kiểu nguyên thủy và hầu hết các kiểu của thư viện chuẩn đều cài đặt các trait này. Với các struct và enum bạn tự định nghĩa, bạn sẽ cần cài đặt `PartialEq` để khẳng định sự bằng nhau của các kiểu đó. Bạn cũng sẽ cần cài đặt `Debug` để in các giá trị khi khẳng định thất bại. Vì cả hai trait đều là các trait có thể derive, như đã đề cập trong Listing 5-12 ở Chương 5, việc này thường đơn giản như thêm chú thích `#[derive(PartialEq, Debug)]` vào định nghĩa struct hoặc enum của bạn. Xem Phụ lục C, [“Các Trait có thể derive,”][derivable-traits]<!-- ignore --> để biết thêm chi tiết về các trait này và các trait có thể derive khác.
 
-### Thêm thông báo thất bại tùy chỉnh
+### Thêm thông báo thất bại tùy chỉnh {#adding-custom-failure-messages}
 
 Bạn cũng có thể thêm một thông báo tùy chỉnh để in cùng thông báo thất bại làm đối số tùy chọn cho các macro `assert!`, `assert_eq!` và `assert_ne!`. Mọi đối số được chỉ định sau các đối số bắt buộc được truyền cho macro `format!` (đã thảo luận ở [“Nối bằng `+` hoặc `format!`”][concatenating]<!--
 ignore --> trong Chương 8), nên bạn có thể truyền một chuỗi định dạng chứa các placeholder `{}` và các giá trị để đặt vào những placeholder đó. Thông báo tùy chỉnh hữu ích để ghi lại ý nghĩa của một khẳng định; khi một kiểm thử thất bại, bạn sẽ hiểu rõ hơn vấn đề với mã là gì.
@@ -270,7 +270,7 @@ Giờ khi chạy kiểm thử, chúng ta sẽ nhận một thông báo lỗi nhi
 
 Chúng ta có thể thấy giá trị chúng ta thực sự nhận được trong kết quả kiểm thử, điều sẽ giúp chúng ta gỡ lỗi những gì đã xảy ra thay vì những gì chúng ta mong đợi xảy ra.
 
-### Kiểm tra panic với `should_panic`
+### Kiểm tra panic với `should_panic` {#checking-for-panics-with-should_panic}
 
 Ngoài việc kiểm tra giá trị trả về, điều quan trọng là kiểm tra rằng mã của chúng ta xử lý các điều kiện lỗi như chúng ta mong đợi. Ví dụ, hãy xét kiểu `Guess` mà chúng ta đã tạo ở Chương 9, Listing 9-13. Mã khác dùng `Guess` phụ thuộc vào đảm bảo rằng các instance `Guess` sẽ chỉ chứa các giá trị từ 1 đến 100. Chúng ta có thể viết một kiểm thử đảm bảo rằng việc cố tạo một instance `Guess` với giá trị nằm ngoài khoảng đó sẽ panic.
 
@@ -332,7 +332,7 @@ Lần này khi chạy kiểm thử `should_panic`, nó sẽ thất bại:
 
 Thông báo thất bại cho biết kiểm thử này quả thực đã panic như chúng ta mong đợi, nhưng thông điệp panic không bao gồm chuỗi mong đợi `less than or equal to 100`. Thông điệp panic mà chúng ta thực sự nhận được trong trường hợp này là `Guess value must be greater than or equal to 1, got 200`. Giờ chúng ta có thể bắt đầu tìm xem lỗi nằm ở đâu!
 
-### Dùng `Result<T, E>` trong kiểm thử
+### Dùng `Result<T, E>` trong kiểm thử {#using-result-in-tests}
 
 Tất cả các kiểm thử của chúng ta cho đến giờ đều panic khi thất bại. Chúng ta cũng có thể viết các kiểm thử dùng `Result<T, E>`! Đây là kiểm thử từ Listing 11-1, được viết lại để dùng `Result<T, E>` và trả về `Err` thay vì panic:
 

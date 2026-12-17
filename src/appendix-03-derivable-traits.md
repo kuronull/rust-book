@@ -1,4 +1,4 @@
-## Phụ lục C: Các Trait có thể Derive
+## Phụ lục C: Các Trait có thể Derive {#appendix-c-derivable-traits}
 
 Ở nhiều nơi trong cuốn sách, chúng ta đã thảo luận thuộc tính `derive`, mà bạn có thể áp dụng cho định nghĩa struct hoặc enum. Thuộc tính `derive` sinh mã sẽ cài đặt một trait với cài đặt mặc định riêng của nó trên kiểu bạn đã chú thích bằng cú pháp `derive`.
 
@@ -18,7 +18,7 @@ Một ví dụ về trait không thể derive là `Display`, xử lý việc đ�
 
 Danh sách các trait có thể derive được cung cấp trong phụ lục này không đầy đủ: các thư viện có thể cài đặt `derive` cho trait của riêng chúng, làm cho danh sách các trait bạn có thể dùng `derive` thực sự mở. Cài đặt `derive` liên quan đến việc dùng một macro thủ tục, được đề cập trong mục [“Macro `derive` tùy chỉnh”][custom-derive-macros]<!-- ignore --> ở Chương 20.
 
-### `Debug` cho đầu ra của lập trình viên
+### `Debug` cho đầu ra của lập trình viên {#debug-for-programmer-output}
 
 Trait `Debug` bật định dạng debug trong các chuỗi định dạng, mà bạn chỉ ra bằng cách thêm `:?` trong các chỗ giữ chỗ `{}`.
 
@@ -26,7 +26,7 @@ Trait `Debug` cho phép bạn in các instance của một kiểu cho mục đí
 
 Trait `Debug` là bắt buộc, chẳng hạn, khi dùng macro `assert_eq!`. Macro này in giá trị của các instance được đưa làm đối số nếu khẳng định bằng nhau thất bại để lập trình viên có thể thấy vì sao hai instance không bằng nhau.
 
-### `PartialEq` và `Eq` cho so sánh bằng
+### `PartialEq` và `Eq` cho so sánh bằng {#partialeq-and-eq-for-equality-comparisons}
 
 Trait `PartialEq` cho phép bạn so sánh các instance của một kiểu để kiểm tra sự bằng nhau và bật việc dùng các toán tử `==` và `!=`.
 
@@ -38,7 +38,7 @@ Trait `Eq` không có phương thức. Mục đích của nó là báo hiệu r�
 
 Một ví dụ về khi `Eq` là bắt buộc là cho các khóa trong một `HashMap<K, V>` để `HashMap<K, V>` có thể biết hai khóa có giống nhau không.
 
-### `PartialOrd` và `Ord` cho so sánh thứ tự
+### `PartialOrd` và `Ord` cho so sánh thứ tự {#partialord-and-ord-for-ordering-comparisons}
 
 Trait `PartialOrd` cho phép bạn so sánh các instance của một kiểu cho mục đích sắp xếp. Một kiểu cài đặt `PartialOrd` có thể được dùng với các toán tử `<`, `>`, `<=` và `>=`. Bạn chỉ có thể áp dụng trait `PartialOrd` cho các kiểu cũng cài đặt `PartialEq`.
 
@@ -52,7 +52,7 @@ Trait `Ord` cho phép bạn biết rằng với hai giá trị bất kỳ của 
 
 Một ví dụ về khi `Ord` là bắt buộc là khi lưu các giá trị trong một `BTreeSet<T>`, một cấu trúc dữ liệu lưu dữ liệu dựa trên thứ tự sắp xếp của các giá trị.
 
-### `Clone` và `Copy` để nhân đôi giá trị
+### `Clone` và `Copy` để nhân đôi giá trị {#clone-and-copy-for-duplicating-values}
 
 Trait `Clone` cho phép bạn tạo tường minh một bản sao sâu của một giá trị, và quá trình nhân đôi có thể liên quan đến việc chạy mã tùy ý và sao chép dữ liệu heap. Xem mục [“Biến và dữ liệu tương tác với Clone”][variables-and-data-interacting-with-clone]<!-- ignore --> ở Chương 4 để biết thêm thông tin về `Clone`.
 
@@ -70,13 +70,13 @@ Trait `Copy` hiếm khi bắt buộc; các kiểu cài đặt `Copy` có sẵn c
 
 Mọi thứ khả thi với `Copy` bạn cũng có thể đạt được với `Clone`, nhưng mã có thể chậm hơn hoặc phải dùng `clone` ở một số nơi.
 
-### `Hash` để ánh xạ một giá trị sang giá trị có kích thước cố định
+### `Hash` để ánh xạ một giá trị sang giá trị có kích thước cố định {#hash-for-mapping-a-value-to-a-value-of-fixed-size}
 
 Trait `Hash` cho phép bạn lấy một instance của một kiểu có kích thước tùy ý và ánh xạ instance đó sang một giá trị có kích thước cố định bằng một hàm băm. Derive `Hash` cài đặt phương thức `hash`. Cài đặt derive của phương thức `hash` kết hợp kết quả của việc gọi `hash` trên từng phần của kiểu, nghĩa là tất cả các trường hoặc giá trị cũng phải cài đặt `Hash` để derive `Hash`.
 
 Một ví dụ về khi `Hash` là bắt buộc là khi lưu các khóa trong một `HashMap<K, V>` để lưu dữ liệu hiệu quả.
 
-### `Default` cho giá trị mặc định
+### `Default` cho giá trị mặc định {#default-for-default-values}
 
 Trait `Default` cho phép bạn tạo một giá trị mặc định cho một kiểu. Derive `Default` cài đặt hàm `default`. Cài đặt derive của hàm `default` gọi hàm `default` trên từng phần của kiểu, nghĩa là tất cả các trường hoặc giá trị trong kiểu cũng phải cài đặt `Default` để derive `Default`.
 

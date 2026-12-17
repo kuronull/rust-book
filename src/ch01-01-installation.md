@@ -1,4 +1,4 @@
-## Cài đặt
+## Cài đặt {#installation}
 
 Bước đầu tiên là cài đặt Rust. Chúng ta sẽ tải Rust thông qua `rustup`, một công
 cụ dòng lệnh để quản lý các phiên bản Rust và các công cụ liên quan. Bạn sẽ cần
@@ -24,7 +24,7 @@ dung của cuốn sách.
 > thị kết quả đầu ra của lệnh trước đó. Ngoài ra, các ví dụ dành riêng cho
 > PowerShell sẽ dùng `>` thay vì `$`.
 
-### Cài đặt `rustup` trên Linux hoặc macOS
+### Cài đặt `rustup` trên Linux hoặc macOS {#installing-rustup-on-linux-or-macos}
 
 Nếu bạn dùng Linux hoặc macOS, hãy mở terminal và nhập lệnh sau:
 
@@ -56,7 +56,7 @@ Người dùng Linux nhìn chung nên cài GCC hoặc Clang, tùy theo tài li�
 phân phối của họ. Ví dụ, nếu bạn dùng Ubuntu, bạn có thể cài package
 `build-essential`.
 
-### Cài đặt `rustup` trên Windows
+### Cài đặt `rustup` trên Windows {#installing-rustup-on-windows}
 
 Trên Windows, hãy truy cập [https://www.rust-lang.org/tools/install][install]<!-- ignore
 --> và làm theo hướng dẫn cài đặt Rust. Ở một bước nào đó trong quá trình cài
@@ -70,7 +70,7 @@ Phần còn lại của cuốn sách dùng các lệnh chạy được trên c�
 PowerShell. Nếu có điểm khác biệt cụ thể, chúng tôi sẽ giải thích nên dùng cái
 nào.
 
-### Khắc phục sự cố
+### Khắc phục sự cố {#troubleshooting}
 
 Để kiểm tra xem bạn đã cài Rust đúng cách chưa, hãy mở một shell và nhập dòng
 sau:
@@ -111,7 +111,7 @@ Nếu mọi thứ đều đúng mà Rust vẫn không hoạt động, có nhiề
 giúp đỡ. Hãy tìm hiểu cách liên lạc với các Rustacean khác (một biệt danh ngộ
 nghĩnh mà chúng tôi dùng để gọi chính mình) trên [trang cộng đồng][community].
 
-### Cập nhật và gỡ cài đặt
+### Cập nhật và gỡ cài đặt {#updating-and-uninstalling}
 
 Khi Rust đã được cài qua `rustup`, việc cập nhật lên phiên bản mới phát hành rất
 dễ dàng. Từ shell của bạn, hãy chạy script cập nhật sau:
@@ -129,7 +129,7 @@ $ rustup self uninstall
 <!-- Old headings. Do not remove or links may break. -->
 <a id="local-documentation"></a>
 
-### Đọc tài liệu cục bộ
+### Đọc tài liệu cục bộ {#reading-the-local-documentation}
 
 Bản cài đặt Rust cũng bao gồm một bản sao tài liệu cục bộ để bạn có thể đọc
 ngoại tuyến. Chạy `rustup doc` để mở tài liệu cục bộ trong trình duyệt.
@@ -141,7 +141,7 @@ nó làm gì hay dùng thế nào, hãy dùng tài liệu giao diện lập trì
 <!-- Old headings. Do not remove or links may break. -->
 <a id="text-editors-and-integrated-development-environments"></a>
 
-### Dùng trình soạn thảo văn bản và IDE
+### Dùng trình soạn thảo văn bản và IDE {#using-text-editors-and-ides}
 
 Cuốn sách này không giả định bạn dùng công cụ nào để viết mã Rust. Gần như bất
 kỳ trình soạn thảo văn bản nào cũng làm được việc! Tuy nhiên, nhiều trình soạn
@@ -149,7 +149,7 @@ thảo văn bản và môi trường phát triển tích hợp (IDE) có hỗ tr
 luôn có thể tìm thấy danh sách khá cập nhật của nhiều trình soạn thảo và IDE
 trên [trang công cụ][tools] của website Rust.
 
-### Làm việc ngoại tuyến với cuốn sách này
+### Làm việc ngoại tuyến với cuốn sách này {#working-offline-with-this-book}
 
 Trong một số ví dụ, chúng ta sẽ dùng các package Rust ngoài thư viện chuẩn. Để
 làm theo các ví dụ đó, bạn cần có kết nối internet hoặc đã tải trước các

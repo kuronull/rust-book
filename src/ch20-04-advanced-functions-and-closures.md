@@ -1,8 +1,8 @@
-## Hàm và Closure nâng cao
+## Hàm và Closure nâng cao {#advanced-functions-and-closures}
 
 Mục này khám phá một số tính năng nâng cao liên quan đến hàm và closure, bao gồm con trỏ hàm và trả về closure.
 
-### Con trỏ hàm
+### Con trỏ hàm {#function-pointers}
 
 Chúng ta đã nói về cách truyền closure cho hàm; bạn cũng có thể truyền các hàm thông thường cho hàm! Kỹ thuật này hữu ích khi bạn muốn truyền một hàm bạn đã định nghĩa thay vì định nghĩa một closure mới. Hàm được ép thành kiểu `fn` (với chữ _f_ thường), không nên nhầm với trait closure `Fn`. Kiểu `fn` được gọi là _con trỏ hàm (function pointer)_. Truyền hàm bằng con trỏ hàm sẽ cho phép bạn dùng hàm làm đối số cho các hàm khác.
 
@@ -60,7 +60,7 @@ Hãy nhớ từ mục [“Giá trị enum”][enum-values]<!-- ignore --> ở Ch
 
 Ở đây, chúng ta tạo các instance `Status::Value` dùng từng giá trị `u32` trong khoảng mà `map` được gọi trên đó bằng cách dùng hàm khởi tạo của `Status::Value`. Một số người thích phong cách này và một số người thích dùng closure. Chúng biên dịch thành cùng một mã, nên hãy dùng phong cách nào rõ ràng hơn với bạn.
 
-### Trả về Closure
+### Trả về Closure {#returning-closures}
 
 Closure được biểu diễn bằng trait, nghĩa là bạn không thể trả về closure trực tiếp. Trong hầu hết trường hợp bạn có thể muốn trả về một trait, bạn có thể thay vào đó dùng kiểu cụ thể cài đặt trait làm giá trị trả về của hàm. Tuy nhiên, bạn thường không thể làm vậy với closure vì chúng không có một kiểu cụ thể có thể trả về; bạn không được phép dùng con trỏ hàm `fn` làm kiểu trả về nếu closure nắm bắt bất kỳ giá trị nào từ phạm vi của nó, chẳng hạn.
 

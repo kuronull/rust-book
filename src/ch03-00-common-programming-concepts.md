@@ -1,4 +1,4 @@
-# Các khái niệm lập trình phổ biến
+# Các khái niệm lập trình phổ biến {#common-programming-concepts}
 
 Chương này đề cập các khái niệm xuất hiện trong hầu hết mọi ngôn ngữ lập trình
 và cách chúng hoạt động trong Rust. Nhiều ngôn ngữ lập trình có rất nhiều điểm

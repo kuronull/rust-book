@@ -2,7 +2,7 @@
 
 <a id="using-message-passing-to-transfer-data-between-threads"></a>
 
-## Truyền dữ liệu giữa các Thread bằng truyền thông điệp
+## Truyền dữ liệu giữa các Thread bằng truyền thông điệp {#transfer-data-between-threads-with-message-passing}
 
 Một cách tiếp cận ngày càng phổ biến để đảm bảo đồng thời an toàn là truyền thông điệp (message passing), nơi các thread hoặc actor giao tiếp bằng cách gửi cho nhau các thông điệp chứa dữ liệu. Đây là ý tưởng trong một khẩu hiệu từ [tài liệu ngôn ngữ Go](https://golang.org/doc/effective_go.html#concurrency): “Đừng giao tiếp bằng cách chia sẻ bộ nhớ; thay vào đó, hãy chia sẻ bộ nhớ bằng cách giao tiếp.”
 
@@ -74,7 +74,7 @@ Hoàn hảo!
 
 <a id="channels-and-ownership-transference"></a>
 
-### Chuyển Ownership qua Channel
+### Chuyển Ownership qua Channel {#transferring-ownership-through-channels}
 
 Các quy tắc ownership đóng vai trò thiết yếu trong việc gửi thông điệp vì chúng giúp bạn viết mã đồng thời an toàn. Ngăn chặn lỗi trong lập trình đồng thời là ưu điểm của việc nghĩ về ownership xuyên suốt các chương trình Rust của bạn. Hãy làm một thí nghiệm để cho thấy channel và ownership phối hợp ngăn chặn vấn đề như thế nào: chúng ta sẽ cố dùng một giá trị `val` trong thread được tạo ra _sau khi_ chúng ta đã gửi nó xuống channel. Hãy thử biên dịch mã trong Listing 16-9 để xem vì sao mã này không được phép.
 
@@ -98,7 +98,7 @@ Sai lầm về đồng thời của chúng ta đã gây ra một lỗi lúc biê
 
 <a id="sending-multiple-values-and-seeing-the-receiver-waiting"></a>
 
-### Gửi nhiều giá trị
+### Gửi nhiều giá trị {#sending-multiple-values}
 
 Mã trong Listing 16-8 biên dịch và chạy, nhưng nó không cho chúng ta thấy rõ ràng rằng hai thread riêng biệt đang nói chuyện với nhau qua channel.
 
@@ -135,7 +135,7 @@ Vì chúng ta không có bất kỳ mã nào tạm dừng hoặc làm trễ tron
 
 <a id="creating-multiple-producers-by-cloning-the-transmitter"></a>
 
-### Tạo nhiều bên sản xuất
+### Tạo nhiều bên sản xuất {#creating-multiple-producers}
 
 Trước đó chúng ta đã đề cập `mpsc` là từ viết tắt của _multiple producer, single consumer_. Hãy dùng `mpsc` và mở rộng mã trong Listing 16-10 để tạo nhiều thread cùng gửi giá trị đến cùng một bộ nhận. Chúng ta có thể làm vậy bằng cách clone bộ phát, như trong Listing 16-11.
 

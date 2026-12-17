@@ -1,4 +1,4 @@
-## Xử lý một chuỗi phần tử với Iterator
+## Xử lý một chuỗi phần tử với Iterator {#processing-a-series-of-items-with-iterators}
 
 Mẫu iterator cho phép bạn thực hiện một tác vụ nào đó trên một dãy phần tử lần lượt. Iterator chịu trách nhiệm về logic lặp qua từng phần tử và xác định khi nào dãy kết thúc. Khi bạn dùng iterator, bạn không phải tự cài đặt lại logic đó.
 
@@ -28,7 +28,7 @@ Trong các ngôn ngữ không có iterator do thư viện chuẩn cung cấp, b�
 
 Iterator xử lý tất cả logic đó cho bạn, giảm mã lặp lại mà bạn có thể làm sai. Iterator cho bạn nhiều linh hoạt hơn để dùng cùng logic với nhiều loại dãy khác nhau, không chỉ các cấu trúc dữ liệu mà bạn có thể đánh chỉ mục vào, như vector. Hãy xem iterator làm điều đó thế nào.
 
-### Trait `Iterator` và phương thức `next`
+### Trait `Iterator` và phương thức `next` {#the-iterator-trait-and-the-next-method}
 
 Mọi iterator đều cài đặt một trait tên `Iterator` được định nghĩa trong thư viện chuẩn. Định nghĩa của trait trông như sau:
 
@@ -60,7 +60,7 @@ Lưu ý rằng chúng ta cần làm `v1_iter` khả biến: gọi phương thứ
 
 Cũng lưu ý rằng các giá trị chúng ta nhận từ các lời gọi `next` là các tham chiếu bất biến đến các giá trị trong vector. Phương thức `iter` tạo ra một iterator trên các tham chiếu bất biến. Nếu chúng ta muốn tạo một iterator nhận ownership của `v1` và trả về các giá trị có ownership, chúng ta có thể gọi `into_iter` thay vì `iter`. Tương tự, nếu chúng ta muốn lặp qua các tham chiếu khả biến, chúng ta có thể gọi `iter_mut` thay vì `iter`.
 
-### Các phương thức tiêu thụ Iterator
+### Các phương thức tiêu thụ Iterator {#methods-that-consume-the-iterator}
 
 Trait `Iterator` có một số phương thức khác nhau với các cài đặt mặc định do thư viện chuẩn cung cấp; bạn có thể tìm hiểu về các phương thức này bằng cách xem tài liệu API thư viện chuẩn cho trait `Iterator`. Một số phương thức này gọi phương thức `next` trong định nghĩa của chúng, đó là lý do bạn bắt buộc phải cài đặt phương thức `next` khi cài đặt trait `Iterator`.
 
@@ -76,7 +76,7 @@ Các phương thức gọi `next` được gọi là _consuming adapter_ (bộ �
 
 Chúng ta không được phép dùng `v1_iter` sau lời gọi `sum`, vì `sum` nhận ownership của iterator mà chúng ta gọi nó trên đó.
 
-### Các phương thức tạo ra Iterator khác
+### Các phương thức tạo ra Iterator khác {#methods-that-produce-other-iterators}
 
 _Iterator adapter_ (bộ điều hợp iterator) là các phương thức được định nghĩa trên trait `Iterator` không tiêu thụ iterator. Thay vào đó, chúng tạo ra các iterator khác bằng cách thay đổi một số khía cạnh của iterator gốc.
 
@@ -118,7 +118,7 @@ Bạn có thể nối chuỗi nhiều lời gọi iterator adapter để thực 
 
 <a id="using-closures-that-capture-their-environment"></a>
 
-### Closure nắm bắt môi trường của chúng
+### Closure nắm bắt môi trường của chúng {#closures-that-capture-their-environment}
 
 Nhiều iterator adapter nhận closure làm đối số, và thường các closure chúng ta chỉ định làm đối số cho iterator adapter sẽ là các closure nắm bắt môi trường của chúng.
 

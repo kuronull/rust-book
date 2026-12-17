@@ -2,13 +2,13 @@
 
 <a id="writing-error-messages-to-standard-error-instead-of-standard-output"></a>
 
-## Chuyển hướng lỗi sang Standard Error
+## Chuyển hướng lỗi sang Standard Error {#redirecting-errors-to-standard-error}
 
 Hiện giờ, chúng ta đang ghi tất cả đầu ra ra terminal bằng macro `println!`. Trong hầu hết các terminal, có hai loại đầu ra: _standard output_ (`stdout`) cho thông tin chung và _standard error_ (`stderr`) cho thông báo lỗi. Sự phân biệt này cho phép người dùng chọn chuyển hướng đầu ra thành công của một chương trình vào một file nhưng vẫn in thông báo lỗi ra màn hình.
 
 Macro `println!` chỉ có khả năng in ra standard output, nên chúng ta phải dùng thứ khác để in ra standard error.
 
-### Kiểm tra nơi lỗi được ghi
+### Kiểm tra nơi lỗi được ghi {#checking-where-errors-are-written}
 
 Trước tiên, hãy quan sát cách nội dung được `minigrep` in hiện đang được ghi ra standard output, bao gồm mọi thông báo lỗi mà chúng ta muốn ghi ra standard error thay thế. Chúng ta sẽ làm điều đó bằng cách chuyển hướng luồng standard output vào một file trong khi cố ý gây ra lỗi. Chúng ta sẽ không chuyển hướng luồng standard error, nên mọi nội dung được gửi đến standard error sẽ tiếp tục hiển thị trên màn hình.
 
@@ -28,7 +28,7 @@ Problem parsing arguments: not enough arguments
 
 Đúng vậy, thông báo lỗi của chúng ta đang được in ra standard output. Sẽ hữu ích hơn nhiều khi các thông báo lỗi như thế này được in ra standard error để chỉ dữ liệu từ một lần chạy thành công nằm trong file. Chúng ta sẽ thay đổi điều đó.
 
-### In lỗi ra Standard Error
+### In lỗi ra Standard Error {#printing-errors-to-standard-error}
 
 Chúng ta sẽ dùng mã trong Listing 12-24 để thay đổi cách thông báo lỗi được in. Nhờ việc tái cấu trúc chúng ta đã làm trước đó trong chương này, tất cả mã in thông báo lỗi nằm trong một hàm, `main`. Thư viện chuẩn cung cấp macro `eprintln!` in ra luồng standard error, nên hãy đổi hai chỗ chúng ta đang gọi `println!` để in lỗi sang dùng `eprintln!` thay thế.
 
@@ -66,7 +66,7 @@ How dreary to be somebody!
 
 Điều này cho thấy giờ chúng ta đang dùng standard output cho đầu ra thành công và standard error cho đầu ra lỗi một cách phù hợp.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Chương này đã ôn lại một số khái niệm chính bạn đã học cho đến giờ và đề cập cách thực hiện các thao tác I/O phổ biến trong Rust. Bằng cách dùng đối số dòng lệnh, file, biến môi trường và macro `eprintln!` để in lỗi, giờ bạn đã sẵn sàng viết các ứng dụng dòng lệnh. Kết hợp với các khái niệm trong các chương trước, mã của bạn sẽ được tổ chức tốt, lưu dữ liệu hiệu quả trong các cấu trúc dữ liệu phù hợp, xử lý lỗi gọn gàng, và được kiểm thử tốt.
 

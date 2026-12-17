@@ -1,4 +1,4 @@
-## Định nghĩa một enum
+## Định nghĩa một enum {#defining-an-enum}
 
 Nếu struct cho bạn cách nhóm các trường và dữ liệu liên quan lại với nhau, như một `Rectangle` với `width` và `height` của nó, thì enum cho bạn cách nói rằng một giá trị là một
 trong một tập các giá trị khả dĩ. Ví dụ, chúng ta có thể muốn nói rằng `Rectangle` là một trong một tập các hình khả dĩ bao gồm cả `Circle` và `Triangle`. Để làm vậy, Rust cho
@@ -21,7 +21,7 @@ của enum:
 
 `IpAddrKind` giờ là một kiểu dữ liệu tùy chỉnh mà chúng ta có thể dùng ở nơi khác trong mã.
 
-### Giá trị enum
+### Giá trị enum {#enum-values}
 
 Chúng ta có thể tạo các instance của từng variant trong hai variant của `IpAddrKind` như sau:
 
@@ -145,7 +145,7 @@ Hãy xem một enum khác trong thư viện chuẩn rất phổ biến và hữu
 
 <a id="the-option-enum-and-its-advantages-over-null-values"></a>
 
-### Enum `Option`
+### Enum `Option` {#the-option-enum}
 
 Mục này khám phá một nghiên cứu điển hình về `Option`, là một enum khác được thư viện chuẩn định nghĩa. Kiểu `Option` mã hóa kịch bản rất phổ biến trong đó một giá trị có thể là một thứ gì
 đó, hoặc có thể không có gì.

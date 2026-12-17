@@ -1,4 +1,4 @@
-## Dùng Thread để chạy mã đồng thời
+## Dùng Thread để chạy mã đồng thời {#using-threads-to-run-code-simultaneously}
 
 Trong hầu hết các hệ điều hành hiện nay, mã của một chương trình được thực thi chạy trong một _tiến trình (process)_, và hệ điều hành sẽ quản lý nhiều tiến trình cùng lúc. Trong một chương trình, bạn cũng có thể có các phần độc lập chạy đồng thời. Các tính năng chạy các phần độc lập này được gọi là _thread_. Ví dụ, một web server có thể có nhiều thread để nó có thể phản hồi nhiều hơn một yêu cầu cùng lúc.
 
@@ -12,7 +12,7 @@ Rust cố gắng giảm nhẹ các tác động tiêu cực của việc dùng t
 
 Các ngôn ngữ lập trình cài đặt thread theo một vài cách khác nhau, và nhiều hệ điều hành cung cấp một API mà ngôn ngữ lập trình có thể gọi để tạo thread mới. Thư viện chuẩn của Rust dùng mô hình cài đặt thread _1:1_, theo đó một chương trình dùng một thread hệ điều hành cho mỗi thread ngôn ngữ. Có các crate cài đặt các mô hình threading khác đưa ra các đánh đổi khác với mô hình 1:1. (Hệ thống async của Rust, mà chúng ta sẽ thấy ở chương tiếp theo, cũng cung cấp một cách tiếp cận khác cho đồng thời.)
 
-### Tạo một Thread mới với `spawn`
+### Tạo một Thread mới với `spawn` {#creating-a-new-thread-with-spawn}
 
 Để tạo một thread mới, chúng ta gọi hàm `thread::spawn` và truyền cho nó một closure (chúng ta đã nói về closure ở Chương 13) chứa mã chúng ta muốn chạy trong thread mới. Ví dụ trong Listing 16-1 in một số văn bản từ thread chính và văn bản khác từ một thread mới.
 
@@ -50,7 +50,7 @@ Nếu bạn chạy mã này và chỉ thấy kết quả từ thread chính, ho�
 
 <a id="waiting-for-all-threads-to-finish-using-join-handles"></a>
 
-### Chờ tất cả Thread kết thúc
+### Chờ tất cả Thread kết thúc {#waiting-for-all-threads-to-finish}
 
 Mã trong Listing 16-1 không chỉ dừng thread được tạo ra sớm hầu hết thời gian do thread chính kết thúc, mà vì không có đảm bảo về thứ tự các thread chạy, chúng ta cũng không thể đảm bảo thread được tạo ra sẽ được chạy hay không!
 
@@ -122,7 +122,7 @@ hi number 4 from the main thread!
 
 Những chi tiết nhỏ, chẳng hạn nơi `join` được gọi, có thể ảnh hưởng đến việc các thread của bạn có chạy cùng lúc hay không.
 
-### Dùng closure `move` với Thread
+### Dùng closure `move` với Thread {#using-move-closures-with-threads}
 
 Chúng ta sẽ thường dùng từ khóa `move` với các closure được truyền cho `thread::spawn` vì closure khi đó sẽ nhận ownership của các giá trị nó dùng từ môi trường, do đó chuyển ownership của các giá trị đó từ một thread sang thread khác. Trong [“Nắm bắt tham chiếu hoặc chuyển Ownership”][capture]<!-- ignore --> ở Chương 13, chúng ta đã thảo luận `move` trong ngữ cảnh của closure. Giờ chúng ta sẽ tập trung hơn vào sự tương tác giữa `move` và `thread::spawn`.
 

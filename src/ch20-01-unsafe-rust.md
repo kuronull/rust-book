@@ -1,4 +1,4 @@
-## Unsafe Rust
+## Unsafe Rust {#unsafe-rust}
 
 Tất cả mã chúng ta đã thảo luận cho đến giờ đều có các đảm bảo an toàn bộ nhớ của Rust được thực thi tại thời điểm biên dịch. Tuy nhiên, Rust có một ngôn ngữ thứ hai ẩn bên trong nó không thực thi các đảm bảo an toàn bộ nhớ này: nó được gọi là _unsafe Rust_ và hoạt động giống Rust thông thường nhưng cho chúng ta thêm siêu năng lực.
 
@@ -10,7 +10,7 @@ Một lý do khác Rust có một bản thể unsafe là phần cứng máy tín
 
 <a id="unsafe-superpowers"></a>
 
-### Thực hiện các siêu năng lực Unsafe
+### Thực hiện các siêu năng lực Unsafe {#performing-unsafe-superpowers}
 
 Để chuyển sang unsafe Rust, hãy dùng từ khóa `unsafe` rồi bắt đầu một khối mới chứa mã unsafe. Bạn có thể thực hiện năm hành động trong unsafe Rust mà bạn không thể trong Rust an toàn, mà chúng ta gọi là _siêu năng lực unsafe_. Những siêu năng lực đó bao gồm khả năng:
 
@@ -30,7 +30,7 @@ Con người có thể mắc sai lầm và lỗi sẽ xảy ra, nhưng bằng c�
 
 Hãy xem lần lượt từng siêu năng lực unsafe trong năm siêu năng lực. Chúng ta cũng sẽ xem một số abstraction cung cấp giao diện an toàn cho mã unsafe.
 
-### Giải tham chiếu một con trỏ thô
+### Giải tham chiếu một con trỏ thô {#dereferencing-a-raw-pointer}
 
 Ở Chương 4, trong mục [“Tham chiếu treo”][dangling-references]<!-- ignore -->, chúng ta đã đề cập rằng trình biên dịch đảm bảo tham chiếu luôn hợp lệ. Unsafe Rust có hai kiểu mới gọi là _con trỏ thô (raw pointer)_ tương tự tham chiếu. Như với tham chiếu, con trỏ thô có thể bất biến hoặc khả biến và lần lượt được viết là `*const T` và `*mut T`. Dấu hoa thị không phải là toán tử giải tham chiếu; nó là một phần của tên kiểu. Trong ngữ cảnh con trỏ thô, _bất biến_ nghĩa là con trỏ không thể được gán trực tiếp sau khi bị giải tham chiếu.
 
@@ -83,7 +83,7 @@ Cũng lưu ý rằng trong Listing 20-1 và 20-3, chúng ta đã tạo các con 
 
 Với tất cả những nguy hiểm này, vì sao bạn lại dùng con trỏ thô? Một trường hợp sử dụng chính là khi giao tiếp với mã C, như bạn sẽ thấy ở mục tiếp theo. Một trường hợp khác là khi xây dựng các abstraction an toàn mà borrow checker không hiểu. Chúng ta sẽ giới thiệu các hàm unsafe rồi xem một ví dụ về một abstraction an toàn dùng mã unsafe.
 
-### Gọi một hàm hoặc phương thức Unsafe
+### Gọi một hàm hoặc phương thức Unsafe {#calling-an-unsafe-function-or-method}
 
 Loại thao tác thứ hai bạn có thể thực hiện trong một khối unsafe là gọi các hàm unsafe. Các hàm và phương thức unsafe trông giống hệt các hàm và phương thức thông thường, nhưng chúng có thêm `unsafe` ở trước phần còn lại của định nghĩa. Từ khóa `unsafe` trong ngữ cảnh này cho biết hàm có các yêu cầu chúng ta cần duy trì khi gọi hàm này, vì Rust không thể đảm bảo chúng ta đã đáp ứng các yêu cầu này. Bằng cách gọi một hàm unsafe trong một khối `unsafe`, chúng ta đang nói rằng chúng ta đã đọc tài liệu của hàm này và chúng ta nhận trách nhiệm duy trì các hợp đồng của hàm.
 
@@ -103,7 +103,7 @@ Với khối `unsafe`, chúng ta đang khẳng định với Rust rằng chúng 
 
 Để thực hiện các thao tác unsafe trong thân của một hàm `unsafe`, bạn vẫn cần dùng một khối `unsafe`, giống như trong một hàm thông thường, và trình biên dịch sẽ cảnh báo bạn nếu bạn quên. Điều này giúp chúng ta giữ các khối `unsafe` nhỏ nhất có thể, vì các thao tác unsafe có thể không cần trên toàn bộ thân hàm.
 
-#### Tạo một Abstraction an toàn trên mã Unsafe
+#### Tạo một Abstraction an toàn trên mã Unsafe {#creating-a-safe-abstraction-over-unsafe-code}
 
 Chỉ vì một hàm chứa mã unsafe không có nghĩa là chúng ta cần đánh dấu toàn bộ hàm là unsafe. Thực tế, bọc mã unsafe trong một hàm an toàn là một abstraction phổ biến. Làm ví dụ, hãy nghiên cứu hàm `split_at_mut` từ thư viện chuẩn, đòi hỏi một số mã unsafe. Chúng ta sẽ khám phá cách chúng ta có thể cài đặt nó. Phương thức an toàn này được định nghĩa trên các slice khả biến: nó nhận một slice và biến nó thành hai bằng cách chia slice tại chỉ số được đưa ra làm đối số. Listing 20-4 cho thấy cách dùng `split_at_mut`.
 
@@ -167,7 +167,7 @@ Ngược lại, việc dùng `slice::from_raw_parts_mut` trong Listing 20-7 nhi�
 
 Chúng ta không sở hữu bộ nhớ tại vị trí tùy ý này, và không có đảm bảo rằng slice mà mã này tạo chứa các giá trị `i32` hợp lệ. Cố dùng `values` như thể nó là một slice hợp lệ dẫn đến hành vi không xác định.
 
-#### Dùng hàm `extern` để gọi mã bên ngoài
+#### Dùng hàm `extern` để gọi mã bên ngoài {#using-extern-functions-to-call-external-code}
 
 Đôi khi mã Rust của bạn có thể cần tương tác với mã được viết bằng một ngôn ngữ khác. Cho việc này, Rust có từ khóa `extern` hỗ trợ việc tạo và dùng một _Foreign Function Interface (FFI)_ (giao diện hàm ngoại lai), là một cách để một ngôn ngữ lập trình định nghĩa các hàm và cho phép một ngôn ngữ lập trình khác (ngoại lai) gọi các hàm đó.
 
@@ -195,7 +195,7 @@ Mọi mục được khai báo trong một khối `unsafe extern` đều ngầm 
 
 Đánh dấu một hàm là `safe` không tự nó làm hàm an toàn! Thay vào đó, nó giống như một lời hứa bạn đưa ra với Rust rằng nó an toàn. Vẫn là trách nhiệm của bạn để đảm bảo lời hứa đó được giữ!
 
-#### Gọi hàm Rust từ các ngôn ngữ khác
+#### Gọi hàm Rust từ các ngôn ngữ khác {#calling-rust-functions-from-other-languages}
 
 Chúng ta cũng có thể dùng `extern` để tạo một giao diện cho phép các ngôn ngữ khác gọi các hàm Rust. Thay vì tạo cả một khối `extern`, chúng ta thêm từ khóa `extern` và chỉ định ABI cần dùng ngay trước từ khóa `fn` cho hàm liên quan. Chúng ta cũng cần thêm chú thích `#[unsafe(no_mangle)]` để bảo trình biên dịch Rust không làm biến dạng (mangle) tên của hàm này. _Mangling_ là khi một trình biên dịch đổi tên chúng ta đặt cho một hàm thành một tên khác chứa nhiều thông tin hơn cho các phần khác của quá trình biên dịch dùng nhưng kém dễ đọc với con người hơn. Mỗi trình biên dịch ngôn ngữ lập trình mangle tên hơi khác nhau, nên để một hàm Rust có thể được gọi tên bởi các ngôn ngữ khác, chúng ta phải vô hiệu hóa việc mangle tên của trình biên dịch Rust. Điều này là unsafe vì có thể có xung đột tên giữa các thư viện nếu không có mangle tích hợp sẵn, nên trách nhiệm của chúng ta là đảm bảo tên chúng ta chọn an toàn để xuất mà không mangle.
 
@@ -210,7 +210,7 @@ pub extern "C" fn call_from_c() {
 
 Cách dùng `extern` này chỉ đòi hỏi `unsafe` trong thuộc tính, không phải trên khối `extern`.
 
-### Truy cập hoặc sửa đổi một biến Static khả biến
+### Truy cập hoặc sửa đổi một biến Static khả biến {#accessing-or-modifying-a-mutable-static-variable}
 
 Trong cuốn sách này, chúng ta chưa nói về biến toàn cục, mà Rust có hỗ trợ nhưng có thể gây vấn đề với các quy tắc ownership của Rust. Nếu hai thread truy cập cùng một biến toàn cục khả biến, nó có thể gây ra data race.
 
@@ -244,7 +244,7 @@ Ngoài ra, trình biên dịch sẽ mặc định từ chối bất kỳ nỗ l�
 
 Với dữ liệu khả biến có thể truy cập toàn cục, khó đảm bảo không có data race, đó là lý do Rust coi các biến static khả biến là unsafe. Khi có thể, nên dùng các kỹ thuật đồng thời và con trỏ thông minh an toàn luồng mà chúng ta đã thảo luận ở Chương 16 để trình biên dịch kiểm tra rằng việc truy cập dữ liệu từ các thread khác nhau được thực hiện an toàn.
 
-### Cài đặt một Trait Unsafe
+### Cài đặt một Trait Unsafe {#implementing-an-unsafe-trait}
 
 Chúng ta có thể dùng `unsafe` để cài đặt một trait unsafe. Một trait là unsafe khi ít nhất một trong các phương thức của nó có một bất biến mà trình biên dịch không thể xác minh. Chúng ta khai báo một trait là `unsafe` bằng cách thêm từ khóa `unsafe` trước `trait` và đánh dấu việc cài đặt trait cũng là `unsafe`, như trong Listing 20-12.
 
@@ -260,11 +260,11 @@ Bằng cách dùng `unsafe impl`, chúng ta đang hứa rằng chúng ta sẽ du
 
 Làm ví dụ, hãy nhớ các marker trait `Send` và `Sync` chúng ta đã thảo luận trong mục [“Đồng thời có thể mở rộng với `Send` và `Sync`”][send-and-sync]<!-- ignore --> ở Chương 16: trình biên dịch cài đặt các trait này tự động nếu các kiểu của chúng ta được tạo hoàn toàn từ các kiểu khác cài đặt `Send` và `Sync`. Nếu chúng ta cài đặt một kiểu chứa một kiểu không cài đặt `Send` hay `Sync`, chẳng hạn con trỏ thô, và chúng ta muốn đánh dấu kiểu đó là `Send` hoặc `Sync`, chúng ta phải dùng `unsafe`. Rust không thể xác minh rằng kiểu của chúng ta duy trì các đảm bảo rằng nó có thể được gửi an toàn qua các thread hoặc được truy cập từ nhiều thread; do đó, chúng ta cần thực hiện các bước kiểm tra đó thủ công và chỉ ra như vậy bằng `unsafe`.
 
-### Truy cập các trường của Union
+### Truy cập các trường của Union {#accessing-fields-of-a-union}
 
 Hành động cuối cùng chỉ hoạt động với `unsafe` là truy cập các trường của một union. Một *union* tương tự một `struct`, nhưng chỉ một trường được khai báo được dùng trong một instance cụ thể tại một thời điểm. Union chủ yếu được dùng để giao tiếp với union trong mã C. Truy cập các trường union là unsafe vì Rust không thể đảm bảo kiểu của dữ liệu hiện đang được lưu trong instance union. Bạn có thể tìm hiểu thêm về union trong [Rust Reference][unions].
 
-### Dùng Miri để kiểm tra mã Unsafe
+### Dùng Miri để kiểm tra mã Unsafe {#using-miri-to-check-unsafe-code}
 
 Khi viết mã unsafe, bạn có thể muốn kiểm tra rằng những gì bạn đã viết thực sự an toàn và đúng. Một trong những cách tốt nhất để làm điều đó là dùng Miri, một công cụ chính thức của Rust để phát hiện hành vi không xác định. Trong khi borrow checker là một công cụ _tĩnh_ hoạt động tại thời điểm biên dịch, Miri là một công cụ _động_ hoạt động lúc chạy. Nó kiểm tra mã của bạn bằng cách chạy chương trình, hoặc bộ kiểm thử của nó, và phát hiện khi bạn vi phạm các quy tắc nó hiểu về cách Rust nên hoạt động.
 
@@ -288,7 +288,7 @@ Bạn có thể tìm hiểu thêm về Miri tại [kho GitHub của nó][miri].
 
 <a id="when-to-use-unsafe-code"></a>
 
-### Dùng mã Unsafe đúng cách
+### Dùng mã Unsafe đúng cách {#using-unsafe-code-correctly}
 
 Dùng `unsafe` để dùng một trong năm siêu năng lực vừa thảo luận không sai hay thậm chí không bị phản đối, nhưng khó làm mã `unsafe` đúng hơn vì trình biên dịch không thể giúp duy trì an toàn bộ nhớ. Khi bạn có lý do để dùng mã `unsafe`, bạn có thể làm vậy, và việc có chú thích `unsafe` tường minh giúp dễ truy tìm nguồn gốc của các vấn đề khi chúng xảy ra. Bất cứ khi nào bạn viết mã unsafe, bạn có thể dùng Miri để giúp bạn tự tin hơn rằng mã bạn đã viết duy trì các quy tắc của Rust.
 

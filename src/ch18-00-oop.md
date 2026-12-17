@@ -1,4 +1,4 @@
-# Tính năng lập trình hướng đối tượng
+# Tính năng lập trình hướng đối tượng {#object-oriented-programming-features}
 
 <!-- Old headings. Do not remove or links may break. -->
 

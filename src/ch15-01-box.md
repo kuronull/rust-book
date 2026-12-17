@@ -1,4 +1,4 @@
-## Dùng `Box<T>` để trỏ đến dữ liệu trên Heap
+## Dùng `Box<T>` để trỏ đến dữ liệu trên Heap {#using-box-to-point-to-data-on-the-heap}
 
 Con trỏ thông minh đơn giản nhất là box, có kiểu được viết là `Box<T>`. _Box_ cho phép bạn lưu dữ liệu trên heap thay vì stack. Thứ còn lại trên stack là con trỏ tới dữ liệu heap. Hãy xem lại Chương 4 để ôn lại sự khác biệt giữa stack và heap.
 
@@ -14,7 +14,7 @@ Chúng ta sẽ minh họa tình huống đầu tiên trong [“Cho phép kiểu 
 
 <a id="using-boxt-to-store-data-on-the-heap"></a>
 
-### Lưu dữ liệu trên Heap
+### Lưu dữ liệu trên Heap {#storing-data-on-the-heap}
 
 Trước khi thảo luận trường hợp sử dụng lưu trữ heap của `Box<T>`, chúng ta sẽ đề cập cú pháp và cách tương tác với các giá trị được lưu trong một `Box<T>`.
 
@@ -32,7 +32,7 @@ Chúng ta định nghĩa biến `b` có giá trị là một `Box` trỏ đến 
 
 Đặt một giá trị đơn lên heap không hữu ích lắm, nên bạn sẽ không dùng box riêng lẻ theo cách này thường xuyên. Có các giá trị như một `i32` đơn trên stack, nơi chúng được lưu theo mặc định, phù hợp hơn trong phần lớn các tình huống. Hãy xem một trường hợp mà box cho phép chúng ta định nghĩa các kiểu mà chúng ta sẽ không được phép định nghĩa nếu không có box.
 
-### Cho phép kiểu đệ quy với Box
+### Cho phép kiểu đệ quy với Box {#enabling-recursive-types-with-boxes}
 
 Một giá trị của _kiểu đệ quy (recursive type)_ có thể có một giá trị khác cùng kiểu là một phần của chính nó. Kiểu đệ quy đặt ra một vấn đề vì Rust cần biết tại thời điểm biên dịch một kiểu chiếm bao nhiêu không gian. Tuy nhiên, việc lồng nhau của các giá trị của kiểu đệ quy về lý thuyết có thể tiếp tục vô hạn, nên Rust không thể biết giá trị cần bao nhiêu không gian. Vì box có kích thước đã biết, chúng ta có thể cho phép kiểu đệ quy bằng cách chèn một box vào định nghĩa kiểu đệ quy.
 
@@ -42,7 +42,7 @@ Là ví dụ về một kiểu đệ quy, hãy khám phá cons list. Đây là m
 
 <a id="more-information-about-the-cons-list"></a>
 
-#### Tìm hiểu Cons List
+#### Tìm hiểu Cons List {#understanding-the-cons-list}
 
 _Cons list_ là một cấu trúc dữ liệu đến từ ngôn ngữ lập trình Lisp và các phương ngữ của nó, được tạo thành từ các cặp lồng nhau, và là phiên bản Lisp của danh sách liên kết (linked list). Tên của nó đến từ hàm `cons` (viết tắt của _construct function_ - hàm xây dựng) trong Lisp xây dựng một cặp mới từ hai đối số của nó. Bằng cách gọi `cons` trên một cặp gồm một giá trị và một cặp khác, chúng ta có thể xây dựng các cons list được tạo từ các cặp đệ quy.
 
@@ -92,7 +92,7 @@ Nếu cố biên dịch mã trong Listing 15-3, chúng ta nhận lỗi trong Lis
 
 Lỗi cho thấy kiểu này “has infinite size” (có kích thước vô hạn). Lý do là chúng ta đã định nghĩa `List` với một variant đệ quy: nó chứa trực tiếp một giá trị khác của chính nó. Kết quả là, Rust không thể xác định cần bao nhiêu không gian để lưu một giá trị `List`. Hãy phân tích vì sao chúng ta nhận lỗi này. Đầu tiên, chúng ta sẽ xem Rust quyết định cần bao nhiêu không gian để lưu một giá trị của kiểu không đệ quy như thế nào.
 
-#### Tính kích thước của kiểu không đệ quy
+#### Tính kích thước của kiểu không đệ quy {#computing-the-size-of-a-non-recursive-type}
 
 Hãy nhớ enum `Message` chúng ta đã định nghĩa trong Listing 6-2 khi thảo luận định nghĩa enum ở Chương 6:
 
@@ -112,7 +112,7 @@ Hãy đối chiếu điều này với những gì xảy ra khi Rust cố xác �
 
 <a id="using-boxt-to-get-a-recursive-type-with-a-known-size"></a>
 
-#### Có được kiểu đệ quy với kích thước đã biết
+#### Có được kiểu đệ quy với kích thước đã biết {#getting-a-recursive-type-with-a-known-size}
 
 Vì Rust không thể xác định cần cấp phát bao nhiêu không gian cho các kiểu được định nghĩa đệ quy, trình biên dịch đưa ra lỗi với gợi ý hữu ích này:
 

@@ -1,4 +1,4 @@
-## Định nghĩa và khởi tạo struct
+## Định nghĩa và khởi tạo struct {#defining-and-instantiating-structs}
 
 Struct tương tự tuple, đã thảo luận ở mục [“Kiểu Tuple”][tuples]<!-- ignore -->, ở chỗ cả hai đều chứa nhiều giá trị
 liên quan. Giống tuple, các phần của một struct có thể có kiểu khác nhau. Không giống tuple, trong struct bạn sẽ đặt tên
@@ -69,7 +69,7 @@ viết tắt tiện lợi!
 
 <a id="using-the-field-init-shorthand-when-variables-and-fields-have-the-same-name"></a>
 
-### Dùng cú pháp viết tắt khởi tạo trường
+### Dùng cú pháp viết tắt khởi tạo trường {#using-the-field-init-shorthand}
 
 Vì tên tham số và tên trường struct giống hệt nhau trong Listing 5-4, chúng ta có thể dùng cú pháp _viết tắt khởi tạo
 trường (field init shorthand)_ để viết lại `build_user` sao cho nó hoạt động y hệt nhưng không có sự lặp lại của `username`
@@ -91,7 +91,7 @@ chúng ta chỉ cần viết `email` thay vì `email: email`.
 
 <a id="creating-instances-from-other-instances-with-struct-update-syntax"></a>
 
-### Tạo instance bằng cú pháp cập nhật struct
+### Tạo instance bằng cú pháp cập nhật struct {#creating-instances-with-struct-update-syntax}
 
 Việc tạo một instance mới của struct bao gồm hầu hết các giá trị từ một instance khác cùng kiểu, nhưng thay đổi một số giá
 trị, thường rất hữu ích. Bạn có thể làm điều này bằng cú pháp cập nhật struct (struct update syntax).
@@ -136,7 +136,7 @@ dụ này, vì giá trị của nó không bị move ra khỏi `user1`.
 
 <a id="using-tuple-structs-without-named-fields-to-create-different-types"></a>
 
-### Tạo các kiểu khác nhau bằng tuple struct
+### Tạo các kiểu khác nhau bằng tuple struct {#creating-different-types-with-tuple-structs}
 
 Rust cũng hỗ trợ các struct trông giống tuple, gọi là _tuple struct_. Tuple struct có thêm ý nghĩa do tên struct cung cấp nhưng
 không có tên gắn với các trường của chúng; thay vào đó, chúng chỉ có kiểu của các trường. Tuple struct hữu ích khi bạn muốn đặt
@@ -165,7 +165,7 @@ origin;` để destructure các giá trị trong điểm `origin` thành các bi
 
 <a id="unit-like-structs-without-any-fields"></a>
 
-### Định nghĩa Unit-Like Struct
+### Định nghĩa Unit-Like Struct {#defining-unit-like-structs}
 
 Bạn cũng có thể định nghĩa các struct không có trường nào! Chúng được gọi là _unit-like struct_ vì chúng hoạt động tương tự `()`, kiểu
 unit mà chúng ta đã đề cập ở mục [“Kiểu Tuple”][tuples]<!-- ignore -->. Unit-like struct có thể hữu ích khi bạn cần cài đặt một

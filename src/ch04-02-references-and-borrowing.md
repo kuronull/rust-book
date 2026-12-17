@@ -1,4 +1,4 @@
-## Tham chiếu và việc mượn (Borrowing)
+## Tham chiếu và việc mượn (Borrowing) {#references-and-borrowing}
 
 Vấn đề với đoạn mã tuple trong Listing 4-5 là chúng ta phải trả `String` về cho hàm gọi
 để vẫn có thể dùng `String` sau lời gọi `calculate_length`, vì `String` đã bị move vào
@@ -81,7 +81,7 @@ Listing 4-6. Tiết lộ trước: nó không chạy được!
 Giống như biến mặc định là bất biến, tham chiếu cũng vậy. Chúng ta không được phép sửa đổi
 thứ mà chúng ta có tham chiếu tới.
 
-### Tham chiếu khả biến
+### Tham chiếu khả biến {#mutable-references}
 
 Chúng ta có thể sửa mã từ Listing 4-6 để cho phép sửa đổi một giá trị được mượn chỉ với vài
 chỉnh sửa nhỏ, dùng một _tham chiếu khả biến (mutable reference)_ thay thế:
@@ -180,7 +180,7 @@ Dù các lỗi về borrowing đôi khi có thể gây bực bội, hãy nhớ r
 một lỗi tiềm ẩn sớm (lúc biên dịch thay vì lúc chạy) và cho bạn thấy chính xác vấn đề nằm ở đâu.
 Nhờ vậy, bạn không phải truy tìm lý do vì sao dữ liệu của mình không như bạn nghĩ.
 
-### Tham chiếu treo (Dangling Reference)
+### Tham chiếu treo (Dangling Reference) {#dangling-references}
 
 Trong các ngôn ngữ có con trỏ, rất dễ vô tình tạo ra một _con trỏ treo (dangling pointer)_—một
 con trỏ tham chiếu đến một vị trí trong bộ nhớ có thể đã được giao cho người khác—bằng cách giải
@@ -236,7 +236,7 @@ Giải pháp ở đây là trả về trực tiếp `String`:
 
 Cách này chạy không có vấn đề gì. Ownership được move ra ngoài, và không có gì bị giải phóng.
 
-### Các quy tắc của tham chiếu
+### Các quy tắc của tham chiếu {#the-rules-of-references}
 
 Hãy tóm tắt những gì chúng ta đã thảo luận về tham chiếu:
 

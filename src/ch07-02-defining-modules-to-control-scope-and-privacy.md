@@ -2,12 +2,12 @@
 
 <a id="defining-modules-to-control-scope-and-privacy"></a>
 
-## Kiểm soát phạm vi và tính riêng tư bằng Module
+## Kiểm soát phạm vi và tính riêng tư bằng Module {#control-scope-and-privacy-with-modules}
 
 Trong mục này, chúng ta sẽ nói về module và các phần khác của hệ thống module, cụ thể là _đường dẫn (path)_, cho phép bạn đặt tên các mục; từ khóa `use` đưa một đường dẫn vào phạm vi; và từ khóa `pub` để làm cho các
 mục trở nên public. Chúng ta cũng sẽ thảo luận từ khóa `as`, package bên ngoài và toán tử glob.
 
-### Bảng tóm tắt về Module
+### Bảng tóm tắt về Module {#modules-cheat-sheet}
 
 Trước khi đi vào chi tiết của module và đường dẫn, ở đây chúng tôi cung cấp một tham chiếu nhanh về cách module, đường dẫn, từ khóa `use` và từ khóa `pub` hoạt động trong trình biên dịch, và cách hầu hết lập trình
 viên tổ chức mã của họ. Chúng ta sẽ đi qua các ví dụ cho từng quy tắc này xuyên suốt chương, nhưng đây là nơi tuyệt vời để tham chiếu như một lời nhắc về cách module hoạt động.
@@ -70,7 +70,7 @@ Dòng `pub mod garden;` bảo trình biên dịch bao gồm mã mà nó tìm th�
 
 Bây giờ hãy đi vào chi tiết của các quy tắc này và minh họa chúng trong thực tế!
 
-### Nhóm mã liên quan trong Module
+### Nhóm mã liên quan trong Module {#grouping-related-code-in-modules}
 
 _Module_ cho phép chúng ta tổ chức mã trong một crate để dễ đọc và dễ tái sử dụng. Module cũng cho phép chúng ta kiểm soát _tính riêng tư (privacy)_ của các mục vì mã trong một module mặc định là private. Các mục
 private là chi tiết cài đặt nội bộ không có sẵn để dùng bên ngoài. Chúng ta có thể chọn làm module và các mục bên trong chúng trở nên public, điều này phơi bày chúng để cho phép mã bên ngoài dùng và phụ thuộc vào

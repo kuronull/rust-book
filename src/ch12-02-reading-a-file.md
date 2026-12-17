@@ -1,4 +1,4 @@
-## Đọc một file
+## Đọc một file {#reading-a-file}
 
 Bây giờ chúng ta sẽ thêm chức năng đọc file được chỉ định trong đối số `file_path`. Trước tiên, chúng ta cần một file mẫu để kiểm thử: chúng ta sẽ dùng một file có một lượng nhỏ văn bản trên nhiều dòng với một số từ lặp lại. Listing 12-3 có một bài thơ của Emily Dickinson sẽ rất phù hợp! Hãy tạo một file tên _poem.txt_ ở cấp gốc của dự án, và nhập bài thơ “I’m Nobody! Who are you?”
 

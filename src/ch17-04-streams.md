@@ -2,7 +2,7 @@
 
 <a id="streams"></a>
 
-## Stream: Các Future theo chuỗi
+## Stream: Các Future theo chuỗi {#streams-futures-in-sequence}
 
 Hãy nhớ cách chúng ta đã dùng bộ nhận của channel async trước đó trong chương này ở mục [“Truyền thông điệp”][17-02-messages]<!-- ignore -->. Phương thức async `recv` tạo ra một chuỗi các phần tử theo thời gian. Đây là một thể hiện của một mẫu tổng quát hơn nhiều được gọi là _stream_. Nhiều khái niệm được biểu diễn một cách tự nhiên dưới dạng stream: các phần tử trở nên có sẵn trong một hàng đợi, các khối dữ liệu được kéo dần từ hệ thống file khi toàn bộ tập dữ liệu quá lớn so với bộ nhớ của máy tính, hoặc dữ liệu đến qua mạng theo thời gian. Vì stream là future, chúng ta có thể dùng chúng với bất kỳ loại future nào khác và kết hợp chúng theo những cách thú vị. Ví dụ, chúng ta có thể gom các sự kiện thành lô để tránh kích hoạt quá nhiều lời gọi mạng, đặt timeout trên các chuỗi thao tác chạy lâu, hoặc điều tiết các sự kiện giao diện người dùng để tránh làm việc không cần thiết.
 

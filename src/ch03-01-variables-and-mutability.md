@@ -1,4 +1,4 @@
-## Biến và tính khả biến
+## Biến và tính khả biến {#variables-and-mutability}
 
 Như đã đề cập trong mục [“Lưu giá trị bằng
 biến”][storing-values-with-variables]<!-- ignore -->, theo mặc định, biến là bất
@@ -74,7 +74,7 @@ cùng, việc quyết định có dùng tính khả biến hay không là tùy b
 <!-- Old headings. Do not remove or links may break. -->
 <a id="constants"></a>
 
-### Khai báo hằng số
+### Khai báo hằng số {#declaring-constants}
 
 Giống như biến bất biến, _hằng số (constant)_ là các giá trị được gắn với một cái
 tên và không được phép thay đổi, nhưng có một vài điểm khác biệt giữa hằng số và
@@ -120,7 +120,7 @@ dưới dạng hằng số rất hữu ích để truyền đạt ý nghĩa củ
 bảo trì mã trong tương lai. Nó cũng giúp chỉ có một nơi duy nhất trong mã mà bạn
 cần sửa nếu giá trị được hardcode cần cập nhật sau này.
 
-### Shadowing
+### Shadowing {#shadowing}
 
 Như bạn đã thấy trong hướng dẫn trò chơi đoán số ở [Chương
 2][comparing-the-guess-to-the-secret-number]<!-- ignore -->, bạn có thể khai báo

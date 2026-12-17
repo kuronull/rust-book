@@ -2,7 +2,7 @@
 
 <a id="comparing-performance-loops-vs-iterators"></a>
 
-## Hiệu năng: vòng lặp so với Iterator
+## Hiệu năng: vòng lặp so với Iterator {#performance-in-loops-vs-iterators}
 
 Để xác định nên dùng vòng lặp hay iterator, bạn cần biết cài đặt nào nhanh hơn: phiên bản của hàm `search` với vòng lặp `for` tường minh hay phiên bản với iterator.
 
@@ -21,7 +21,7 @@ Hai cài đặt có hiệu năng tương tự nhau! Chúng ta sẽ không giải
 
 Trong nhiều trường hợp, mã Rust dùng iterator được biên dịch thành cùng mã assembly mà bạn sẽ viết bằng tay. Các tối ưu hóa như loop unrolling và loại bỏ kiểm tra giới hạn khi truy cập array được áp dụng và làm mã kết quả cực kỳ hiệu quả. Giờ bạn đã biết điều này, bạn có thể dùng iterator và closure mà không sợ hãi! Chúng làm mã có vẻ ở mức cao hơn nhưng không áp đặt hình phạt hiệu năng lúc chạy khi làm vậy.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Closure và iterator là các tính năng Rust lấy cảm hứng từ ý tưởng của các ngôn ngữ lập trình hàm. Chúng đóng góp vào khả năng của Rust trong việc biểu đạt rõ ràng các ý tưởng cấp cao với hiệu năng ở mức thấp. Các cài đặt của closure và iterator sao cho hiệu năng lúc chạy không bị ảnh hưởng. Đây là một phần mục tiêu của Rust là nỗ lực cung cấp các zero-cost abstraction.
 

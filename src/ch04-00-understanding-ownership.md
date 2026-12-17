@@ -1,4 +1,4 @@
-# Tìm hiểu về quyền sở hữu (Ownership)
+# Tìm hiểu về quyền sở hữu (Ownership) {#understanding-ownership}
 
 Ownership là tính năng độc đáo nhất của Rust và có những tác động sâu sắc đến phần
 còn lại của ngôn ngữ. Nó cho phép Rust đưa ra các đảm bảo về an toàn bộ nhớ mà không

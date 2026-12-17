@@ -1,4 +1,4 @@
-## Kiểu dữ liệu
+## Kiểu dữ liệu {#data-types}
 
 Mỗi giá trị trong Rust đều thuộc một _kiểu dữ liệu_ nhất định, cho Rust biết loại
 dữ liệu nào đang được chỉ định để nó biết cách làm việc với dữ liệu đó. Chúng ta
@@ -26,13 +26,13 @@ kiểu nào chúng ta muốn dùng:
 
 Bạn sẽ thấy các chú thích kiểu khác nhau cho các kiểu dữ liệu khác.
 
-### Kiểu vô hướng
+### Kiểu vô hướng {#scalar-types}
 
 Một kiểu _vô hướng (scalar)_ đại diện cho một giá trị đơn. Rust có bốn kiểu vô
 hướng chính: số nguyên, số dấu phẩy động, Boolean và ký tự. Bạn có thể đã quen với
 chúng từ các ngôn ngữ lập trình khác. Hãy xem chúng hoạt động thế nào trong Rust.
 
-#### Kiểu số nguyên
+#### Kiểu số nguyên {#integer-types}
 
 _Số nguyên_ là một số không có phần thập phân. Chúng ta đã dùng một kiểu số
 nguyên ở Chương 2, kiểu `u32`. Khai báo kiểu này cho biết giá trị gắn với nó phải
@@ -122,7 +122,7 @@ loại collection nào đó.
 > - Bão hòa tại giá trị tối thiểu hoặc tối đa của giá trị bằng các phương thức
 >   `saturating_*`.
 
-#### Kiểu số dấu phẩy động
+#### Kiểu số dấu phẩy động {#floating-point-types}
 
 Rust cũng có hai kiểu nguyên thủy cho _số dấu phẩy động_, là các số có dấu thập
 phân. Các kiểu dấu phẩy động của Rust là `f32` và `f64`, có kích thước lần lượt là
@@ -139,7 +139,7 @@ xấp xỉ `f32` nhưng có khả năng chính xác hơn. Mọi kiểu dấu ph�
 
 Số dấu phẩy động được biểu diễn theo chuẩn IEEE-754.
 
-#### Các phép toán số học
+#### Các phép toán số học {#numeric-operations}
 
 Rust hỗ trợ các phép toán cơ bản mà bạn mong đợi cho mọi kiểu số: cộng, trừ, nhân,
 chia và lấy phần dư. Phép chia số nguyên cắt bỏ phần thập phân theo hướng về 0 để
@@ -156,7 +156,7 @@ Mỗi biểu thức trong các câu lệnh này dùng một toán tử toán h�
 một giá trị duy nhất, sau đó được gắn với một biến. [Phụ lục B][appendix_b]<!--
 ignore --> chứa danh sách tất cả các toán tử mà Rust cung cấp.
 
-#### Kiểu Boolean
+#### Kiểu Boolean {#the-boolean-type}
 
 Như trong hầu hết các ngôn ngữ lập trình khác, kiểu Boolean trong Rust có hai giá
 trị khả dĩ: `true` và `false`. Boolean có kích thước một byte. Kiểu Boolean trong
@@ -172,7 +172,7 @@ Cách chính để dùng giá trị Boolean là thông qua các câu điều ki�
 thức `if`. Chúng ta sẽ đề cập cách biểu thức `if` hoạt động trong Rust ở mục
 [“Luồng điều khiển”][control-flow]<!-- ignore -->.
 
-#### Kiểu ký tự
+#### Kiểu ký tự {#the-character-type}
 
 Kiểu `char` của Rust là kiểu chữ cái nguyên thủy nhất của ngôn ngữ. Đây là một vài
 ví dụ về khai báo giá trị `char`:
@@ -194,12 +194,12 @@ phải là một khái niệm trong Unicode, nên trực giác của con ngườ
 không khớp với `char` trong Rust. Chúng ta sẽ thảo luận chi tiết chủ đề này trong
 [“Lưu văn bản mã hóa UTF-8 với String”][strings]<!-- ignore --> ở Chương 8.
 
-### Kiểu phức hợp
+### Kiểu phức hợp {#compound-types}
 
 _Kiểu phức hợp (compound type)_ có thể nhóm nhiều giá trị thành một kiểu. Rust có
 hai kiểu phức hợp nguyên thủy: tuple và array.
 
-#### Kiểu Tuple
+#### Kiểu Tuple {#the-tuple-type}
 
 _Tuple_ là một cách tổng quát để nhóm một số giá trị với nhiều kiểu khác nhau thành
 một kiểu phức hợp. Tuple có độ dài cố định: sau khi khai báo, chúng không thể tăng
@@ -248,7 +248,7 @@ tương ứng của nó đều được viết là `()` và biểu diễn một 
 trả về rỗng. Các biểu thức ngầm trả về giá trị unit nếu chúng không trả về giá trị
 nào khác.
 
-#### Kiểu Array
+#### Kiểu Array {#the-array-type}
 
 Một cách khác để có một tập hợp nhiều giá trị là dùng _array_. Không giống tuple,
 mọi phần tử của array phải có cùng kiểu. Không giống array ở một số ngôn ngữ khác,
@@ -305,7 +305,7 @@ Cách này giống việc viết `let a = [3, 3, 3, 3, 3];` nhưng ngắn gọn 
 <!-- Old headings. Do not remove or links may break. -->
 <a id="accessing-array-elements"></a>
 
-#### Truy cập phần tử của array
+#### Truy cập phần tử của array {#array-element-access}
 
 Array là một khối bộ nhớ đơn có kích thước đã biết và cố định, có thể được cấp phát
 trên stack. Bạn có thể truy cập các phần tử của array bằng cách đánh chỉ mục, như
@@ -321,7 +321,7 @@ Trong ví dụ này, biến tên `first` sẽ nhận giá trị `1` vì đó là
 `[0]` trong array. Biến tên `second` sẽ nhận giá trị `2` từ chỉ số `[1]` trong
 array.
 
-#### Truy cập phần tử array không hợp lệ
+#### Truy cập phần tử array không hợp lệ {#invalid-array-element-access}
 
 Hãy xem điều gì xảy ra nếu bạn cố truy cập một phần tử của array nằm ngoài phần cuối
 của array. Giả sử bạn chạy đoạn mã này, tương tự trò chơi đoán số ở Chương 2, để lấy

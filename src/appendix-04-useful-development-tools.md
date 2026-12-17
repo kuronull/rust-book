@@ -1,8 +1,8 @@
-## Phụ lục D: Công cụ phát triển hữu ích
+## Phụ lục D: Công cụ phát triển hữu ích {#appendix-d-useful-development-tools}
 
 Trong phụ lục này, chúng ta nói về một số công cụ phát triển hữu ích mà dự án Rust cung cấp. Chúng ta sẽ xem định dạng tự động, cách nhanh để áp dụng các bản sửa cảnh báo, một linter, và tích hợp với IDE.
 
-### Định dạng tự động bằng `rustfmt`
+### Định dạng tự động bằng `rustfmt` {#automatic-formatting-with-rustfmt}
 
 Công cụ `rustfmt` định dạng lại mã của bạn theo phong cách mã của cộng đồng. Nhiều dự án cộng tác dùng `rustfmt` để ngăn các tranh cãi về phong cách nào cần dùng khi viết Rust: mọi người định dạng mã của họ bằng công cụ này.
 
@@ -14,7 +14,7 @@ $ cargo fmt
 
 Chạy lệnh này định dạng lại tất cả mã Rust trong crate hiện tại. Điều này chỉ nên đổi phong cách mã, không đổi ngữ nghĩa mã. Để biết thêm về `rustfmt`, xem [tài liệu của nó][rustfmt].
 
-### Sửa mã của bạn bằng `rustfix`
+### Sửa mã của bạn bằng `rustfix` {#fix-your-code-with-rustfix}
 
 Công cụ `rustfix` đi kèm các bản cài đặt Rust và có thể tự động sửa các cảnh báo của trình biên dịch có cách sửa vấn đề rõ ràng mà nhiều khả năng là điều bạn muốn. Bạn có lẽ đã thấy các cảnh báo trình biên dịch trước đây. Ví dụ, hãy xét mã này:
 
@@ -67,7 +67,7 @@ Biến `x` giờ là bất biến, và cảnh báo không còn xuất hiện.
 
 Bạn cũng có thể dùng lệnh `cargo fix` để chuyển mã của bạn giữa các edition Rust khác nhau. Edition được đề cập trong [Phụ lục E][editions]<!-- ignore -->.
 
-### Thêm nhiều lint hơn với Clippy
+### Thêm nhiều lint hơn với Clippy {#more-lints-with-clippy}
 
 Công cụ Clippy là một tập hợp các lint để phân tích mã của bạn để bạn có thể bắt các lỗi phổ biến và cải thiện mã Rust của mình. Clippy đi kèm các bản cài đặt Rust tiêu chuẩn.
 
@@ -123,7 +123,7 @@ fn main() {
 
 Để biết thêm về Clippy, xem [tài liệu của nó][clippy].
 
-### Tích hợp IDE dùng `rust-analyzer`
+### Tích hợp IDE dùng `rust-analyzer` {#ide-integration-using-rust-analyzer}
 
 Để hỗ trợ tích hợp IDE, cộng đồng Rust khuyến nghị dùng [`rust-analyzer`][rust-analyzer]<!-- ignore -->. Công cụ này là một tập hợp các tiện ích lấy trình biên dịch làm trung tâm giao tiếp bằng [Language Server Protocol][lsp]<!-- ignore -->, một đặc tả để các IDE và ngôn ngữ lập trình giao tiếp với nhau. Nhiều client khác nhau có thể dùng `rust-analyzer`, chẳng hạn [plug-in Rust analyzer cho Visual Studio Code][vscode].
 

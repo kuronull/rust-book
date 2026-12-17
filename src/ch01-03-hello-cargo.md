@@ -1,4 +1,4 @@
-## Hello, Cargo!
+## Hello, Cargo! {#hello-cargo}
 
 Cargo là hệ thống build và trình quản lý package của Rust. Hầu hết các
 Rustacean dùng công cụ này để quản lý dự án Rust của họ vì Cargo xử lý rất nhiều
@@ -26,7 +26,7 @@ Nếu thấy số phiên bản, tức là bạn đã có nó! Nếu thấy lỗi
 not found`, hãy xem tài liệu về phương pháp cài đặt của bạn để biết cách cài
 Cargo riêng.
 
-### Tạo dự án với Cargo
+### Tạo dự án với Cargo {#creating-a-project-with-cargo}
 
 Hãy tạo một dự án mới bằng Cargo và xem nó khác thế nào so với dự án “Hello,
 world!” ban đầu của chúng ta. Hãy quay lại thư mục _projects_ của bạn (hoặc nơi
@@ -110,7 +110,7 @@ world!”, bạn có thể chuyển nó thành dự án dùng Cargo. Hãy chuy�
 vào thư mục _src_ và tạo một file _Cargo.toml_ phù hợp. Một cách dễ để có file
 _Cargo.toml_ đó là chạy `cargo init`, lệnh này sẽ tự động tạo nó cho bạn.
 
-### Build và chạy một dự án Cargo
+### Build và chạy một dự án Cargo {#building-and-running-a-cargo-project}
 
 Bây giờ hãy xem có gì khác khi chúng ta build và chạy chương trình “Hello,
 world!” bằng Cargo! Từ thư mục _hello_cargo_ của bạn, hãy build dự án bằng cách
@@ -195,7 +195,7 @@ Một lợi thế bổ sung của việc dùng Cargo là các lệnh giống nha
 việc trên hệ điều hành nào. Vì vậy, từ đây trở đi, chúng tôi sẽ không đưa ra
 hướng dẫn riêng cho Linux và macOS so với Windows nữa.
 
-### Build để phát hành
+### Build để phát hành {#building-for-release}
 
 Khi dự án của bạn cuối cùng đã sẵn sàng để phát hành, bạn có thể dùng `cargo build
 --release` để biên dịch nó với các tối ưu hóa. Lệnh này sẽ tạo file thực thi
@@ -211,7 +211,7 @@ _target/release_.
 <!-- Old headings. Do not remove or links may break. -->
 <a id="cargo-as-convention"></a>
 
-### Tận dụng các quy ước của Cargo
+### Tận dụng các quy ước của Cargo {#leveraging-cargos-conventions}
 
 Với các dự án đơn giản, Cargo không mang lại nhiều giá trị so với chỉ dùng
 `rustc`, nhưng nó sẽ chứng tỏ giá trị khi chương trình của bạn trở nên phức tạp
@@ -231,7 +231,7 @@ $ cargo build
 
 Để biết thêm thông tin về Cargo, hãy xem [tài liệu của nó][cargo].
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Bạn đã có một khởi đầu rất tốt trên hành trình Rust! Trong chương này, bạn đã học
 cách:

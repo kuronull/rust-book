@@ -1,8 +1,8 @@
-## Tất cả những nơi có thể dùng Pattern
+## Tất cả những nơi có thể dùng Pattern {#all-the-places-patterns-can-be-used}
 
 Pattern xuất hiện ở nhiều nơi trong Rust, và bạn đã dùng chúng rất nhiều mà không nhận ra! Mục này thảo luận tất cả những nơi pattern hợp lệ.
 
-### Các nhánh `match`
+### Các nhánh `match` {#match-arms}
 
 Như đã thảo luận ở Chương 6, chúng ta dùng pattern trong các nhánh của biểu thức `match`. Về mặt hình thức, biểu thức `match` được định nghĩa là từ khóa `match`, một giá trị để match, và một hoặc nhiều nhánh match gồm một pattern và một biểu thức để chạy nếu giá trị khớp với pattern của nhánh đó, như sau:
 
@@ -32,7 +32,7 @@ Một yêu cầu với biểu thức `match` là chúng cần đầy đủ (exha
 
 Pattern `_` cụ thể sẽ khớp với bất cứ thứ gì, nhưng nó không bao giờ gắn với một biến, nên nó thường được dùng ở nhánh match cuối. Pattern `_` có thể hữu ích khi bạn muốn bỏ qua mọi giá trị không được chỉ định, chẳng hạn. Chúng ta sẽ đề cập pattern `_` chi tiết hơn trong [“Bỏ qua giá trị trong một Pattern”][ignoring-values-in-a-pattern]<!-- ignore --> ở phần sau của chương này.
 
-### Câu lệnh `let`
+### Câu lệnh `let` {#let-statements}
 
 Trước chương này, chúng ta chỉ thảo luận tường minh việc dùng pattern với `match` và `if let`, nhưng thực tế, chúng ta cũng đã dùng pattern ở những nơi khác, bao gồm trong các câu lệnh `let`. Ví dụ, hãy xét phép gán biến đơn giản này với `let`:
 
@@ -84,7 +84,7 @@ Cố biên dịch mã này dẫn đến lỗi kiểu này:
 
 Để sửa lỗi, chúng ta có thể bỏ qua một hoặc nhiều giá trị trong tuple bằng `_` hoặc `..`, như bạn sẽ thấy trong mục [“Bỏ qua giá trị trong một Pattern”][ignoring-values-in-a-pattern]<!-- ignore -->. Nếu vấn đề là chúng ta có quá nhiều biến trong pattern, giải pháp là làm các kiểu khớp nhau bằng cách loại bỏ biến để số biến bằng số phần tử trong tuple.
 
-### Biểu thức điều kiện `if let`
+### Biểu thức điều kiện `if let` {#conditional-if-let-expressions}
 
 Ở Chương 6, chúng ta đã thảo luận cách dùng biểu thức `if let` chủ yếu như một cách ngắn hơn để viết tương đương của một `match` chỉ khớp một trường hợp. Tùy chọn, `if let` có thể có một `else` tương ứng chứa mã để chạy nếu pattern trong `if let` không khớp.
 
@@ -108,7 +108,7 @@ Bạn có thể thấy `if let` cũng có thể đưa vào các biến mới che
 
 Nhược điểm của việc dùng biểu thức `if let` là trình biên dịch không kiểm tra tính đầy đủ, trong khi với biểu thức `match` thì có. Nếu chúng ta bỏ khối `else` cuối cùng và do đó bỏ sót việc xử lý một số trường hợp, trình biên dịch sẽ không cảnh báo chúng ta về lỗi logic có thể có.
 
-### Vòng lặp điều kiện `while let`
+### Vòng lặp điều kiện `while let` {#while-let-conditional-loops}
 
 Tương tự về cấu trúc với `if let`, vòng lặp điều kiện `while let` cho phép một vòng lặp `while` chạy chừng nào một pattern tiếp tục khớp. Trong Listing 19-4, chúng ta cho thấy một vòng lặp `while let` chờ các thông điệp được gửi giữa các thread, nhưng trong trường hợp này kiểm tra một `Result` thay vì một `Option`.
 
@@ -122,7 +122,7 @@ Tương tự về cấu trúc với `if let`, vòng lặp điều kiện `while 
 
 Ví dụ này in `1`, `2` rồi `3`. Phương thức `recv` lấy thông điệp đầu tiên ra khỏi phía nhận của channel và trả về một `Ok(value)`. Khi chúng ta lần đầu thấy `recv` ở Chương 16, chúng ta đã unwrap lỗi trực tiếp, hoặc chúng ta tương tác với nó như một iterator bằng vòng lặp `for`. Tuy nhiên, như Listing 19-4 cho thấy, chúng ta cũng có thể dùng `while let`, vì phương thức `recv` trả về một `Ok` mỗi lần có thông điệp đến, chừng nào bên gửi còn tồn tại, rồi tạo ra một `Err` khi phía gửi ngắt kết nối.
 
-### Vòng lặp `for`
+### Vòng lặp `for` {#for-loops}
 
 Trong một vòng lặp `for`, giá trị ngay sau từ khóa `for` là một pattern. Ví dụ, trong `for x in y`, `x` là pattern. Listing 19-5 minh họa cách dùng một pattern trong vòng lặp `for` để destructure, hay tách ra, một tuple như một phần của vòng lặp `for`.
 
@@ -145,7 +145,7 @@ Mã trong Listing 19-5 sẽ in ra như sau:
 Chúng ta điều hợp một iterator bằng phương thức `enumerate` để nó tạo ra một giá trị và chỉ số của giá trị đó, được đặt vào một tuple. Giá trị đầu tiên được tạo ra là tuple `(0, 'a')`. Khi giá trị này được khớp với pattern `(index, value)`, index sẽ là `0` và value sẽ là `'a'`, in ra dòng đầu tiên của kết quả.
 
 
-### Tham số hàm
+### Tham số hàm {#function-parameters}
 
 Tham số hàm cũng có thể là pattern. Mã trong Listing 19-6, khai báo một hàm tên `foo` nhận một tham số tên `x` kiểu `i32`, giờ hẳn đã trông quen thuộc.
 

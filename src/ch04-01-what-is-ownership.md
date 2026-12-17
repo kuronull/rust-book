@@ -1,4 +1,4 @@
-## Ownership là gì?
+## Ownership là gì? {#what-is-ownership}
 
 _Ownership_ là một tập quy tắc chi phối cách một chương trình Rust quản lý bộ nhớ.
 Mọi chương trình đều phải quản lý cách chúng sử dụng bộ nhớ của máy tính khi chạy. Một
@@ -73,7 +73,7 @@ tập trung vào một cấu trúc dữ liệu rất phổ biến: chuỗi (stri
 > ownership là quản lý dữ liệu heap có thể giúp giải thích tại sao nó hoạt động theo
 > cách như vậy.
 
-### Các quy tắc của Ownership
+### Các quy tắc của Ownership {#ownership-rules}
 
 Trước tiên, hãy xem các quy tắc của ownership. Hãy ghi nhớ những quy tắc này khi chúng
 ta làm qua các ví dụ minh họa chúng:
@@ -82,7 +82,7 @@ ta làm qua các ví dụ minh họa chúng:
 - Tại một thời điểm chỉ có thể có một owner.
 - Khi owner ra khỏi phạm vi (scope), giá trị sẽ bị hủy (drop).
 
-### Phạm vi của biến
+### Phạm vi của biến {#variable-scope}
 
 Giờ chúng ta đã qua phần cú pháp cơ bản của Rust, chúng ta sẽ không đưa toàn bộ mã `fn
 main() {` vào các ví dụ nữa, vì vậy nếu bạn làm theo, hãy nhớ tự đặt các ví dụ sau vào
@@ -118,7 +118,7 @@ Nói cách khác, có hai thời điểm quan trọng ở đây:
 ngữ lập trình khác. Giờ chúng ta sẽ xây dựng tiếp trên sự hiểu biết này bằng cách giới
 thiệu kiểu `String`.
 
-### Kiểu `String`
+### Kiểu `String` {#the-string-type}
 
 Để minh họa các quy tắc của ownership, chúng ta cần một kiểu dữ liệu phức tạp hơn những
 kiểu đã đề cập trong mục [“Kiểu dữ liệu”][data-types]<!-- ignore --> của Chương 3. Các
@@ -161,7 +161,7 @@ Loại chuỗi này _có thể_ bị thay đổi:
 Vậy sự khác biệt ở đây là gì? Tại sao `String` có thể bị thay đổi còn literal thì không?
 Sự khác biệt nằm ở cách hai kiểu này xử lý bộ nhớ.
 
-### Bộ nhớ và cấp phát
+### Bộ nhớ và cấp phát {#memory-and-allocation}
 
 Trong trường hợp string literal, chúng ta biết nội dung tại thời điểm biên dịch, nên văn
 bản được viết cứng thẳng vào file thực thi cuối cùng. Đó là lý do string literal nhanh và
@@ -214,7 +214,7 @@ tình huống đó ngay bây giờ.
 
 <a id="ways-variables-and-data-interact-move"></a>
 
-#### Biến và dữ liệu tương tác bằng Move
+#### Biến và dữ liệu tương tác bằng Move {#variables-and-data-interacting-with-move}
 
 Nhiều biến có thể tương tác với cùng một dữ liệu theo những cách khác nhau trong Rust.
 Listing 4-2 cho thấy một ví dụ dùng số nguyên.
@@ -325,7 +325,7 @@ Ngoài ra, có một lựa chọn thiết kế được ngụ ý ở đây: Rust
 các bản sao “sâu” của dữ liệu của bạn. Do đó, bất kỳ việc sao chép _tự động_ nào cũng có
 thể được giả định là rẻ về hiệu năng lúc chạy.
 
-#### Phạm vi và phép gán
+#### Phạm vi và phép gán {#scope-and-assignment}
 
 Điều ngược lại cũng đúng với mối quan hệ giữa phạm vi, ownership và việc bộ nhớ được giải
 phóng thông qua hàm `drop`. Khi bạn gán một giá trị hoàn toàn mới cho một biến đã tồn
@@ -355,7 +355,7 @@ của nó sẽ được giải phóng ngay. Khi chúng ta in giá trị ở cu�
 
 <a id="ways-variables-and-data-interact-clone"></a>
 
-#### Biến và dữ liệu tương tác bằng Clone
+#### Biến và dữ liệu tương tác bằng Clone {#variables-and-data-interacting-with-clone}
 
 Nếu chúng ta _thực sự_ muốn sao chép sâu dữ liệu heap của `String`, không chỉ dữ liệu
 stack, chúng ta có thể dùng một phương thức phổ biến tên `clone`. Chúng ta sẽ thảo luận
@@ -375,7 +375,7 @@ Khi bạn thấy một lời gọi `clone`, bạn biết rằng một đoạn m�
 đoạn mã đó có thể tốn kém. Đó là một dấu hiệu trực quan cho thấy có điều gì đó khác biệt
 đang diễn ra.
 
-#### Dữ liệu chỉ có trên stack: Copy
+#### Dữ liệu chỉ có trên stack: Copy {#stack-only-data-copy}
 
 Có một nếp nhăn khác mà chúng ta chưa nói đến. Đoạn mã dùng số nguyên này—một phần của nó
 đã được trình bày trong Listing 4-2—chạy được và hợp lệ:
@@ -417,7 +417,7 @@ chắn, nhưng theo quy tắc chung, bất kỳ nhóm giá trị vô hướng đ
 - Tuple, nếu chúng chỉ chứa các kiểu cũng cài đặt `Copy`. Ví dụ, `(i32, i32)` cài đặt
   `Copy`, nhưng `(i32, String)` thì không.
 
-### Ownership và hàm
+### Ownership và hàm {#ownership-and-functions}
 
 Cơ chế truyền một giá trị vào hàm tương tự như khi gán một giá trị cho biến. Truyền một
 biến vào hàm sẽ move hoặc copy, giống như phép gán. Listing 4-3 có một ví dụ với một số
@@ -436,7 +436,7 @@ bước kiểm tra tĩnh này bảo vệ chúng ta khỏi sai sót. Hãy thử t
 và `x` để xem bạn có thể dùng chúng ở đâu và các quy tắc ownership ngăn bạn làm vậy ở
 đâu.
 
-### Giá trị trả về và phạm vi
+### Giá trị trả về và phạm vi {#return-values-and-scope}
 
 Việc trả về giá trị cũng có thể chuyển ownership. Listing 4-4 cho thấy một ví dụ về một
 hàm trả về một giá trị nào đó, với các chú thích tương tự như trong Listing 4-3.

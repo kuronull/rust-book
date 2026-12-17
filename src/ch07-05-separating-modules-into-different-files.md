@@ -1,4 +1,4 @@
-## Tách Module ra các file riêng
+## Tách Module ra các file riêng {#separating-modules-into-different-files}
 
 Cho đến giờ, tất cả các ví dụ trong chương này định nghĩa nhiều module trong một file. Khi module lớn lên, bạn có thể muốn chuyển định nghĩa của chúng sang một file riêng để mã dễ điều hướng hơn.
 
@@ -81,7 +81,7 @@ thuật này cho phép bạn chuyển module sang file mới khi chúng lớn l�
 Lưu ý rằng câu lệnh `pub use crate::front_of_house::hosting` trong _src/lib.rs_ cũng không thay đổi, và `use` cũng không có tác động nào đến việc file nào được biên dịch như một phần của crate. Từ khóa `mod` khai báo
 module, và Rust tìm trong một file có cùng tên với module để lấy mã thuộc về module đó.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Rust cho phép bạn chia một package thành nhiều crate và một crate thành các module để bạn có thể tham chiếu các mục được định nghĩa trong một module từ một module khác. Bạn có thể làm điều này bằng cách chỉ định đường
 dẫn tuyệt đối hoặc tương đối. Các đường dẫn này có thể được đưa vào phạm vi bằng câu lệnh `use` để bạn có thể dùng đường dẫn ngắn hơn cho nhiều lần dùng mục đó trong phạm vi. Mã module mặc định là private, nhưng bạn có

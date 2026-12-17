@@ -1,4 +1,4 @@
-## Luồng điều khiển ngắn gọn với `if let` và `let...else`
+## Luồng điều khiển ngắn gọn với `if let` và `let...else` {#concise-control-flow-with-if-let-and-letelse}
 
 Cú pháp `if let` cho phép bạn kết hợp `if` và `let` thành một cách ít dài dòng hơn để xử lý các giá trị khớp một pattern trong khi bỏ qua phần còn lại. Hãy xét chương trình trong Listing 6-6 khớp một giá trị
 `Option<u8>` trong biến `config_max` nhưng chỉ muốn thực thi mã nếu giá trị là variant `Some`.
@@ -43,7 +43,7 @@ Hoặc chúng ta có thể dùng biểu thức `if let` và `else`, như sau:
 {{#rustdoc_include ../listings/ch06-enums-and-pattern-matching/no-listing-14-count-and-announce-if-let-else/src/main.rs:here}}
 ```
 
-## Bám theo “đường vui vẻ” (Happy Path) với `let...else`
+## Bám theo “đường vui vẻ” (Happy Path) với `let...else` {#staying-on-the-happy-path-with-letelse}
 
 Mẫu phổ biến là thực hiện một phép tính nào đó khi có giá trị và trả về một giá trị mặc định trong trường hợp ngược lại. Tiếp tục với ví dụ về đồng xu có giá trị `UsState`, nếu chúng ta muốn nói điều gì đó hài
 hước tùy theo tiểu bang trên đồng quarter lâu đời đến đâu, chúng ta có thể đưa vào một phương thức trên `UsState` để kiểm tra tuổi của một tiểu bang, như sau:
@@ -92,7 +92,7 @@ Hãy để ý rằng cách này giữ chương trình trên “đường vui v�
 
 Nếu bạn gặp tình huống chương trình có logic quá dài dòng để biểu diễn bằng `match`, hãy nhớ rằng `if let` và `let...else` cũng nằm trong bộ công cụ Rust của bạn.
 
-## Tóm tắt
+## Tóm tắt {#summary}
 
 Giờ chúng ta đã đề cập cách dùng enum để tạo các kiểu tùy chỉnh có thể là một trong một tập các giá trị được liệt kê. Chúng ta đã cho thấy kiểu `Option<T>` của thư viện chuẩn giúp bạn dùng hệ thống kiểu để ngăn chặn
 lỗi như thế nào. Khi các giá trị enum có dữ liệu bên trong, bạn có thể dùng `match` hoặc `if let` để trích xuất và dùng các giá trị đó, tùy theo số trường hợp bạn cần xử lý.

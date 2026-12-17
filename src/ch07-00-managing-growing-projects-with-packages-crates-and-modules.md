@@ -2,7 +2,7 @@
 
 <a id="managing-growing-projects-with-packages-crates-and-modules"></a>
 
-# Package, Crate và Module
+# Package, Crate và Module {#packages-crates-and-modules}
 
 Khi bạn viết các chương trình lớn, việc tổ chức mã sẽ ngày càng quan trọng. Bằng cách nhóm các chức năng liên quan và tách mã có các tính năng riêng biệt, bạn sẽ làm rõ nơi tìm mã cài đặt một tính năng cụ thể
 và nơi cần đến để thay đổi cách một tính năng hoạt động.

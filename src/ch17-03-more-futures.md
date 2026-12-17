@@ -3,7 +3,7 @@
 
 <a id="yielding"></a>
 
-### Nhường quyền điều khiển cho Runtime
+### Nhường quyền điều khiển cho Runtime {#yielding-control-to-the-runtime}
 
 Hãy nhớ từ mục [“Chương trình Async đầu tiên của chúng ta”][async-program]<!-- ignore --> rằng tại mỗi điểm await, Rust cho runtime cơ hội tạm dừng task và chuyển sang một task khác nếu future đang được chờ chưa sẵn sàng. Điều ngược lại cũng đúng: Rust _chỉ_ tạm dừng các khối async và trả quyền điều khiển cho runtime tại một điểm await. Mọi thứ giữa các điểm await là đồng bộ.
 
@@ -102,7 +102,7 @@ Mã này vừa rõ ràng hơn về ý định thực sự vừa có thể nhanh 
 
 Trong mã thực tế, bạn thường sẽ không xen kẽ các lời gọi hàm với các điểm await trên mọi dòng, tất nhiên. Dù việc nhường quyền điều khiển theo cách này tương đối rẻ, nó không miễn phí. Trong nhiều trường hợp, cố chia nhỏ một tác vụ compute-bound có thể làm nó chậm đáng kể, nên đôi khi tốt hơn cho hiệu năng _tổng thể_ là để một thao tác chặn ngắn gọn. Hãy luôn đo lường để xem các nút thắt cổ chai hiệu năng thực sự của mã bạn là gì. Tuy nhiên, động lực nền tảng là quan trọng cần ghi nhớ, nếu bạn _đang_ thấy nhiều công việc diễn ra tuần tự mà bạn mong đợi diễn ra đồng thời!
 
-### Xây dựng các Abstraction Async của riêng chúng ta
+### Xây dựng các Abstraction Async của riêng chúng ta {#building-our-own-async-abstractions}
 
 Chúng ta cũng có thể kết hợp các future với nhau để tạo các mẫu mới. Ví dụ, chúng ta có thể xây dựng một hàm `timeout` bằng các khối xây dựng async chúng ta đã có. Khi xong, kết quả sẽ là một khối xây dựng khác mà chúng ta có thể dùng để tạo thêm các abstraction async nữa.
 

@@ -1,14 +1,14 @@
-## Phụ lục G - Rust được tạo ra như thế nào và “Nightly Rust”
+## Phụ lục G - Rust được tạo ra như thế nào và “Nightly Rust” {#appendix-g---how-rust-is-made-and-nightly-rust}
 
 Phụ lục này nói về cách Rust được tạo ra và điều đó ảnh hưởng đến bạn như một lập trình viên Rust thế nào.
 
-### Ổn định mà không đình trệ
+### Ổn định mà không đình trệ {#stability-without-stagnation}
 
 Là một ngôn ngữ, Rust quan tâm _rất nhiều_ đến sự ổn định của mã của bạn. Chúng tôi muốn Rust là một nền tảng vững như đá để bạn xây dựng trên đó, và nếu mọi thứ liên tục thay đổi, điều đó sẽ không thể. Đồng thời, nếu chúng tôi không thể thử nghiệm các tính năng mới, chúng tôi có thể không phát hiện ra các khiếm khuyết quan trọng cho đến sau khi chúng được phát hành, khi chúng tôi không thể thay đổi nữa.
 
 Giải pháp của chúng tôi cho vấn đề này là cái chúng tôi gọi là “ổn định mà không đình trệ”, và nguyên tắc chỉ đạo của chúng tôi là: bạn không bao giờ phải lo ngại về việc nâng cấp lên một phiên bản mới của Rust stable. Mỗi lần nâng cấp nên không đau đớn, nhưng cũng nên mang đến cho bạn các tính năng mới, ít lỗi hơn và thời gian biên dịch nhanh hơn.
 
-### Chu, chu! Các kênh phát hành và đi tàu
+### Chu, chu! Các kênh phát hành và đi tàu {#choo-choo-release-channels-and-riding-the-trains}
 
 Việc phát triển Rust vận hành theo một _lịch trình tàu hỏa_. Tức là, tất cả việc phát triển được thực hiện trong nhánh chính của kho Rust. Các bản phát hành theo mô hình tàu phát hành phần mềm, mô hình đã được Cisco IOS và các dự án phần mềm khác dùng. Có ba _kênh phát hành_ cho Rust:
 
@@ -74,11 +74,11 @@ Rust phát hành sáu tuần một lần, đều như đồng hồ. Nếu bạn 
 
 Nhờ quy trình này, bạn luôn có thể xem bản build tiếp theo của Rust và tự xác minh rằng dễ dàng nâng cấp lên nó: nếu một bản phát hành beta không hoạt động như mong đợi, bạn có thể báo cáo cho nhóm và nhận được bản sửa trước khi bản phát hành stable tiếp theo diễn ra! Hỏng hóc trong một bản phát hành beta tương đối hiếm, nhưng `rustc` vẫn là một phần mềm, và lỗi vẫn tồn tại.
 
-### Thời gian bảo trì
+### Thời gian bảo trì {#maintenance-time}
 
 Dự án Rust hỗ trợ phiên bản stable gần nhất. Khi một phiên bản stable mới được phát hành, phiên bản cũ đạt đến hết vòng đời (EOL). Điều này nghĩa là mỗi phiên bản được hỗ trợ trong sáu tuần.
 
-### Tính năng không ổn định
+### Tính năng không ổn định {#unstable-features}
 
 Có thêm một điểm lưu ý với mô hình phát hành này: các tính năng không ổn định. Rust dùng một kỹ thuật gọi là “feature flag” (cờ tính năng) để xác định những tính năng nào được bật trong một bản phát hành cho trước. Nếu một tính năng mới đang được phát triển tích cực, nó được đưa vào nhánh chính, và do đó vào nightly, nhưng đằng sau một _feature flag_. Nếu bạn, với tư cách người dùng, muốn thử tính năng đang phát triển, bạn có thể, nhưng bạn phải dùng bản phát hành nightly của Rust và chú thích mã nguồn của bạn với cờ thích hợp để chọn dùng.
 
@@ -86,7 +86,7 @@ Nếu bạn đang dùng bản phát hành beta hoặc stable của Rust, bạn k
 
 Cuốn sách này chỉ chứa thông tin về các tính năng stable, vì các tính năng đang phát triển vẫn đang thay đổi, và chắc chắn chúng sẽ khác giữa lúc cuốn sách này được viết và khi chúng được bật trong các bản build stable. Bạn có thể tìm tài liệu cho các tính năng chỉ có trên nightly trực tuyến.
 
-### Rustup và vai trò của Rust Nightly
+### Rustup và vai trò của Rust Nightly {#rustup-and-the-role-of-rust-nightly}
 
 Rustup giúp dễ dàng chuyển giữa các kênh phát hành khác nhau của Rust, trên toàn cục hoặc theo từng dự án. Theo mặc định, bạn sẽ có Rust stable được cài đặt. Để cài nightly, ví dụ:
 
@@ -112,7 +112,7 @@ $ rustup override set nightly
 
 Giờ, mỗi lần bạn gọi `rustc` hoặc `cargo` bên trong _~/projects/needs-nightly_, `rustup` sẽ đảm bảo rằng bạn đang dùng Rust nightly, thay vì mặc định stable của bạn. Điều này tiện lợi khi bạn có nhiều dự án Rust!
 
-### Quy trình RFC và các nhóm
+### Quy trình RFC và các nhóm {#the-rfc-process-and-teams}
 
 Vậy làm sao bạn biết về các tính năng mới này? Mô hình phát triển của Rust theo một _quy trình Request For Comments (RFC)_. Nếu bạn muốn một cải tiến trong Rust, bạn có thể viết một đề xuất, gọi là RFC.
 

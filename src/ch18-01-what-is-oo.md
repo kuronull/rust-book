@@ -1,8 +1,8 @@
-## Đặc trưng của các ngôn ngữ hướng đối tượng
+## Đặc trưng của các ngôn ngữ hướng đối tượng {#characteristics-of-object-oriented-languages}
 
 Không có sự đồng thuận trong cộng đồng lập trình về những tính năng nào một ngôn ngữ phải có để được coi là hướng đối tượng. Rust chịu ảnh hưởng của nhiều mô hình lập trình, bao gồm OOP; ví dụ, chúng ta đã khám phá các tính năng đến từ lập trình hàm ở Chương 13. Có thể nói, các ngôn ngữ OOP có chung một số đặc trưng—cụ thể là đối tượng, tính đóng gói (encapsulation) và tính kế thừa (inheritance). Hãy xem mỗi đặc trưng đó có nghĩa là gì và Rust có hỗ trợ nó không.
 
-### Đối tượng chứa dữ liệu và hành vi
+### Đối tượng chứa dữ liệu và hành vi {#objects-contain-data-and-behavior}
 
 Cuốn sách _Design Patterns: Elements of Reusable Object-Oriented Software_ của Erich Gamma, Richard Helm, Ralph Johnson và John Vlissides (Addison-Wesley, 1994), thường được gọi thân mật là cuốn _The Gang of Four_, là một danh mục các mẫu thiết kế hướng đối tượng. Nó định nghĩa OOP như sau:
 
@@ -10,7 +10,7 @@ Cuốn sách _Design Patterns: Elements of Reusable Object-Oriented Software_ c�
 
 Theo định nghĩa này, Rust là hướng đối tượng: struct và enum có dữ liệu, và các khối `impl` cung cấp phương thức trên struct và enum. Dù struct và enum có phương thức không được _gọi_ là đối tượng, chúng cung cấp cùng chức năng, theo định nghĩa đối tượng của Gang of Four.
 
-### Đóng gói che giấu chi tiết cài đặt
+### Đóng gói che giấu chi tiết cài đặt {#encapsulation-that-hides-implementation-details}
 
 Một khía cạnh khác thường gắn với OOP là ý tưởng về _đóng gói (encapsulation)_, nghĩa là các chi tiết cài đặt của một đối tượng không thể truy cập được từ mã dùng đối tượng đó. Do đó, cách duy nhất để tương tác với một đối tượng là thông qua API công khai của nó; mã dùng đối tượng không nên có thể với vào bên trong đối tượng và thay đổi dữ liệu hoặc hành vi trực tiếp. Điều này cho phép lập trình viên thay đổi và tái cấu trúc phần bên trong của một đối tượng mà không cần đổi mã dùng đối tượng.
 
@@ -42,7 +42,7 @@ Vì chúng ta đã đóng gói các chi tiết cài đặt của struct `Average
 
 Nếu đóng gói là một khía cạnh bắt buộc để một ngôn ngữ được coi là hướng đối tượng, thì Rust đáp ứng yêu cầu đó. Tùy chọn dùng `pub` hay không cho các phần khác nhau của mã cho phép đóng gói các chi tiết cài đặt.
 
-### Kế thừa như một hệ thống kiểu và như chia sẻ mã
+### Kế thừa như một hệ thống kiểu và như chia sẻ mã {#inheritance-as-a-type-system-and-as-code-sharing}
 
 _Kế thừa (Inheritance)_ là một cơ chế theo đó một đối tượng có thể thừa hưởng các phần tử từ định nghĩa của một đối tượng khác, do đó có được dữ liệu và hành vi của đối tượng cha mà bạn không phải định nghĩa chúng lại.
 

@@ -1,120 +1,107 @@
-## What Is Ownership?
+## Ownership là gì?
 
-_Ownership_ is a set of rules that govern how a Rust program manages memory.
-All programs have to manage the way they use a computer’s memory while running.
-Some languages have garbage collection that regularly looks for no-longer-used
-memory as the program runs; in other languages, the programmer must explicitly
-allocate and free the memory. Rust uses a third approach: Memory is managed
-through a system of ownership with a set of rules that the compiler checks. If
-any of the rules are violated, the program won’t compile. None of the features
-of ownership will slow down your program while it’s running.
+_Ownership_ là một tập quy tắc chi phối cách một chương trình Rust quản lý bộ nhớ.
+Mọi chương trình đều phải quản lý cách chúng sử dụng bộ nhớ của máy tính khi chạy. Một
+số ngôn ngữ có garbage collection, định kỳ tìm kiếm bộ nhớ không còn được dùng khi
+chương trình chạy; ở các ngôn ngữ khác, lập trình viên phải cấp phát và giải phóng bộ
+nhớ một cách tường minh. Rust dùng cách tiếp cận thứ ba: bộ nhớ được quản lý thông qua
+một hệ thống ownership với một tập quy tắc mà trình biên dịch kiểm tra. Nếu bất kỳ quy
+tắc nào bị vi phạm, chương trình sẽ không biên dịch được. Không tính năng nào của
+ownership làm chậm chương trình của bạn khi nó đang chạy.
 
-Because ownership is a new concept for many programmers, it does take some time
-to get used to. The good news is that the more experienced you become with Rust
-and the rules of the ownership system, the easier you’ll find it to naturally
-develop code that is safe and efficient. Keep at it!
+Vì ownership là một khái niệm mới với nhiều lập trình viên, nên cần một chút thời gian
+để làm quen. Tin tốt là bạn càng có nhiều kinh nghiệm với Rust và các quy tắc của hệ
+thống ownership, bạn sẽ càng thấy dễ dàng phát triển mã an toàn và hiệu quả một cách tự
+nhiên. Hãy kiên trì!
 
-When you understand ownership, you’ll have a solid foundation for understanding
-the features that make Rust unique. In this chapter, you’ll learn ownership by
-working through some examples that focus on a very common data structure:
-strings.
+Khi hiểu ownership, bạn sẽ có một nền tảng vững chắc để hiểu các tính năng làm nên sự
+độc đáo của Rust. Trong chương này, bạn sẽ học ownership bằng cách làm qua một số ví dụ
+tập trung vào một cấu trúc dữ liệu rất phổ biến: chuỗi (string).
 
-> ### The Stack and the Heap
+> ### Stack và Heap
 >
-> Many programming languages don’t require you to think about the stack and the
-> heap very often. But in a systems programming language like Rust, whether a
-> value is on the stack or the heap affects how the language behaves and why
-> you have to make certain decisions. Parts of ownership will be described in
-> relation to the stack and the heap later in this chapter, so here is a brief
-> explanation in preparation.
+> Nhiều ngôn ngữ lập trình không yêu cầu bạn nghĩ về stack và heap thường xuyên. Nhưng
+> trong một ngôn ngữ lập trình hệ thống như Rust, việc một giá trị nằm trên stack hay
+> heap ảnh hưởng đến cách ngôn ngữ hoạt động và lý do bạn phải đưa ra một số quyết
+> định nhất định. Các phần của ownership sẽ được mô tả liên quan đến stack và heap ở
+> phần sau của chương này, nên đây là một giải thích ngắn để chuẩn bị.
 >
-> Both the stack and the heap are parts of memory available to your code to use
-> at runtime, but they are structured in different ways. The stack stores
-> values in the order it gets them and removes the values in the opposite
-> order. This is referred to as _last in, first out (LIFO)_. Think of a stack of
-> plates: When you add more plates, you put them on top of the pile, and when
-> you need a plate, you take one off the top. Adding or removing plates from
-> the middle or bottom wouldn’t work as well! Adding data is called _pushing
-> onto the stack_, and removing data is called _popping off the stack_. All
-> data stored on the stack must have a known, fixed size. Data with an unknown
-> size at compile time or a size that might change must be stored on the heap
-> instead.
+> Cả stack và heap đều là các phần của bộ nhớ có sẵn cho mã của bạn dùng lúc chạy,
+> nhưng chúng được cấu trúc theo những cách khác nhau. Stack lưu các giá trị theo thứ tự
+> nó nhận được và xóa các giá trị theo thứ tự ngược lại. Điều này được gọi là _vào sau,
+> ra trước (last in, first out - LIFO)_. Hãy hình dung một chồng đĩa: khi bạn thêm đĩa,
+> bạn đặt chúng lên đỉnh chồng, và khi cần một cái đĩa, bạn lấy một cái từ trên đỉnh.
+> Thêm hoặc lấy đĩa từ giữa hay đáy sẽ không hiệu quả! Việc thêm dữ liệu được gọi là
+> _đẩy lên stack (pushing onto the stack)_, và việc xóa dữ liệu được gọi là _lấy ra khỏi
+> stack (popping off the stack)_. Mọi dữ liệu lưu trên stack đều phải có kích thước đã
+> biết và cố định. Dữ liệu có kích thước không biết tại thời điểm biên dịch hoặc có kích
+> thước có thể thay đổi phải được lưu trên heap.
 >
-> The heap is less organized: When you put data on the heap, you request a
-> certain amount of space. The memory allocator finds an empty spot in the heap
-> that is big enough, marks it as being in use, and returns a _pointer_, which
-> is the address of that location. This process is called _allocating on the
-> heap_ and is sometimes abbreviated as just _allocating_ (pushing values onto
-> the stack is not considered allocating). Because the pointer to the heap is a
-> known, fixed size, you can store the pointer on the stack, but when you want
-> the actual data, you must follow the pointer. Think of being seated at a
-> restaurant. When you enter, you state the number of people in your group, and
-> the host finds an empty table that fits everyone and leads you there. If
-> someone in your group comes late, they can ask where you’ve been seated to
-> find you.
+> Heap kém tổ chức hơn: khi bạn đặt dữ liệu lên heap, bạn yêu cầu một lượng không gian
+> nhất định. Bộ cấp phát bộ nhớ (memory allocator) tìm một chỗ trống trong heap đủ lớn,
+> đánh dấu nó là đang được dùng, và trả về một _con trỏ (pointer)_, là địa chỉ của vị trí
+> đó. Quá trình này được gọi là _cấp phát trên heap (allocating on the heap)_ và đôi khi
+> được viết tắt là _cấp phát (allocating)_ (việc đẩy giá trị lên stack không được coi là
+> cấp phát). Vì con trỏ trỏ tới heap có kích thước đã biết và cố định, bạn có thể lưu con
+> trỏ trên stack, nhưng khi muốn có dữ liệu thực, bạn phải lần theo con trỏ. Hãy hình
+> dung việc được xếp chỗ ngồi tại một nhà hàng. Khi bước vào, bạn nói số người trong
+> nhóm, và người đón khách tìm một bàn trống đủ chỗ cho mọi người rồi dẫn bạn đến đó.
+> Nếu ai đó trong nhóm đến muộn, họ có thể hỏi bạn đã được xếp ngồi ở đâu để tìm bạn.
 >
-> Pushing to the stack is faster than allocating on the heap because the
-> allocator never has to search for a place to store new data; that location is
-> always at the top of the stack. Comparatively, allocating space on the heap
-> requires more work because the allocator must first find a big enough space
-> to hold the data and then perform bookkeeping to prepare for the next
-> allocation.
+> Đẩy lên stack nhanh hơn cấp phát trên heap vì bộ cấp phát không bao giờ phải tìm chỗ
+> để lưu dữ liệu mới; vị trí đó luôn ở đỉnh stack. So sánh ra, cấp phát không gian trên
+> heap đòi hỏi nhiều công việc hơn vì bộ cấp phát trước hết phải tìm một không gian đủ
+> lớn để chứa dữ liệu, rồi thực hiện việc ghi sổ để chuẩn bị cho lần cấp phát tiếp theo.
 >
-> Accessing data in the heap is generally slower than accessing data on the
-> stack because you have to follow a pointer to get there. Contemporary
-> processors are faster if they jump around less in memory. Continuing the
-> analogy, consider a server at a restaurant taking orders from many tables.
-> It’s most efficient to get all the orders at one table before moving on to
-> the next table. Taking an order from table A, then an order from table B,
-> then one from A again, and then one from B again would be a much slower
-> process. By the same token, a processor can usually do its job better if it
-> works on data that’s close to other data (as it is on the stack) rather than
-> farther away (as it can be on the heap).
+> Truy cập dữ liệu trong heap nhìn chung chậm hơn truy cập dữ liệu trên stack vì bạn
+> phải lần theo con trỏ để đến đó. Các bộ xử lý hiện đại nhanh hơn nếu chúng nhảy
+> lòng vòng trong bộ nhớ ít hơn. Tiếp tục phép so sánh, hãy xét một nhân viên phục vụ
+> trong nhà hàng đang nhận món từ nhiều bàn. Hiệu quả nhất là lấy hết các món của một
+> bàn trước khi chuyển sang bàn tiếp theo. Nhận món từ bàn A, rồi từ bàn B, rồi lại từ
+> bàn A, rồi lại từ bàn B sẽ là một quá trình chậm hơn nhiều. Tương tự, một bộ xử lý
+> thường làm việc tốt hơn nếu nó làm việc với dữ liệu gần các dữ liệu khác (như trên
+> stack) thay vì ở xa hơn (như có thể xảy ra trên heap).
 >
-> When your code calls a function, the values passed into the function
-> (including, potentially, pointers to data on the heap) and the function’s
-> local variables get pushed onto the stack. When the function is over, those
-> values get popped off the stack.
+> Khi mã của bạn gọi một hàm, các giá trị được truyền vào hàm (bao gồm, có thể, các con
+> trỏ tới dữ liệu trên heap) và các biến cục bộ của hàm được đẩy lên stack. Khi hàm kết
+> thúc, các giá trị đó được lấy ra khỏi stack.
 >
-> Keeping track of what parts of code are using what data on the heap,
-> minimizing the amount of duplicate data on the heap, and cleaning up unused
-> data on the heap so that you don’t run out of space are all problems that
-> ownership addresses. Once you understand ownership, you won’t need to think
-> about the stack and the heap very often. But knowing that the main purpose of
-> ownership is to manage heap data can help explain why it works the way it
-> does.
+> Theo dõi phần nào của mã đang dùng dữ liệu nào trên heap, giảm thiểu lượng dữ liệu
+> trùng lặp trên heap, và dọn dẹp dữ liệu không dùng trên heap để bạn không hết không
+> gian đều là những vấn đề mà ownership giải quyết. Khi hiểu ownership, bạn sẽ không
+> cần nghĩ về stack và heap thường xuyên nữa. Nhưng biết rằng mục đích chính của
+> ownership là quản lý dữ liệu heap có thể giúp giải thích tại sao nó hoạt động theo
+> cách như vậy.
 
-### Ownership Rules
+### Các quy tắc của Ownership
 
-First, let’s take a look at the ownership rules. Keep these rules in mind as we
-work through the examples that illustrate them:
+Trước tiên, hãy xem các quy tắc của ownership. Hãy ghi nhớ những quy tắc này khi chúng
+ta làm qua các ví dụ minh họa chúng:
 
-- Each value in Rust has an _owner_.
-- There can only be one owner at a time.
-- When the owner goes out of scope, the value will be dropped.
+- Mỗi giá trị trong Rust có một _chủ sở hữu (owner)_.
+- Tại một thời điểm chỉ có thể có một owner.
+- Khi owner ra khỏi phạm vi (scope), giá trị sẽ bị hủy (drop).
 
-### Variable Scope
+### Phạm vi của biến
 
-Now that we’re past basic Rust syntax, we won’t include all the `fn main() {`
-code in the examples, so if you’re following along, make sure to put the
-following examples inside a `main` function manually. As a result, our examples
-will be a bit more concise, letting us focus on the actual details rather than
-boilerplate code.
+Giờ chúng ta đã qua phần cú pháp cơ bản của Rust, chúng ta sẽ không đưa toàn bộ mã `fn
+main() {` vào các ví dụ nữa, vì vậy nếu bạn làm theo, hãy nhớ tự đặt các ví dụ sau vào
+bên trong một hàm `main`. Nhờ đó, các ví dụ của chúng ta sẽ ngắn gọn hơn một chút, cho
+phép chúng ta tập trung vào các chi tiết thực sự thay vì mã khuôn mẫu.
 
-As a first example of ownership, we’ll look at the scope of some variables. A
-_scope_ is the range within a program for which an item is valid. Take the
-following variable:
+Là ví dụ đầu tiên về ownership, chúng ta sẽ xem phạm vi của một số biến. Một _phạm vi
+(scope)_ là khoảng trong chương trình mà một mục có hiệu lực. Hãy xét biến sau:
 
 ```rust
 let s = "hello";
 ```
 
-The variable `s` refers to a string literal, where the value of the string is
-hardcoded into the text of our program. The variable is valid from the point at
-which it’s declared until the end of the current scope. Listing 4-1 shows a
-program with comments annotating where the variable `s` would be valid.
+Biến `s` tham chiếu đến một string literal, trong đó giá trị của chuỗi được viết cứng
+vào văn bản của chương trình. Biến có hiệu lực từ điểm nó được khai báo cho đến hết phạm
+vi hiện tại. Listing 4-1 cho thấy một chương trình với các chú thích đánh dấu nơi biến `s`
+có hiệu lực.
 
-<Listing number="4-1" caption="A variable and the scope in which it is valid">
+<Listing number="4-1" caption="Một biến và phạm vi mà nó có hiệu lực">
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-01/src/main.rs:here}}
@@ -122,127 +109,117 @@ program with comments annotating where the variable `s` would be valid.
 
 </Listing>
 
-In other words, there are two important points in time here:
+Nói cách khác, có hai thời điểm quan trọng ở đây:
 
-- When `s` comes _into_ scope, it is valid.
-- It remains valid until it goes _out of_ scope.
+- Khi `s` đi _vào_ phạm vi, nó có hiệu lực.
+- Nó vẫn có hiệu lực cho đến khi nó đi _ra khỏi_ phạm vi.
 
-At this point, the relationship between scopes and when variables are valid is
-similar to that in other programming languages. Now we’ll build on top of this
-understanding by introducing the `String` type.
+Đến đây, mối quan hệ giữa phạm vi và thời điểm biến có hiệu lực tương tự như ở các ngôn
+ngữ lập trình khác. Giờ chúng ta sẽ xây dựng tiếp trên sự hiểu biết này bằng cách giới
+thiệu kiểu `String`.
 
-### The `String` Type
+### Kiểu `String`
 
-To illustrate the rules of ownership, we need a data type that is more complex
-than those we covered in the [“Data Types”][data-types]<!-- ignore --> section
-of Chapter 3. The types covered previously are of a known size, can be stored
-on the stack and popped off the stack when their scope is over, and can be
-quickly and trivially copied to make a new, independent instance if another
-part of code needs to use the same value in a different scope. But we want to
-look at data that is stored on the heap and explore how Rust knows when to
-clean up that data, and the `String` type is a great example.
+Để minh họa các quy tắc của ownership, chúng ta cần một kiểu dữ liệu phức tạp hơn những
+kiểu đã đề cập trong mục [“Kiểu dữ liệu”][data-types]<!-- ignore --> của Chương 3. Các
+kiểu đã đề cập trước đó có kích thước đã biết, có thể được lưu trên stack và lấy ra khỏi
+stack khi phạm vi của chúng kết thúc, và có thể được sao chép nhanh chóng và đơn giản để
+tạo một thể hiện mới độc lập nếu một phần khác của mã cần dùng cùng giá trị trong một
+phạm vi khác. Nhưng chúng ta muốn xem dữ liệu được lưu trên heap và khám phá cách Rust
+biết khi nào dọn dẹp dữ liệu đó, và kiểu `String` là một ví dụ tuyệt vời.
 
-We’ll concentrate on the parts of `String` that relate to ownership. These
-aspects also apply to other complex data types, whether they are provided by
-the standard library or created by you. We’ll discuss non-ownership aspects of
-`String` in [Chapter 8][ch8]<!-- ignore -->.
+Chúng ta sẽ tập trung vào các phần của `String` liên quan đến ownership. Những khía cạnh
+này cũng áp dụng cho các kiểu dữ liệu phức tạp khác, dù do thư viện chuẩn cung cấp hay do
+bạn tạo ra. Chúng ta sẽ thảo luận các khía cạnh không liên quan đến ownership của
+`String` trong [Chương 8][ch8]<!-- ignore -->.
 
-We’ve already seen string literals, where a string value is hardcoded into our
-program. String literals are convenient, but they aren’t suitable for every
-situation in which we may want to use text. One reason is that they’re
-immutable. Another is that not every string value can be known when we write
-our code: For example, what if we want to take user input and store it? It is
-for these situations that Rust has the `String` type. This type manages
-data allocated on the heap and as such is able to store an amount of text that
-is unknown to us at compile time. You can create a `String` from a string
-literal using the `from` function, like so:
+Chúng ta đã thấy string literal, trong đó một giá trị chuỗi được viết cứng vào chương
+trình. String literal rất tiện, nhưng chúng không phù hợp với mọi tình huống mà chúng ta
+có thể muốn dùng văn bản. Một lý do là chúng bất biến. Lý do khác là không phải mọi giá
+trị chuỗi đều có thể được biết khi chúng ta viết mã: Chẳng hạn, nếu chúng ta muốn nhận đầu
+vào từ người dùng và lưu nó thì sao? Chính cho những tình huống này mà Rust có kiểu
+`String`. Kiểu này quản lý dữ liệu được cấp phát trên heap và do đó có thể lưu một lượng
+văn bản mà chúng ta không biết tại thời điểm biên dịch. Bạn có thể tạo một `String` từ
+một string literal bằng hàm `from`, như sau:
 
 ```rust
 let s = String::from("hello");
 ```
 
-The double colon `::` operator allows us to namespace this particular `from`
-function under the `String` type rather than using some sort of name like
-`string_from`. We’ll discuss this syntax more in the [“Methods”][methods]<!--
-ignore --> section of Chapter 5, and when we talk about namespacing with
-modules in [“Paths for Referring to an Item in the Module
-Tree”][paths-module-tree]<!-- ignore --> in Chapter 7.
+Toán tử hai dấu hai chấm `::` cho phép chúng ta đặt hàm `from` cụ thể này vào không gian
+tên của kiểu `String` thay vì dùng một cái tên nào đó như `string_from`. Chúng ta sẽ thảo
+luận thêm về cú pháp này trong mục [“Phương thức”][methods]<!-- ignore --> của Chương
+5, và khi nói về không gian tên với module trong [“Đường dẫn để tham chiếu đến một mục
+trong cây Module”][paths-module-tree]<!-- ignore --> ở Chương 7.
 
-This kind of string _can_ be mutated:
+Loại chuỗi này _có thể_ bị thay đổi:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-01-can-mutate-string/src/main.rs:here}}
 ```
 
-So, what’s the difference here? Why can `String` be mutated but literals
-cannot? The difference is in how these two types deal with memory.
+Vậy sự khác biệt ở đây là gì? Tại sao `String` có thể bị thay đổi còn literal thì không?
+Sự khác biệt nằm ở cách hai kiểu này xử lý bộ nhớ.
 
-### Memory and Allocation
+### Bộ nhớ và cấp phát
 
-In the case of a string literal, we know the contents at compile time, so the
-text is hardcoded directly into the final executable. This is why string
-literals are fast and efficient. But these properties only come from the string
-literal’s immutability. Unfortunately, we can’t put a blob of memory into the
-binary for each piece of text whose size is unknown at compile time and whose
-size might change while running the program.
+Trong trường hợp string literal, chúng ta biết nội dung tại thời điểm biên dịch, nên văn
+bản được viết cứng thẳng vào file thực thi cuối cùng. Đó là lý do string literal nhanh và
+hiệu quả. Nhưng những đặc tính này chỉ đến từ tính bất biến của string literal. Đáng tiếc
+là chúng ta không thể đặt một khối bộ nhớ vào file nhị phân cho mỗi đoạn văn bản có kích
+thước không biết tại thời điểm biên dịch và kích thước có thể thay đổi trong khi chạy
+chương trình.
 
-With the `String` type, in order to support a mutable, growable piece of text,
-we need to allocate an amount of memory on the heap, unknown at compile time,
-to hold the contents. This means:
+Với kiểu `String`, để hỗ trợ một đoạn văn bản khả biến và có thể mở rộng, chúng ta cần
+cấp phát một lượng bộ nhớ trên heap, không biết tại thời điểm biên dịch, để chứa nội
+dung. Điều này có nghĩa là:
 
-- The memory must be requested from the memory allocator at runtime.
-- We need a way of returning this memory to the allocator when we’re done with
-  our `String`.
+- Bộ nhớ phải được yêu cầu từ bộ cấp phát bộ nhớ lúc chạy.
+- Chúng ta cần một cách để trả bộ nhớ này lại cho bộ cấp phát khi dùng xong `String`.
 
-That first part is done by us: When we call `String::from`, its implementation
-requests the memory it needs. This is pretty much universal in programming
-languages.
+Phần đầu tiên do chúng ta làm: khi chúng ta gọi `String::from`, phần cài đặt của nó yêu
+cầu bộ nhớ nó cần. Điều này khá phổ biến ở mọi ngôn ngữ lập trình.
 
-However, the second part is different. In languages with a _garbage collector
-(GC)_, the GC keeps track of and cleans up memory that isn’t being used
-anymore, and we don’t need to think about it. In most languages without a GC,
-it’s our responsibility to identify when memory is no longer being used and to
-call code to explicitly free it, just as we did to request it. Doing this
-correctly has historically been a difficult programming problem. If we forget,
-we’ll waste memory. If we do it too early, we’ll have an invalid variable. If
-we do it twice, that’s a bug too. We need to pair exactly one `allocate` with
-exactly one `free`.
+Tuy nhiên, phần thứ hai thì khác. Ở các ngôn ngữ có _garbage collector (GC)_, GC theo dõi
+và dọn dẹp bộ nhớ không còn được dùng, và chúng ta không cần nghĩ về nó. Ở hầu hết các
+ngôn ngữ không có GC, trách nhiệm của chúng ta là nhận biết khi nào bộ nhớ không còn được
+dùng và gọi mã để giải phóng nó một cách tường minh, giống như khi chúng ta yêu cầu nó.
+Làm việc này đúng cách từ trước đến nay là một bài toán lập trình khó. Nếu quên, chúng ta
+sẽ lãng phí bộ nhớ. Nếu làm quá sớm, chúng ta sẽ có một biến không hợp lệ. Nếu làm hai
+lần, đó cũng là một lỗi. Chúng ta cần ghép đúng một `allocate` với đúng một `free`.
 
-Rust takes a different path: The memory is automatically returned once the
-variable that owns it goes out of scope. Here’s a version of our scope example
-from Listing 4-1 using a `String` instead of a string literal:
+Rust đi theo một con đường khác: bộ nhớ được tự động trả lại khi biến sở hữu nó đi ra
+khỏi phạm vi. Đây là một phiên bản của ví dụ phạm vi từ Listing 4-1 dùng `String` thay
+vì string literal:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-02-string-scope/src/main.rs:here}}
 ```
 
-There is a natural point at which we can return the memory our `String` needs
-to the allocator: when `s` goes out of scope. When a variable goes out of
-scope, Rust calls a special function for us. This function is called
-`drop`, and it’s where the author of `String` can put
-the code to return the memory. Rust calls `drop` automatically at the closing
-curly bracket.
+Có một điểm tự nhiên mà tại đó chúng ta có thể trả bộ nhớ mà `String` cần cho bộ cấp
+phát: khi `s` đi ra khỏi phạm vi. Khi một biến đi ra khỏi phạm vi, Rust gọi một hàm đặc
+biệt cho chúng ta. Hàm này được gọi là `drop`, và đó là nơi tác giả của `String` có thể
+đặt mã để trả lại bộ nhớ. Rust gọi `drop` tự động tại dấu ngoặc nhọn đóng.
 
-> Note: In C++, this pattern of deallocating resources at the end of an item’s
-> lifetime is sometimes called _Resource Acquisition Is Initialization (RAII)_.
-> The `drop` function in Rust will be familiar to you if you’ve used RAII
-> patterns.
+> Lưu ý: Trong C++, mẫu thiết kế giải phóng tài nguyên ở cuối vòng đời của một mục này
+> đôi khi được gọi là _Resource Acquisition Is Initialization (RAII)_. Hàm `drop` trong
+> Rust sẽ quen thuộc với bạn nếu bạn đã dùng các mẫu RAII.
 
-This pattern has a profound impact on the way Rust code is written. It may seem
-simple right now, but the behavior of code can be unexpected in more
-complicated situations when we want to have multiple variables use the data
-we’ve allocated on the heap. Let’s explore some of those situations now.
+Mẫu này có tác động sâu sắc đến cách mã Rust được viết. Bây giờ nó có vẻ đơn giản, nhưng
+hành vi của mã có thể không như mong đợi trong những tình huống phức tạp hơn khi chúng ta
+muốn có nhiều biến dùng dữ liệu mà chúng ta đã cấp phát trên heap. Hãy khám phá một số
+tình huống đó ngay bây giờ.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ways-variables-and-data-interact-move"></a>
 
-#### Variables and Data Interacting with Move
+#### Biến và dữ liệu tương tác bằng Move
 
-Multiple variables can interact with the same data in different ways in Rust.
-Listing 4-2 shows an example using an integer.
+Nhiều biến có thể tương tác với cùng một dữ liệu theo những cách khác nhau trong Rust.
+Listing 4-2 cho thấy một ví dụ dùng số nguyên.
 
-<Listing number="4-2" caption="Assigning the integer value of variable `x` to `y`">
+<Listing number="4-2" caption="Gán giá trị số nguyên của biến `x` cho `y`">
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-02/src/main.rs:here}}
@@ -250,219 +227,203 @@ Listing 4-2 shows an example using an integer.
 
 </Listing>
 
-We can probably guess what this is doing: “Bind the value `5` to `x`; then, make
-a copy of the value in `x` and bind it to `y`.” We now have two variables, `x`
-and `y`, and both equal `5`. This is indeed what is happening, because integers
-are simple values with a known, fixed size, and these two `5` values are pushed
-onto the stack.
+Chúng ta có thể đoán được nó đang làm gì: “Gắn giá trị `5` với `x`; sau đó, tạo một bản
+sao của giá trị trong `x` và gắn nó với `y`.” Giờ chúng ta có hai biến, `x` và `y`, và cả
+hai đều bằng `5`. Đây đúng là điều đang xảy ra, vì số nguyên là các giá trị đơn giản với
+kích thước đã biết và cố định, và hai giá trị `5` này được đẩy lên stack.
 
-Now let’s look at the `String` version:
+Bây giờ hãy xem phiên bản `String`:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-03-string-move/src/main.rs:here}}
 ```
 
-This looks very similar, so we might assume that the way it works would be the
-same: That is, the second line would make a copy of the value in `s1` and bind
-it to `s2`. But this isn’t quite what happens.
+Trông rất giống nhau, nên chúng ta có thể cho rằng cách nó hoạt động cũng sẽ giống: tức
+là dòng thứ hai sẽ tạo một bản sao của giá trị trong `s1` và gắn nó với `s2`. Nhưng điều
+này không hoàn toàn xảy ra như vậy.
 
-Take a look at Figure 4-1 to see what is happening to `String` under the
-covers. A `String` is made up of three parts, shown on the left: a pointer to
-the memory that holds the contents of the string, a length, and a capacity.
-This group of data is stored on the stack. On the right is the memory on the
-heap that holds the contents.
+Hãy xem Hình 4-1 để thấy điều gì đang xảy ra với `String` ở bên dưới. Một `String` được
+tạo thành từ ba phần, hiển thị ở bên trái: một con trỏ tới vùng nhớ chứa nội dung của
+chuỗi, một độ dài (length) và một dung lượng (capacity). Nhóm dữ liệu này được lưu trên
+stack. Bên phải là vùng nhớ trên heap chứa nội dung.
 
-<img alt="Two tables: the first table contains the representation of s1 on the
-stack, consisting of its length (5), capacity (5), and a pointer to the first
-value in the second table. The second table contains the representation of the
-string data on the heap, byte by byte." src="img/trpl04-01.svg" class="center"
+<img alt="Hai bảng: bảng thứ nhất chứa biểu diễn của s1 trên stack, gồm độ dài (5),
+dung lượng (5), và một con trỏ tới giá trị đầu tiên trong bảng thứ hai. Bảng thứ hai chứa
+biểu diễn của dữ liệu chuỗi trên heap, từng byte một." src="img/trpl04-01.svg"
+class="center" style="width: 50%;" />
+
+<span class="caption">Hình 4-1: Biểu diễn trong bộ nhớ của một `String` chứa giá trị
+`"hello"` được gắn với `s1`</span>
+
+Độ dài là lượng bộ nhớ, tính bằng byte, mà nội dung của `String` hiện đang dùng. Dung
+lượng là tổng lượng bộ nhớ, tính bằng byte, mà `String` đã nhận từ bộ cấp phát. Sự khác
+biệt giữa độ dài và dung lượng có ý nghĩa, nhưng không phải trong ngữ cảnh này, nên hiện
+giờ có thể bỏ qua dung lượng.
+
+Khi chúng ta gán `s1` cho `s2`, dữ liệu `String` được sao chép, nghĩa là chúng ta sao chép
+con trỏ, độ dài và dung lượng nằm trên stack. Chúng ta không sao chép dữ liệu trên heap
+mà con trỏ tham chiếu đến. Nói cách khác, biểu diễn dữ liệu trong bộ nhớ trông như Hình
+4-2.
+
+<img alt="Ba bảng: các bảng s1 và s2 biểu diễn lần lượt các chuỗi đó trên stack, và cả
+hai đều trỏ đến cùng một dữ liệu chuỗi trên heap." src="img/trpl04-02.svg" class="center"
 style="width: 50%;" />
 
-<span class="caption">Figure 4-1: The representation in memory of a `String`
-holding the value `"hello"` bound to `s1`</span>
+<span class="caption">Hình 4-2: Biểu diễn trong bộ nhớ của biến `s2` có bản sao của con
+trỏ, độ dài và dung lượng của `s1`</span>
 
-The length is how much memory, in bytes, the contents of the `String` are
-currently using. The capacity is the total amount of memory, in bytes, that the
-`String` has received from the allocator. The difference between length and
-capacity matters, but not in this context, so for now, it’s fine to ignore the
-capacity.
+Biểu diễn này _không_ giống Hình 4-3, đó là hình dạng của bộ nhớ nếu Rust sao chép cả dữ
+liệu heap. Nếu Rust làm vậy, thao tác `s2 = s1` có thể rất tốn kém về hiệu năng lúc chạy
+nếu dữ liệu trên heap lớn.
 
-When we assign `s1` to `s2`, the `String` data is copied, meaning we copy the
-pointer, the length, and the capacity that are on the stack. We do not copy the
-data on the heap that the pointer refers to. In other words, the data
-representation in memory looks like Figure 4-2.
+<img alt="Bốn bảng: hai bảng biểu diễn dữ liệu stack của s1 và s2, và mỗi bảng trỏ đến
+bản sao dữ liệu chuỗi riêng của nó trên heap." src="img/trpl04-03.svg" class="center"
+style="width: 50%;" />
 
-<img alt="Three tables: tables s1 and s2 representing those strings on the
-stack, respectively, and both pointing to the same string data on the heap."
-src="img/trpl04-02.svg" class="center" style="width: 50%;" />
+<span class="caption">Hình 4-3: Một khả năng khác về việc `s2 = s1` có thể làm nếu Rust
+sao chép cả dữ liệu heap</span>
 
-<span class="caption">Figure 4-2: The representation in memory of the variable
-`s2` that has a copy of the pointer, length, and capacity of `s1`</span>
+Trước đó, chúng ta đã nói rằng khi một biến đi ra khỏi phạm vi, Rust tự động gọi hàm
+`drop` và dọn dẹp bộ nhớ heap của biến đó. Nhưng Hình 4-2 cho thấy cả hai con trỏ dữ liệu
+đều trỏ đến cùng một vị trí. Đây là một vấn đề: khi `s2` và `s1` đi ra khỏi phạm vi, cả
+hai sẽ cố giải phóng cùng một vùng nhớ. Đây được gọi là lỗi _double free_ và là một trong
+những lỗi an toàn bộ nhớ mà chúng ta đã đề cập trước đó. Giải phóng bộ nhớ hai lần có thể
+dẫn đến hỏng bộ nhớ, điều có thể dẫn đến các lỗ hổng bảo mật.
 
-The representation does _not_ look like Figure 4-3, which is what memory would
-look like if Rust instead copied the heap data as well. If Rust did this, the
-operation `s2 = s1` could be very expensive in terms of runtime performance if
-the data on the heap were large.
-
-<img alt="Four tables: two tables representing the stack data for s1 and s2,
-and each points to its own copy of string data on the heap."
-src="img/trpl04-03.svg" class="center" style="width: 50%;" />
-
-<span class="caption">Figure 4-3: Another possibility for what `s2 = s1` might
-do if Rust copied the heap data as well</span>
-
-Earlier, we said that when a variable goes out of scope, Rust automatically
-calls the `drop` function and cleans up the heap memory for that variable. But
-Figure 4-2 shows both data pointers pointing to the same location. This is a
-problem: When `s2` and `s1` go out of scope, they will both try to free the
-same memory. This is known as a _double free_ error and is one of the memory
-safety bugs we mentioned previously. Freeing memory twice can lead to memory
-corruption, which can potentially lead to security vulnerabilities.
-
-To ensure memory safety, after the line `let s2 = s1;`, Rust considers `s1` as
-no longer valid. Therefore, Rust doesn’t need to free anything when `s1` goes
-out of scope. Check out what happens when you try to use `s1` after `s2` is
-created; it won’t work:
+Để đảm bảo an toàn bộ nhớ, sau dòng `let s2 = s1;`, Rust coi `s1` là không còn hợp lệ.
+Do đó, Rust không cần giải phóng gì khi `s1` đi ra khỏi phạm vi. Hãy xem điều gì xảy ra
+khi bạn thử dùng `s1` sau khi `s2` được tạo; nó sẽ không hoạt động:
 
 ```rust,ignore,does_not_compile
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-04-cant-use-after-move/src/main.rs:here}}
 ```
 
-You’ll get an error like this because Rust prevents you from using the
-invalidated reference:
+Bạn sẽ nhận một lỗi như thế này vì Rust ngăn bạn dùng tham chiếu đã bị vô hiệu hóa:
 
 ```console
 {{#include ../listings/ch04-understanding-ownership/no-listing-04-cant-use-after-move/output.txt}}
 ```
 
-If you’ve heard the terms _shallow copy_ and _deep copy_ while working with
-other languages, the concept of copying the pointer, length, and capacity
-without copying the data probably sounds like making a shallow copy. But
-because Rust also invalidates the first variable, instead of being called a
-shallow copy, it’s known as a _move_. In this example, we would say that `s1`
-was _moved_ into `s2`. So, what actually happens is shown in Figure 4-4.
+Nếu bạn từng nghe các thuật ngữ _sao chép nông (shallow copy)_ và _sao chép sâu (deep
+copy)_ khi làm việc với các ngôn ngữ khác, khái niệm sao chép con trỏ, độ dài và dung
+lượng mà không sao chép dữ liệu nghe có vẻ như tạo một bản sao nông. Nhưng vì Rust cũng
+vô hiệu hóa biến đầu tiên, thay vì được gọi là sao chép nông, nó được gọi là _move_ (di
+chuyển). Trong ví dụ này, chúng ta sẽ nói `s1` đã bị _move_ vào `s2`. Vậy, điều thực sự
+xảy ra được trình bày trong Hình 4-4.
 
-<img alt="Three tables: tables s1 and s2 representing those strings on the
-stack, respectively, and both pointing to the same string data on the heap.
-Table s1 is grayed out because s1 is no longer valid; only s2 can be used to
-access the heap data." src="img/trpl04-04.svg" class="center" style="width:
-50%;" />
+<img alt="Ba bảng: các bảng s1 và s2 biểu diễn lần lượt các chuỗi đó trên stack, và cả
+hai đều trỏ đến cùng một dữ liệu chuỗi trên heap. Bảng s1 bị làm mờ vì s1 không còn hợp
+lệ; chỉ s2 có thể được dùng để truy cập dữ liệu heap." src="img/trpl04-04.svg"
+class="center" style="width: 50%;" />
 
-<span class="caption">Figure 4-4: The representation in memory after `s1` has
-been invalidated</span>
+<span class="caption">Hình 4-4: Biểu diễn trong bộ nhớ sau khi `s1` bị vô hiệu hóa</span>
 
-That solves our problem! With only `s2` valid, when it goes out of scope it
-alone will free the memory, and we’re done.
+Vậy là giải quyết được vấn đề của chúng ta! Chỉ với `s2` hợp lệ, khi nó đi ra khỏi phạm
+vi thì chỉ mình nó giải phóng bộ nhớ, và thế là xong.
 
-In addition, there’s a design choice that’s implied by this: Rust will never
-automatically create “deep” copies of your data. Therefore, any _automatic_
-copying can be assumed to be inexpensive in terms of runtime performance.
+Ngoài ra, có một lựa chọn thiết kế được ngụ ý ở đây: Rust sẽ không bao giờ tự động tạo
+các bản sao “sâu” của dữ liệu của bạn. Do đó, bất kỳ việc sao chép _tự động_ nào cũng có
+thể được giả định là rẻ về hiệu năng lúc chạy.
 
-#### Scope and Assignment
+#### Phạm vi và phép gán
 
-The inverse of this is true for the relationship between scoping, ownership, and
-memory being freed via the `drop` function as well. When you assign a completely
-new value to an existing variable, Rust will call `drop` and free the original
-value’s memory immediately. Consider this code, for example:
+Điều ngược lại cũng đúng với mối quan hệ giữa phạm vi, ownership và việc bộ nhớ được giải
+phóng thông qua hàm `drop`. Khi bạn gán một giá trị hoàn toàn mới cho một biến đã tồn
+tại, Rust sẽ gọi `drop` và giải phóng bộ nhớ của giá trị gốc ngay lập tức. Hãy xét đoạn
+mã này, chẳng hạn:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-04b-replacement-drop/src/main.rs:here}}
 ```
 
-We initially declare a variable `s` and bind it to a `String` with the value
-`"hello"`. Then, we immediately create a new `String` with the value `"ahoy"`
-and assign it to `s`. At this point, nothing is referring to the original value
-on the heap at all. Figure 4-5 illustrates the stack and heap data now:
+Ban đầu chúng ta khai báo một biến `s` và gắn nó với một `String` có giá trị `"hello"`.
+Sau đó, chúng ta ngay lập tức tạo một `String` mới với giá trị `"ahoy"` và gán nó cho
+`s`. Lúc này, không còn gì tham chiếu đến giá trị gốc trên heap. Hình 4-5 minh họa dữ
+liệu stack và heap lúc này:
 
-<img alt="One table representing the string value on the stack, pointing to
-the second piece of string data (ahoy) on the heap, with the original string
-data (hello) grayed out because it cannot be accessed anymore."
-src="img/trpl04-05.svg" class="center" style="width: 50%;" />
+<img alt="Một bảng biểu diễn giá trị chuỗi trên stack, trỏ đến phần dữ liệu chuỗi thứ
+hai (ahoy) trên heap, với dữ liệu chuỗi gốc (hello) bị làm mờ vì không còn truy cập được
+nữa." src="img/trpl04-05.svg" class="center" style="width: 50%;" />
 
-<span class="caption">Figure 4-5: The representation in memory after the initial
-value has been replaced in its entirety</span>
+<span class="caption">Hình 4-5: Biểu diễn trong bộ nhớ sau khi giá trị ban đầu bị thay thế
+hoàn toàn</span>
 
-The original string thus immediately goes out of scope. Rust will run the `drop`
-function on it and its memory will be freed right away. When we print the value
-at the end, it will be `"ahoy, world!"`.
+Do đó chuỗi gốc ngay lập tức đi ra khỏi phạm vi. Rust sẽ chạy hàm `drop` trên nó và bộ nhớ
+của nó sẽ được giải phóng ngay. Khi chúng ta in giá trị ở cuối, nó sẽ là `"ahoy, world!"`.
 
 <!-- Old headings. Do not remove or links may break. -->
 
 <a id="ways-variables-and-data-interact-clone"></a>
 
-#### Variables and Data Interacting with Clone
+#### Biến và dữ liệu tương tác bằng Clone
 
-If we _do_ want to deeply copy the heap data of the `String`, not just the
-stack data, we can use a common method called `clone`. We’ll discuss method
-syntax in Chapter 5, but because methods are a common feature in many
-programming languages, you’ve probably seen them before.
+Nếu chúng ta _thực sự_ muốn sao chép sâu dữ liệu heap của `String`, không chỉ dữ liệu
+stack, chúng ta có thể dùng một phương thức phổ biến tên `clone`. Chúng ta sẽ thảo luận
+cú pháp phương thức ở Chương 5, nhưng vì phương thức là một tính năng phổ biến ở nhiều
+ngôn ngữ lập trình, có lẽ bạn đã từng thấy chúng.
 
-Here’s an example of the `clone` method in action:
+Đây là một ví dụ về phương thức `clone` trong thực tế:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-05-clone/src/main.rs:here}}
 ```
 
-This works just fine and explicitly produces the behavior shown in Figure 4-3,
-where the heap data _does_ get copied.
+Mã này chạy tốt và tạo ra một cách tường minh hành vi được thể hiện trong Hình 4-3, nơi dữ
+liệu heap _được_ sao chép.
 
-When you see a call to `clone`, you know that some arbitrary code is being
-executed and that code may be expensive. It’s a visual indicator that something
-different is going on.
+Khi bạn thấy một lời gọi `clone`, bạn biết rằng một đoạn mã tùy ý đang được thực thi và
+đoạn mã đó có thể tốn kém. Đó là một dấu hiệu trực quan cho thấy có điều gì đó khác biệt
+đang diễn ra.
 
-#### Stack-Only Data: Copy
+#### Dữ liệu chỉ có trên stack: Copy
 
-There’s another wrinkle we haven’t talked about yet. This code using
-integers—part of which was shown in Listing 4-2—works and is valid:
+Có một nếp nhăn khác mà chúng ta chưa nói đến. Đoạn mã dùng số nguyên này—một phần của nó
+đã được trình bày trong Listing 4-2—chạy được và hợp lệ:
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/no-listing-06-copy/src/main.rs:here}}
 ```
 
-But this code seems to contradict what we just learned: We don’t have a call to
-`clone`, but `x` is still valid and wasn’t moved into `y`.
+Nhưng đoạn mã này có vẻ mâu thuẫn với những gì chúng ta vừa học: Chúng ta không gọi
+`clone`, nhưng `x` vẫn hợp lệ và không bị move vào `y`.
 
-The reason is that types such as integers that have a known size at compile
-time are stored entirely on the stack, so copies of the actual values are quick
-to make. That means there’s no reason we would want to prevent `x` from being
-valid after we create the variable `y`. In other words, there’s no difference
-between deep and shallow copying here, so calling `clone` wouldn’t do anything
-different from the usual shallow copying, and we can leave it out.
+Lý do là các kiểu như số nguyên có kích thước đã biết tại thời điểm biên dịch được lưu
+hoàn toàn trên stack, nên việc tạo bản sao của các giá trị thực rất nhanh. Điều đó có
+nghĩa là không có lý do gì chúng ta muốn ngăn `x` còn hợp lệ sau khi tạo biến `y`. Nói
+cách khác, ở đây không có sự khác biệt giữa sao chép sâu và nông, nên gọi `clone` sẽ không
+làm gì khác với việc sao chép nông thông thường, và chúng ta có thể bỏ nó đi.
 
-Rust has a special annotation called the `Copy` trait that we can place on
-types that are stored on the stack, as integers are (we’ll talk more about
-traits in [Chapter 10][traits]<!-- ignore -->). If a type implements the `Copy`
-trait, variables that use it do not move, but rather are trivially copied,
-making them still valid after assignment to another variable.
+Rust có một chú thích đặc biệt gọi là trait `Copy` mà chúng ta có thể đặt trên các kiểu
+được lưu trên stack, như số nguyên (chúng ta sẽ nói thêm về trait ở [Chương
+10][traits]<!-- ignore -->). Nếu một kiểu cài đặt trait `Copy`, các biến dùng nó không bị
+move, mà thay vào đó được sao chép một cách đơn giản, khiến chúng vẫn hợp lệ sau khi gán
+cho biến khác.
 
-Rust won’t let us annotate a type with `Copy` if the type, or any of its parts,
-has implemented the `Drop` trait. If the type needs something special to happen
-when the value goes out of scope and we add the `Copy` annotation to that type,
-we’ll get a compile-time error. To learn about how to add the `Copy` annotation
-to your type to implement the trait, see [“Derivable
-Traits”][derivable-traits]<!-- ignore --> in Appendix C.
+Rust sẽ không cho phép chúng ta chú thích một kiểu bằng `Copy` nếu kiểu đó, hoặc bất kỳ
+phần nào của nó, đã cài đặt trait `Drop`. Nếu kiểu cần một điều gì đó đặc biệt xảy ra khi
+giá trị đi ra khỏi phạm vi và chúng ta thêm chú thích `Copy` cho kiểu đó, chúng ta sẽ nhận
+lỗi lúc biên dịch. Để tìm hiểu cách thêm chú thích `Copy` vào kiểu của bạn để cài đặt
+trait, xem [“Các Trait có thể derive”][derivable-traits]<!-- ignore --> ở Phụ lục C.
 
-So, what types implement the `Copy` trait? You can check the documentation for
-the given type to be sure, but as a general rule, any group of simple scalar
-values can implement `Copy`, and nothing that requires allocation or is some
-form of resource can implement `Copy`. Here are some of the types that
-implement `Copy`:
+Vậy những kiểu nào cài đặt trait `Copy`? Bạn có thể kiểm tra tài liệu của kiểu đó để chắc
+chắn, nhưng theo quy tắc chung, bất kỳ nhóm giá trị vô hướng đơn giản nào cũng có thể cài
+đặt `Copy`, và không thứ gì đòi hỏi cấp phát hoặc là một dạng tài nguyên nào đó có thể cài
+đặt `Copy`. Đây là một số kiểu cài đặt `Copy`:
 
-- All the integer types, such as `u32`.
-- The Boolean type, `bool`, with values `true` and `false`.
-- All the floating-point types, such as `f64`.
-- The character type, `char`.
-- Tuples, if they only contain types that also implement `Copy`. For example,
-  `(i32, i32)` implements `Copy`, but `(i32, String)` does not.
+- Tất cả các kiểu số nguyên, như `u32`.
+- Kiểu Boolean, `bool`, với các giá trị `true` và `false`.
+- Tất cả các kiểu dấu phẩy động, như `f64`.
+- Kiểu ký tự, `char`.
+- Tuple, nếu chúng chỉ chứa các kiểu cũng cài đặt `Copy`. Ví dụ, `(i32, i32)` cài đặt
+  `Copy`, nhưng `(i32, String)` thì không.
 
-### Ownership and Functions
+### Ownership và hàm
 
-The mechanics of passing a value to a function are similar to those when
-assigning a value to a variable. Passing a variable to a function will move or
-copy, just as assignment does. Listing 4-3 has an example with some annotations
-showing where variables go into and out of scope.
+Cơ chế truyền một giá trị vào hàm tương tự như khi gán một giá trị cho biến. Truyền một
+biến vào hàm sẽ move hoặc copy, giống như phép gán. Listing 4-3 có một ví dụ với một số
+chú thích cho thấy nơi các biến đi vào và ra khỏi phạm vi.
 
-<Listing number="4-3" file-name="src/main.rs" caption="Functions with ownership and scope annotated">
+<Listing number="4-3" file-name="src/main.rs" caption="Các hàm với ownership và phạm vi được chú thích">
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-03/src/main.rs}}
@@ -470,18 +431,17 @@ showing where variables go into and out of scope.
 
 </Listing>
 
-If we tried to use `s` after the call to `takes_ownership`, Rust would throw a
-compile-time error. These static checks protect us from mistakes. Try adding
-code to `main` that uses `s` and `x` to see where you can use them and where
-the ownership rules prevent you from doing so.
+Nếu chúng ta cố dùng `s` sau lời gọi `takes_ownership`, Rust sẽ báo lỗi lúc biên dịch. Các
+bước kiểm tra tĩnh này bảo vệ chúng ta khỏi sai sót. Hãy thử thêm mã vào `main` dùng `s`
+và `x` để xem bạn có thể dùng chúng ở đâu và các quy tắc ownership ngăn bạn làm vậy ở
+đâu.
 
-### Return Values and Scope
+### Giá trị trả về và phạm vi
 
-Returning values can also transfer ownership. Listing 4-4 shows an example of a
-function that returns some value, with similar annotations as those in Listing
-4-3.
+Việc trả về giá trị cũng có thể chuyển ownership. Listing 4-4 cho thấy một ví dụ về một
+hàm trả về một giá trị nào đó, với các chú thích tương tự như trong Listing 4-3.
 
-<Listing number="4-4" file-name="src/main.rs" caption="Transferring ownership of return values">
+<Listing number="4-4" file-name="src/main.rs" caption="Chuyển ownership của các giá trị trả về">
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-04/src/main.rs}}
@@ -489,20 +449,19 @@ function that returns some value, with similar annotations as those in Listing
 
 </Listing>
 
-The ownership of a variable follows the same pattern every time: Assigning a
-value to another variable moves it. When a variable that includes data on the
-heap goes out of scope, the value will be cleaned up by `drop` unless ownership
-of the data has been moved to another variable.
+Ownership của một biến luôn theo cùng một mẫu: gán một giá trị cho biến khác sẽ move nó.
+Khi một biến chứa dữ liệu trên heap đi ra khỏi phạm vi, giá trị sẽ được dọn dẹp bởi `drop`
+trừ khi ownership của dữ liệu đã được move sang biến khác.
 
-While this works, taking ownership and then returning ownership with every
-function is a bit tedious. What if we want to let a function use a value but
-not take ownership? It’s quite annoying that anything we pass in also needs to
-be passed back if we want to use it again, in addition to any data resulting
-from the body of the function that we might want to return as well.
+Dù cách này hoạt động, việc nhận ownership rồi trả lại ownership với mọi hàm hơi tẻ nhạt.
+Nếu chúng ta muốn cho một hàm dùng một giá trị nhưng không nhận ownership thì sao? Thật
+khó chịu khi bất cứ thứ gì chúng ta truyền vào cũng cần được truyền trả lại nếu chúng ta
+muốn dùng lại nó, ngoài bất kỳ dữ liệu nào là kết quả từ thân hàm mà chúng ta cũng có thể
+muốn trả về.
 
-Rust does let us return multiple values using a tuple, as shown in Listing 4-5.
+Rust cho phép chúng ta trả về nhiều giá trị bằng tuple, như trong Listing 4-5.
 
-<Listing number="4-5" file-name="src/main.rs" caption="Returning ownership of parameters">
+<Listing number="4-5" file-name="src/main.rs" caption="Trả lại ownership của các tham số">
 
 ```rust
 {{#rustdoc_include ../listings/ch04-understanding-ownership/listing-04-05/src/main.rs}}
@@ -510,9 +469,9 @@ Rust does let us return multiple values using a tuple, as shown in Listing 4-5.
 
 </Listing>
 
-But this is too much ceremony and a lot of work for a concept that should be
-common. Luckily for us, Rust has a feature for using a value without
-transferring ownership: references.
+Nhưng như vậy là quá rườm rà và tốn nhiều công sức cho một khái niệm vốn nên phổ biến. May
+mắn cho chúng ta, Rust có một tính năng để dùng một giá trị mà không chuyển ownership:
+tham chiếu (reference).
 
 [data-types]: ch03-02-data-types.html#data-types
 [ch8]: ch08-02-strings.html
